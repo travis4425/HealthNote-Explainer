@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danh sách câu hỏi</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<div class="app">
+  <main class="screen">
+    <header class="print-head">
+      <h1 data-i18n="q.h">Câu hỏi cho bác sĩ</h1>
+      <div class="field"><span class="label" data-i18n="q.date">Ngày</span><div class="box" aria-hidden="true">&nbsp;</div></div>
+      <p><strong data-i18n="sample.mark">PHIẾU MẪU — DỮ LIỆU GIẢ</strong></p>
+    </header>
+
+    <ol class="qlist">
+      <li><div>
+        <strong data-i18n="q1">Vì sao Cholesterol toàn phần cao hơn khoảng in trên phiếu, và tôi có cần làm gì không?</strong>
+        <div class="src"><span data-i18n="t.chol">Cholesterol toàn phần</span>: <span data-i18n="chol.v">5,8</span> <span data-i18n="unit">mmol/L</span> · <span data-i18n="ex.src">Nguồn</span>: MedlinePlus</div>
+        <div class="answer-line"></div>
+      </div></li>
+      <li><div>
+        <strong data-i18n="q2">Tôi có cần làm lại Triglycerid không, vì app đọc dòng này với độ tin cậy thấp?</strong>
+        <div class="src"><span data-i18n="t.trig">Triglycerid</span>: <span data-i18n="trig.v">1,9</span> <span data-i18n="unit">mmol/L</span> · <span data-i18n="ex.src">Nguồn</span>: MedlinePlus</div>
+        <div class="answer-line"></div>
+      </div></li>
+      <li><div>
+        <strong data-i18n="q3">Mục mẫu A có ý nghĩa gì với tôi?</strong>
+        <div class="src"><span data-i18n="t.a">Mục mẫu A</span>: <span data-i18n="a.v">12</span> · <span data-i18n="ex.src">Nguồn</span>: <span data-i18n="q.nosrc">chưa có nguồn đã kiểm</span></div>
+        <div class="answer-line"></div>
+      </div></li>
+      <li><div>
+        <strong data-i18n="q4">Câu “Không thấy tế bào ác tính” trên phiếu có nghĩa là gì?</strong>
+        <div class="src"><span data-i18n="ex.concl">Kết luận chữ trên phiếu</span> · <span data-i18n="ex.src">Nguồn</span>: <span data-i18n="q.nosrc">chưa có nguồn đã kiểm</span></div>
+        <div class="answer-line"></div>
+      </div></li>
+    </ol>
+
+    <p class="disclaimer" data-i18n="disc.short">Để hiểu phiếu, không phải chẩn đoán. Hãy hỏi bác sĩ.</p>
+    <p class="no-print"><button class="btn block" type="button" onclick="window.print()"><span aria-hidden="true">⎙</span> <span data-i18n="q.print">In hoặc Lưu thành PDF</span></button></p>
+  </main>
+</div>
+<script src="i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dò lại</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<div class="app wide">
+  <ul class="tabs">
+    <li class="done" data-i18n="tab.start">Bắt đầu</li>
+    <li class="done" data-i18n="tab.shoot">Chụp</li>
+    <li aria-current="step" data-i18n="tab.review">Dò lại</li>
+    <li data-i18n="tab.explain">Giải thích</li>
+  </ul>
+  <main class="screen">
+    <h1 data-i18n="rev.h">Dò lại với tờ phiếu</h1>
+    <p data-i18n="rev.p">So từng dòng với tờ giấy và sửa nếu app đọc sai.</p>
+
+    <div class="review">
+      <div class="photo">
+        <figure>
+          <div class="fixture-sheet">
+            <div class="mark" data-i18n="sample.mark">PHIẾU MẪU — DỮ LIỆU GIẢ</div>
+            <div data-i18n="lab.name">Phòng xét nghiệm Mẫu An Bình</div>
+            <table>
+              <tr><td data-i18n="t.chol">Cholesterol toàn phần</td><td><span data-i18n="chol.v">5,8</span> <span data-i18n="unit">mmol/L</span></td></tr>
+              <tr><td data-i18n="t.glu">Glucose</td><td><span data-i18n="glu.v">5,1</span> <span data-i18n="unit">mmol/L</span></td></tr>
+              <tr><td data-i18n="t.trig">Triglycerid</td><td><span data-i18n="trig.v">1,9</span> <span data-i18n="unit">mmol/L</span></td></tr>
+              <tr><td data-i18n="t.a">Mục mẫu A</td><td><span data-i18n="a.v">12</span></td></tr>
+            </table>
+          </div>
+        </figure>
+        <button class="btn secondary zoom" type="button" data-i18n-label="rev.zoom" aria-label="Phóng to ảnh"><span aria-hidden="true">⤢</span></button>
+      </div>
+
+      <div>
+        <section class="row" aria-labelledby="r1">
+          <h2 id="r1" class="sr-only" data-i18n="t.chol">Cholesterol toàn phần</h2>
+          <div class="grid">
+            <div class="field wide"><label for="r1n" data-i18n="f.name">Tên Mục</label><input type="text" id="r1n" value="Cholesterol toàn phần" data-i18n="t.chol"></div>
+            <div class="field"><label for="r1v" data-i18n="f.value">Giá trị</label><input type="text" id="r1v" value="5,8" data-i18n="chol.v"></div>
+            <div class="field"><label for="r1u" data-i18n="f.unit">Đơn vị</label><input type="text" id="r1u" value="mmol/L" data-i18n="unit"></div>
+            <div class="field"><label for="r1r" data-i18n="f.range">Khoảng tham chiếu in trên phiếu</label><input type="text" id="r1r" value="&lt; 5,2" data-i18n="chol.r"></div>
+            <div class="field"><label for="r1f" data-i18n="f.flag">Cờ in trên phiếu</label><input type="text" id="r1f" value="↑"></div>
+          </div>
+          <button class="btn secondary remove" type="button" data-i18n="rev.del">Xoá dòng</button>
+        </section>
+
+        <section class="row" aria-labelledby="r2">
+          <h2 id="r2" class="sr-only" data-i18n="t.glu">Glucose</h2>
+          <div class="grid">
+            <div class="field wide"><label for="r2n" data-i18n="f.name">Tên Mục</label><input type="text" id="r2n" value="Glucose" data-i18n="t.glu"></div>
+            <div class="field"><label for="r2v" data-i18n="f.value">Giá trị</label><input type="text" id="r2v" value="5,1" data-i18n="glu.v"></div>
+            <div class="field"><label for="r2u" data-i18n="f.unit">Đơn vị</label><input type="text" id="r2u" value="mmol/L" data-i18n="unit"></div>
+            <div class="field"><label for="r2r" data-i18n="f.range">Khoảng tham chiếu in trên phiếu</label><input type="text" id="r2r" value="3,9–5,6" data-i18n="glu.r"></div>
+            <div class="field"><label for="r2f" data-i18n="f.flag">Cờ in trên phiếu</label><input type="text" id="r2f" value=""></div>
+          </div>
+          <button class="btn secondary remove" type="button" data-i18n="rev.del">Xoá dòng</button>
+        </section>
+
+        <section class="row unsure" aria-labelledby="r3">
+          <h2 id="r3" class="sr-only" data-i18n="t.trig">Triglycerid</h2>
+          <div class="grid">
+            <div class="field wide unsure"><label for="r3n" data-i18n="f.name">Tên Mục</label><input type="text" id="r3n" value="Triglycerid" data-i18n="t.trig"><div class="hint"><span aria-hidden="true">▲</span> <span data-i18n="rev.check">Kiểm lại dòng này</span></div></div>
+            <div class="field"><label for="r3v" data-i18n="f.value">Giá trị</label><input type="text" id="r3v" value="1,9" data-i18n="trig.v"></div>
+            <div class="field"><label for="r3u" data-i18n="f.unit">Đơn vị</label><input type="text" id="r3u" value="mmol/L" data-i18n="unit"></div>
+            <div class="field"><label for="r3r" data-i18n="f.range">Khoảng tham chiếu in trên phiếu</label><input type="text" id="r3r" value="" data-i18n="trig.r"></div>
+            <div class="field"><label for="r3f" data-i18n="f.flag">Cờ in trên phiếu</label><input type="text" id="r3f" value=""></div>
+          </div>
+          <button class="btn secondary remove" type="button" data-i18n="rev.del">Xoá dòng</button>
+        </section>
+
+        <section class="row" aria-labelledby="r4">
+          <h2 id="r4" class="sr-only" data-i18n="t.a">Mục mẫu A</h2>
+          <div class="grid">
+            <div class="field wide"><label for="r4n" data-i18n="f.name">Tên Mục</label><input type="text" id="r4n" value="Mục mẫu A" data-i18n="t.a"></div>
+            <div class="field"><label for="r4v" data-i18n="f.value">Giá trị</label><input type="text" id="r4v" value="12" data-i18n="a.v"></div>
+            <div class="field"><label for="r4u" data-i18n="f.unit">Đơn vị</label><input type="text" id="r4u" value=""></div>
+            <div class="field wide"><span class="label" data-i18n="f.range">Khoảng tham chiếu in trên phiếu</span><p class="box" style="font:inherit" data-i18n="rev.norange">phiếu không ghi khoảng tham chiếu</p></div>
+          </div>
+          <button class="btn secondary remove" type="button" data-i18n="rev.del">Xoá dòng</button>
+        </section>
+
+        <button class="btn secondary block" type="button"><span aria-hidden="true">＋</span> <span data-i18n="rev.add">Thêm dòng</span></button>
+      </div>
+    </div>
+  </main>
+  <div class="actionbar">
+    <a class="btn" href="05-giai-thich.html" data-i18n="rev.done">Tôi đã dò lại</a>
+    <a class="btn secondary" href="02-chup.html" data-i18n="rev.retake">Chụp lại</a>
+  </div>
+</div>
+<script src="i18n.js"></script>
+</body>
+</html>

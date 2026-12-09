@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chụp phiếu</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<div class="app">
+  <ul class="tabs">
+    <li data-i18n="tab.start">Bắt đầu</li>
+    <li aria-current="step" data-i18n="tab.shoot">Chụp</li>
+    <li data-i18n="tab.review">Dò lại</li>
+    <li data-i18n="tab.explain">Giải thích</li>
+  </ul>
+  <main class="screen">
+    <h1 data-i18n="shoot.h">Chụp phiếu xét nghiệm</h1>
+
+    <div class="stack">
+      <button class="btn block" type="button"><span aria-hidden="true">◉</span> <span data-i18n="shoot.cam">Chụp ảnh</span></button>
+      <button class="btn secondary block" type="button"><span aria-hidden="true">▤</span> <span data-i18n="shoot.lib">Chọn từ thư viện</span></button>
+    </div>
+
+    <h2 data-i18n="tips.h">Mẹo để ảnh dễ đọc</h2>
+    <ul class="plain-list">
+      <li data-i18n="tips.1">Chụp ở nơi đủ sáng.</li>
+      <li data-i18n="tips.2">Giữ máy thẳng, phiếu không bị nghiêng.</li>
+      <li data-i18n="tips.3">Thấy hết mép giấy trong khung.</li>
+    </ul>
+
+    <h2 data-i18n="prev.h">Ảnh xem trước</h2>
+    <div class="photo">
+      <figure>
+        <div class="fixture-sheet">
+          <div class="mark" data-i18n="sample.mark">PHIẾU MẪU — DỮ LIỆU GIẢ</div>
+          <div data-i18n="lab.name">Phòng xét nghiệm Mẫu An Bình</div>
+          <table>
+            <tr><td data-i18n="t.chol">Cholesterol toàn phần</td><td><span data-i18n="chol.v">5,8</span> <span data-i18n="unit">mmol/L</span></td></tr>
+            <tr><td data-i18n="t.glu">Glucose</td><td><span data-i18n="glu.v">5,1</span> <span data-i18n="unit">mmol/L</span></td></tr>
+            <tr><td data-i18n="t.trig">Triglycerid</td><td><span data-i18n="trig.v">1,9</span> <span data-i18n="unit">mmol/L</span></td></tr>
+          </table>
+        </div>
+        <figcaption class="muted" data-i18n="prev.cap">Trang 1 / 4</figcaption>
+      </figure>
+    </div>
+    <p style="margin-top:var(--s3)"><button class="btn secondary block" type="button"><span aria-hidden="true">＋</span> <span data-i18n="shoot.add">Thêm trang (tối đa 4)</span></button></p>
+    <p><a class="btn block" href="03-do-lai.html" data-i18n="shoot.next">Đọc phiếu</a></p>
+
+    <h2 data-i18n="st.h">Các trạng thái (cho dev)</h2>
+
+    <div class="notice info" role="status">
+      <strong><span class="state-icon" aria-hidden="true">⏳</span><span data-i18n="st.read.t">Đang đọc phiếu</span></strong>
+      <p data-i18n="st.read.d">App đang đọc ảnh. Việc này thường dưới 30 giây.</p>
+    </div>
+    <div class="notice warn">
+      <strong><span class="state-icon" aria-hidden="true">▲</span><span data-i18n="st.blur.t">Ảnh bị mờ hoặc tối</span></strong>
+      <p data-i18n="st.blur.d">Lý do: chữ trong ảnh chưa đủ rõ để đọc. Hãy chụp lại ở nơi sáng hơn.</p>
+      <button class="btn secondary" type="button" data-i18n="st.blur.b">Chụp lại</button>
+    </div>
+    <div class="notice warn">
+      <strong><span class="state-icon" aria-hidden="true">✕</span><span data-i18n="st.cam.t">Không dùng được camera</span></strong>
+      <p data-i18n="st.cam.d">App chưa được phép dùng camera. Bạn có thể chọn ảnh từ thư viện.</p>
+      <button class="btn secondary" type="button" data-i18n="shoot.lib">Chọn từ thư viện</button>
+    </div>
+    <div class="notice warn">
+      <strong><span class="state-icon" aria-hidden="true">▲</span><span data-i18n="st.np.t">Đây không phải phiếu in chữ</span></strong>
+      <p data-i18n="st.np.d">App chỉ nhận phiếu in chữ trên giấy.</p>
+    </div>
+    <div class="notice warn">
+      <strong><span class="state-icon" aria-hidden="true">✕</span><span data-i18n="st.err.t">Lỗi hoặc quá 30 giây</span></strong>
+      <p data-i18n="st.err.d">Chưa đọc được phiếu. Ảnh của bạn vẫn được giữ.</p>
+      <button class="btn" type="button" data-i18n="st.err.b">Thử lại</button>
+    </div>
+    <div class="notice warn">
+      <strong><span class="state-icon" aria-hidden="true">⏸</span><span data-i18n="st.lim.t">Vượt giới hạn gọi</span></strong>
+      <p data-i18n="st.lim.d">Đã quá số lần đọc cho phép trong thời gian ngắn. Hãy thử lại sau ít phút.</p>
+    </div>
+  </main>
+</div>
+<script src="i18n.js"></script>
+</body>
+</html>
