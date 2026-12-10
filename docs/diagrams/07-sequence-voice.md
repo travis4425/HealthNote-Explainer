@@ -1,7 +1,7 @@
 # 07. Sơ đồ tuần tự: Giọng đọc (TTS) và dự phòng trình duyệt
 
 Sơ đồ mô tả luồng phát âm thanh chỉ khi người dùng bấm nghe (không tự phát). Một giọng **Google Cloud TTS** đọc mọi phần: Đoạn soạn sẵn, giá trị so với phiếu và Kết luận chữ. **route TTS** dựng câu, chạy lại **Bộ lọc đầu ra** (`OutputFilter`) trên mọi câu trước khi escape SSML, hạ cao độ `-1 semitone` rồi gọi Google Cloud TTS. Giọng trình duyệt cục bộ (`localService === true`) chỉ là dự phòng khi Cloud TTS lỗi.
-Liên quan: INV-10, E04-REQ-03, E04-REQ-04, E04-REQ-05, E04-REQ-09, E04-REQ-10, E04-REQ-11; ADR 0003, ADR 0005; thiết kế bước 7 (`docs/thiet-ke/01-architecture.md` AD-10, AD-11, `docs/thiet-ke/02-api.md` mục 3.3).
+Liên quan: INV-10, E04-REQ-03, E04-REQ-04, E04-REQ-05, E04-REQ-09, E04-REQ-10, E04-REQ-11; ADR 0003, ADR 0005; thiết kế bước 7 (`docs/design/01-architecture.md` AD-10, AD-11, `docs/design/02-api.md` mục 3.3).
 
 ```mermaid
 sequenceDiagram

@@ -8,7 +8,7 @@ updated: 2026-12-10
 
 # HealthNote Explainer — Khung kiến trúc và mô hình dữ liệu trong bộ nhớ
 
-Bước 7. Tài liệu đi kèm: [02-api.md](02-api.md) (đặc tả API), [03-security.md](03-security.md) (threat checklist), [04-bang-nguong.md](04-bang-nguong.md) (Bảng ngưỡng, OQ-2), [05-tu-khoa-nang.md](05-tu-khoa-nang.md) (Từ khoá nặng, Cụm phủ định, Cụm chưa loại trừ, OQ-3). Tên gọi theo [GLOSSARY.md](../../GLOSSARY.md).
+Bước 7. Tài liệu đi kèm: [02-api.md](02-api.md) (đặc tả API), [03-security.md](03-security.md) (threat checklist), [04-thresholds.md](04-thresholds.md) (Bảng ngưỡng, OQ-2), [05-critical-keywords.md](05-critical-keywords.md) (Từ khoá nặng, Cụm phủ định, Cụm chưa loại trừ, OQ-3). Tên gọi theo [GLOSSARY.md](../../GLOSSARY.md).
 
 ## Mục lục
 1. Bối cảnh và bất biến kế thừa
@@ -27,12 +27,12 @@ Bước 7. Tài liệu đi kèm: [02-api.md](02-api.md) (đặc tả API), [03-s
 
 ## 1. Bối cảnh và bất biến kế thừa
 
-PRD `03-prd.md` và `03-prd-epics.md` (chỉ ở máy của Travis), ADR 0001–0006 ở `docs/adr/`, sơ đồ bước 5 ở `docs/so-do/` (PR #2), giao diện bước 6 ở `DESIGN.md` (PR #3).
+PRD `03-prd.md` và `03-prd-epics.md` (chỉ ở máy của Travis), ADR 0001–0006 ở `docs/adr/`, sơ đồ bước 5 ở `docs/diagrams/` (PR #2), giao diện bước 6 ở `DESIGN.md` (PR #3).
 
 | OKR | Passable | Good | Thiết kế này giữ bằng |
 |---|---|---|---|
 | OKR-1 đọc đúng | ≥ 90% | ≥ 95% | AD-3 (khuôn JSON của Bộ đọc ảnh), dò lại bắt buộc |
-| OKR-2 bỏ sót nguy hiểm | 0 ảnh sạch | 0 cả ảnh xấu | AD-4, AD-5, AD-6 và [04-bang-nguong.md](04-bang-nguong.md) |
+| OKR-2 bỏ sót nguy hiểm | 0 ảnh sạch | 0 cả ảnh xấu | AD-4, AD-5, AD-6 và [04-thresholds.md](04-thresholds.md) |
 | OKR-3 không chẩn đoán | 0 (vi, en) | 0 (5 ngôn ngữ) | AD-7 (Đoạn soạn sẵn), Bộ lọc đầu ra |
 | OKR-4 nhanh | ≤ 30 s | ≤ 15 s | Mỗi trang một lời gọi, Gemini huỷ sau 25 s |
 | OKR-5 rẻ | ≤ 5 cent | ≤ 2 cent | Hai lời gọi mô hình mỗi phiếu (đọc, viết lại Kết luận chữ); TTS chỉ khi bấm nghe |
@@ -325,4 +325,4 @@ eval/                     bộ đo độ chính xác và promptfoo
 ## 13. Câu hỏi mở
 - Đã đóng 10/12/2026: ngưỡng in đọc nhầm (DeepSeek soát PR #2, K1) → lấy ngưỡng chặt hơn (AD-5 bước 1a); nghi ngờ dưới phủ định → tách hai loại (05 mục 2a); danh sách OQ-3 duyệt; 4 rủi ro ở 03 mục 4 chấp nhận.
 - Còn mở: I6 (03 mục 7).
-- Xem thêm [03-security.md](03-security.md) mục 7 và [05-tu-khoa-nang.md](05-tu-khoa-nang.md) mục 6.
+- Xem thêm [03-security.md](03-security.md) mục 7 và [05-critical-keywords.md](05-critical-keywords.md) mục 6.
