@@ -1,7 +1,7 @@
 ---
 title: "ADR 0003: Google Cloud TTS làm giọng chính, giọng trình duyệt làm dự phòng"
 template: decision-record
-status: accepted
+status: superseded by ADR 0007
 created: 2026-12-10
 updated: 2026-12-10
 ---
@@ -9,7 +9,7 @@ updated: 2026-12-10
 # ADR 0003: Google Cloud TTS làm giọng chính, giọng trình duyệt làm dự phòng
 
 ## Status
-accepted (nhà cung cấp). Travis quyết ngày 10/12/2026 (bước 4). Trả lời OQ-1. Hợp đồng route TTS được cụ thể hoá bởi `docs/design/01-architecture.md` AD-11 (bước 7): một giọng Cloud TTS đọc Đoạn soạn sẵn, giá trị so với phiếu và Kết luận chữ; phần soạn sẵn gửi mã, phần có dữ liệu của người dùng gửi chuỗi có giới hạn độ dài; giọng trình duyệt chỉ là dự phòng. Tên giọng cho từng ngôn ngữ chốt sau buổi nghe thử 11–12/12 và ghi bổ sung vào ADR này.
+**Bị thay toàn phần bởi ADR 0007 (11/12/2026).** Travis không đăng ký được free trial Google Cloud nên không dùng Cloud TTS; giọng đọc chỉ là giọng của trình duyệt (Web Speech API, giọng `localService === true`), chọn giọng nữ theo ngôn ngữ nếu máy có, `pitch` xấp xỉ "hạ một nốt", ẩn nút khi thiếu giọng; buổi nghe thử 11–12/12 chuyển thành thử giọng trình duyệt trên iPhone và Android. Phần còn lại của tài liệu giữ nguyên để lưu lịch sử quyết định; không làm theo. Bản gốc: accepted (nhà cung cấp).
 
 ## Context
 - Bộ phát giọng đọc Lời giải thích và thông điệp nguy hiểm bằng 5 ngôn ngữ (E04-REQ-01, 03). Giọng nữ, ấm, nhẹ nhàng, hạ giọng một nốt (E04-REQ-04, 05; OQ-E04-1).

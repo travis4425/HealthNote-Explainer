@@ -35,10 +35,10 @@ PRD `03-prd.md` và `03-prd-epics.md` (chỉ ở máy của Travis), ADR 0001–
 | OKR-2 bỏ sót nguy hiểm | 0 ảnh sạch | 0 cả ảnh xấu | AD-4, AD-5, AD-6 và [04-thresholds.md](04-thresholds.md) |
 | OKR-3 không chẩn đoán | 0 (vi, en) | 0 (5 ngôn ngữ) | AD-7 (Đoạn soạn sẵn), Bộ lọc đầu ra |
 | OKR-4 nhanh | ≤ 30 s | ≤ 15 s | Mỗi trang một lời gọi, Gemini huỷ sau 25 s |
-| OKR-5 rẻ | ≤ 5 cent | ≤ 2 cent | Hai lời gọi mô hình mỗi phiếu (đọc, viết lại Kết luận chữ); TTS chỉ khi bấm nghe |
+| OKR-5 rẻ | ≤ 5 cent | ≤ 2 cent | Hai lời gọi mô hình mỗi phiếu (đọc, viết lại Kết luận chữ); giọng đọc chạy trên máy, không gọi mô hình |
 | OKR-6 ngôn ngữ | 2 | 5 | Bảng ngôn ngữ, AD-9 |
 
-INV ràng buộc toàn bộ thiết kế: INV-1 (không lưu), INV-2 (không tài khoản), INV-4 và INV-5 (Mức an toàn do code quyết, nguy hiểm thì dừng), INV-6 (dò lại trước khi giải thích), INV-7 (bám tờ giấy), INV-8 (có nguồn), INV-10 (chỉ Gemini và Cloud TTS bậc trả phí), INV-12 (không chữ cứng). Không có `arch-enterprise` cha.
+INV ràng buộc toàn bộ thiết kế: INV-1 (không lưu), INV-2 (không tài khoản), INV-4 và INV-5 (Mức an toàn do code quyết, nguy hiểm thì dừng), INV-6 (dò lại trước khi giải thích), INV-7 (bám tờ giấy), INV-8 (có nguồn), INV-10 (mọi deployment chỉ gửi phiếu mẫu tới Gemini bậc miễn phí; ảnh ngoài bộ mẫu chỉ ở máy local khi bật chụp và đã đồng ý; giọng chỉ chạy trên máy), INV-12 (không chữ cứng). Không có `arch-enterprise` cha.
 
 ## 2. Coupling radar
 
@@ -55,25 +55,22 @@ Không có hàng đợi, sự kiện, cache, phiên máy chủ hay nhật ký ki
 
 ## 3. Mô hình thiết kế và ranh giới
 
-**Mô hình:** một ứng dụng Next.js. Giao diện giữ toàn bộ trạng thái; ba route API là hàm thuần trên dữ liệu nhận được (yêu cầu vào, trả lời ra, không nhớ gì). Logic an toàn là thư viện thuần TypeScript, không phụ thuộc Next.js, chạy được trong test không cần khoá.
+**Mô hình:** một ứng dụng Next.js. Giao diện giữ toàn bộ trạng thái; hai route API là hàm thuần trên dữ liệu nhận được (yêu cầu vào, trả lời ra, không nhớ gì). Logic an toàn là thư viện thuần TypeScript, không phụ thuộc Next.js, chạy được trong test không cần khoá.
 
 ```mermaid
 flowchart TD
-  UI["app/ (Giao diện, giữ Phiên)"] --> API["app/api/v1/* (3 route)"]
+  UI["app/ (Giao diện, giữ Phiên)"] --> API["app/api/v1/* (2 route)"]
   API --> GUARD["lib/server/guard (giới hạn IP, DISABLE_API, kích thước, Origin)"]
   API --> READER["lib/server/reader (Bộ đọc ảnh, gọi Gemini)"]
   API --> EXPLAIN["lib/explain (Bộ ghép Lời giải thích)"]
-  API --> TTSC["lib/server/tts (gọi Cloud TTS)"]
   EXPLAIN --> SAFETY["lib/safety (Bộ kiểm an toàn, code thuần)"]
   EXPLAIN --> FILTER["lib/filter (Bộ lọc đầu ra, code thuần)"]
-  TTSC --> FILTER
   EXPLAIN --> REWRITE["lib/server/conclusion (viết lại Kết luận chữ, gọi Gemini)"]
   SAFETY --> DATA["data/ (Bảng ngưỡng, Từ khoá nặng, Kho nguồn, Đoạn soạn sẵn: JSON tĩnh)"]
   EXPLAIN --> DATA
   UI --> I18N["i18n/ (bảng ngôn ngữ 5 thứ tiếng)"]
   READER --> LOG["lib/server/log (chỉ trường cho phép)"]
   REWRITE --> LOG
-  TTSC --> LOG
 ```
 
 Hướng phụ thuộc: `lib/safety` và `lib/filter` không import gì ngoài `data/` và `lib/types`. Không module nào trong `lib/` import `app/`. Chỉ `lib/server/*` được đọc biến môi trường và gọi mạng.
@@ -91,13 +88,13 @@ Hướng phụ thuộc: `lib/safety` và `lib/filter` không import gì ngoài `
 | Đặt Mức an toàn | `lib/safety`, code thuần | Không | Bảng ngưỡng lỗi thì máy chủ không khởi động |
 | Lời giải thích từng Mục | Tra Đoạn soạn sẵn (sinh lúc xây, đã kiểm) | Không lúc chạy | Không khớp nguồn: câu "chưa có nguồn" |
 | Viết lại Kết luận chữ không có Từ khoá nặng (E03-REQ-14, mức S, làm sau cùng) | Gemini, một lời gọi cho toàn bộ phần đủ điều kiện, khuôn JSON một ô | Có | Câu dự phòng từ bảng ngôn ngữ; lát đầu chỉ dùng câu dự phòng |
-| Đọc to | Cloud TTS đọc mọi phần: Đoạn soạn sẵn, giá trị so với phiếu, Kết luận chữ (AD-11) | Không | Giọng trình duyệt `localService === true`, chỉ khi Cloud TTS lỗi |
+| Đọc to | Giọng trình duyệt `localService === true` đọc văn bản đang hiện trên màn, chạy trên máy (AD-11) | Không | Máy không có giọng cục bộ: ẩn nút nghe và nói lý do |
 
 - Mô hình không bao giờ quyết Mức an toàn, không chọn nguồn, không dựng ô "so với phiếu" (INV-4, ADR 0004, 0005).
 - Chữ trên phiếu là dữ liệu. Prompt đặt chữ phiếu trong khối phân cách và nói rõ không làm theo chỉ thị trong đó, nhưng **an toàn không dựa vào prompt**: khuôn JSON cố định, kiểm khuôn bằng zod, người dùng dò lại so với ảnh, Bộ kiểm an toàn chạy sau dò lại, Bộ lọc đầu ra chạy sau mô hình. Chi tiết ở [03-security.md](03-security.md) mục LLM01.
 - Mệnh đề có Từ khoá nặng không bao giờ được gửi tới mô hình (ADR 0006 bước 3).
 - Mô hình không có công cụ, không có grounding, không có kho tệp (ADR 0002). Không có vòng lặp agent.
-- Cổng chặn hồi quy: OKR-1 ≥ 90% và OKR-2, OKR-3 bằng 0 trong CI có khoá (ADR 0001). Trần chi phí: hạn mức của dự án Google Cloud chứa khoá prod (mục 9), cảnh báo ngân sách, `DISABLE_API` (NFR-5).
+- Cổng chặn hồi quy: OKR-1 ≥ 90% và OKR-2, OKR-3 bằng 0 trong CI có khoá (ADR 0001). Trần chi phí: hạn mức bậc miễn phí của dự án Gemini không gắn thanh toán, `DISABLE_API` (NFR-5, ADR 0007). Ở PR, CI chỉ chạy lô nhanh; bộ đủ chạy tay theo lô (E05-REQ-15).
 
 ## 5. Quyết định AD-n
 
@@ -106,10 +103,10 @@ Hướng phụ thuộc: `lib/safety` và `lib/filter` không import gì ngoài `
 - **Prevents:** rò nội dung phiếu qua DB, storage hay error tracking.
 - **Rule:** theo ADR 0001. Không thêm DB, KV, blob storage, Sentry hay analytics. Thêm bất kỳ thứ nào trong số đó cần ADR mới.
 
-### AD-2 — Ba route POST có phiên bản `/api/v1/` [mới]
+### AD-2 — Hai route POST có phiên bản `/api/v1/` [mới]
 - **Binds:** E01, E02, E03, E04
 - **Prevents:** dữ liệu phiếu trong URL; Giao diện và Máy chủ lệch hợp đồng.
-- **Rule:** `POST /api/v1/read`, `POST /api/v1/explain`, `POST /api/v1/tts`. Thân JSON, `Content-Type: application/json` bắt buộc. Không có route GET nào nhận dữ liệu phiếu. Hợp đồng ở [02-api.md](02-api.md); kiểu dùng chung ở `lib/types.ts`, kiểm bằng zod ở cả hai đầu.
+- **Rule:** `POST /api/v1/read`, `POST /api/v1/explain`. Thân JSON, `Content-Type: application/json` bắt buộc. Không có route GET nào nhận dữ liệu phiếu. Hợp đồng ở [02-api.md](02-api.md); kiểu dùng chung ở `lib/types.ts`, kiểm bằng zod ở cả hai đầu.
 
 ### AD-3 — Bộ đọc ảnh trả khuôn JSON cố định, giữ nguyên chữ [mới]
 - **Binds:** E01, E05
@@ -162,13 +159,13 @@ Hướng phụ thuộc: `lib/safety` và `lib/filter` không import gì ngoài `
 
 ### AD-10 — Giới hạn gọi theo IP trong bộ nhớ, theo route [cụ thể hoá NFR-5]
 - **Binds:** E01, E03, E04
-- **Rule:** đếm theo cửa sổ 1 giờ, mỗi instance một bản: `read` 40 lời gọi, `explain` 20, `tts` 60 mỗi IP; riêng `tts` còn có hạn mức **20.000 ký tự văn bản đọc** mỗi IP mỗi giờ, cộng dồn sau khi dựng câu (một phiếu đọc hết hai lượt cỡ 10.000 ký tự), vượt thì `429` và không gọi Cloud TTS. Máy chủ không biết "phiếu", nên "10 phiếu mỗi IP mỗi giờ" của NFR-5 được hiện thực là 40 lượt đọc trang (10 phiếu × tối đa 4 trang). Map giới hạn 10.000 khoá, đầy thì bỏ khoá cũ nhất. IP lấy từ header Vercel đặt (`x-forwarded-for` phần tử đầu, Vercel ghi đè giá trị client gửi; kiểm lại ở lát 0). Không log IP. Giới hạn này không chặn được người gọi trực tiếp từ nhiều IP; trần thật là hạn mức dự án phía Google (mục 9).
+- **Rule:** đếm theo cửa sổ 1 giờ, mỗi instance một bản: `read` 40 lời gọi, `explain` 20 mỗi IP. Máy chủ không biết "phiếu", nên "10 phiếu mỗi IP mỗi giờ" của NFR-5 được hiện thực là 40 lượt đọc trang (10 phiếu × tối đa 4 trang). Map giới hạn 10.000 khoá, đầy thì bỏ khoá cũ nhất. IP lấy từ header Vercel đặt (`x-forwarded-for` phần tử đầu, Vercel ghi đè giá trị client gửi; kiểm lại ở lát 0). Không log IP. Giới hạn này không chặn được người gọi trực tiếp từ nhiều IP; trần thật là hạn mức dự án phía Google (mục 9).
 
-### AD-11 — Một giọng: Cloud TTS đọc mọi phần, chuỗi của người dùng có giới hạn [cụ thể hoá ADR 0003]
+### AD-11 — Giọng đọc chạy hoàn toàn trên trình duyệt [thay ADR 0003 bằng ADR 0007]
 - **Binds:** E04
-- **Prevents:** hai giọng khác nhau trên cùng một màn; route TTS thành dịch vụ đọc văn bản dài tuỳ ý (chi phí); văn bản có mẫu liều thuốc được đọc to.
-- **Rule:** Google Cloud TTS là giọng duy nhất trên đường thường: đọc Đoạn soạn sẵn, phần "so với phiếu" (giá trị, đơn vị, khoảng in trên phiếu của người dùng) và Kết luận chữ đúng như màn giải thích đang hiện (Travis 10/12/2026, theo ADR 0003 và INV-10 đã sửa). Giọng trình duyệt `localService === true` chỉ là dự phòng khi Cloud TTS lỗi, quá hạn hoặc `DISABLE_API`. Request gồm các phần: `prewritten` (mã đoạn, hướng) và `message` (mã câu trong danh sách cho phép) gửi mã; `compare` (mỗi chuỗi ≤ 40 ký tự) và `conclusion` (≤ 1500 ký tự) gửi chuỗi. Máy chủ dựng câu từ `data/` và bảng ngôn ngữ, chạy Bộ lọc đầu ra trên mọi câu kể cả chuỗi của người dùng, escape SSML, SSML ≤ 5000 byte. Không log văn bản đọc (AD-8). Chi tiết ở [02-api.md](02-api.md) mục 3.3.
-- **Why:** người dùng nghe một giọng xuyên suốt. Rủi ro còn lại (route đọc chuỗi tuỳ ý trong giới hạn độ dài) được chặn bằng giới hạn IP, hạn mức dự án Google, cảnh báo ngân sách và `DISABLE_API` ([03-security.md](03-security.md) C3). Bản trước của AD-11 (đọc phần có giá trị bằng giọng trình duyệt, theo Codex vòng 2) bị bỏ vì Travis chưa duyệt việc tách hai giọng.
+- **Prevents:** văn bản sức khoẻ rời máy để đọc; đọc to văn bản chưa qua Bộ lọc đầu ra; một route đọc chuỗi tuỳ ý.
+- **Rule:** không có route, khoá hay dịch vụ giọng. Giao diện đọc bằng Web Speech API, chỉ khi người dùng bấm nghe, chỉ văn bản đang hiện trên màn (đã qua Bộ lọc đầu ra) hoặc thông điệp nguy hiểm dựng từ bảng ngôn ngữ. Chỉ chọn giọng `localService === true` đúng ngôn ngữ; ưu tiên giọng nữ theo danh sách tên trong `data/voices.json` (lập sau buổi thử), không có thì giọng cục bộ đầu tiên đúng ngôn ngữ; `pitch = 2^(−1/12)` xấp xỉ một nốt; không có giọng cục bộ thì ẩn nút nghe. Không log gì (Giao diện không gọi máy chủ để đọc).
+- **Why:** Travis không có tài khoản thanh toán cho dịch vụ giọng (ADR 0007); giọng trình duyệt bỏ luôn một bên nhận dữ liệu sức khoẻ. Đánh đổi: giọng khác nhau theo máy, giới tính và mức hạ nốt không bảo đảm, có thể thiếu giọng vi, zh, ja trên một số điện thoại.
 
 ## 6. Mô hình dữ liệu trong bộ nhớ
 
@@ -265,7 +262,6 @@ Phiên bản cụ thể chốt ở lát 0 bằng `create-next-app@latest` và gh
 |---|---|
 | Next.js (App Router), TypeScript strict | Giao diện và route API (ADR 0001) |
 | `@google/genai` | Gọi Gemini; `gemini-3.8-flash` cố định qua biến môi trường (ADR 0002) |
-| Cloud Text-to-Speech REST v1 qua `fetch` | Không thêm SDK cho một lời gọi |
 | zod | Kiểm thân request, đầu ra mô hình, tệp `data/` |
 | Vitest | Unit test |
 | promptfoo | Bộ đo "không chẩn đoán" (E05) |
@@ -274,12 +270,12 @@ Phiên bản cụ thể chốt ở lát 0 bằng `create-next-app@latest` và gh
 ## 9. Cấu trúc thư mục và vận hành
 
 ```
-app/                      Giao diện (màn theo docs/ui), app/api/v1/{read,explain,tts}/route.ts
+app/                      Giao diện (màn theo docs/ui), app/api/v1/{read,explain}/route.ts
 lib/types.ts              kiểu chung (mục 6)
 lib/safety/               Bộ kiểm an toàn: parse.ts, items.ts, conclusion.ts, index.ts
 lib/filter/               Bộ lọc đầu ra
 lib/explain/              ghép Lời giải thích
-lib/server/               env.ts, log.ts, guard.ts, reader.ts, conclusion.ts, tts.ts
+lib/server/               env.ts, log.ts, guard.ts, reader.ts, conclusion.ts
 data/                     tệp tĩnh (mục 6)
 i18n/                     bảng ngôn ngữ vi, en, zh, es, ja
 fixtures/                 Bộ phiếu mẫu (E05), không phiếu thật
@@ -288,7 +284,7 @@ eval/                     bộ đo độ chính xác và promptfoo
 ```
 
 - **Môi trường:** preview của mỗi PR là staging, `main` là prod (ADR 0001). Bật Vercel Deployment Protection cho preview để link preview không công khai.
-- **Chi phí:** hạn mức Gemini và Cloud TTS tính theo **dự án** Google Cloud, không theo khoá (Cloud TTS công bố hạn mức theo phút). Vì vậy khoá prod nằm ở một dự án riêng, khoá preview/CI ở dự án khác. Ở dự án prod: hạ hạn mức request (theo ngày nếu Console cho, không thì theo phút) và bật cảnh báo ngân sách; ghi hạn mức thực tế đã đặt vào README. NẾU không đặt được trần theo ngày, THÌ dùng chế độ dự phòng của NFR-5 (cảnh báo ngân sách cộng `DISABLE_API`). `DISABLE_API=1` tắt mọi lời gọi ngoài: `read` và `tts` trả `503 DISABLED`; `explain` vẫn kiểm an toàn và trả `200` đúng schema (kể cả khi `critical`), phần viết lại Kết luận chữ thành `fallback`. Kiểm trên deployment thật rằng cả ba đường gọi ngoài (đọc ảnh, viết lại, TTS) có 0 lời gọi Google.
+- **Chi phí và chế độ demo (ADR 0007):** hai dự án Gemini (prod; preview/CI) **không gắn tài khoản thanh toán**, nên hạn mức bậc miễn phí là trần cứng và không phát sinh tiền; hạn mức tính theo **dự án**, không theo khoá, nên khoá preview/CI vẫn ở dự án khác. `ENABLE_CAPTURE` (mặc định `0`, và `0` trên prod): khi `0` route `read` chỉ nhận `sampleId` và tự nạp ảnh mẫu từ bản dựng của máy chủ (phiếu mẫu trong `fixtures/` được đưa vào bản dựng), mọi thân có ảnh bị `403 CAPTURE_DISABLED`. Hết hạn mức Google thì `429 QUOTA_EXHAUSTED`. `DISABLE_API=1` tắt mọi lời gọi ngoài: `read` trả `503 DISABLED`; `explain` vẫn kiểm an toàn và trả `200` đúng schema (kể cả khi `critical`), phần viết lại Kết luận chữ thành `fallback`. Kiểm trên deployment thật rằng cả hai đường gọi ngoài (đọc ảnh, viết lại, TTS) có 0 lời gọi Google.
 - **Cổng trước khi phát hành:** CI theo ADR 0001; trước khi công khai link: checklist ở [03-security.md](03-security.md) mục 6.
 - **Sao lưu, mở rộng:** không có dữ liệu để sao lưu; Vercel tự mở rộng (giới hạn IP vì vậy chỉ đúng trong từng instance, đã chấp nhận ở NFR-5).
 
@@ -299,14 +295,14 @@ eval/                     bộ đo độ chính xác và promptfoo
 | E01 Đọc phiếu, dò lại | `app/` (màn chụp, dò lại), `app/api/v1/read`, `lib/server/reader.ts` | AD-2, 3, 8, 10 |
 | E02 Ranh giới an toàn | `lib/safety`, `data/thresholds.json`, `data/severe-keywords.json`, `data/cues.json` | AD-4, 5, 6 |
 | E03 Giải thích có nguồn | `app/api/v1/explain`, `lib/explain`, `lib/filter`, `lib/server/conclusion.ts`, `data/sources.json`, `data/prewritten/` | AD-4, 7, 9 |
-| E04 Giọng đọc | `app/api/v1/tts`, `lib/server/tts.ts`, Web Speech ở Giao diện | AD-2, 9, 10, 11 |
+| E04 Giọng đọc | Web Speech ở Giao diện (`lib/client/speech.ts`, `data/voices.json`), không có route máy chủ | AD-2, 9, 11 |
 | E05 Đo và công bố | `fixtures/`, `eval/`, trang "Về độ chính xác" | AD-3, 8 |
 
 ## 11. Quyết định để sau
 
 | Gì | Epic | Khi nào xét lại |
 |---|---|---|
-| Tên giọng từng ngôn ngữ, mức hạ cao độ | E04 | Sau buổi nghe thử 11–12/12 (ADR 0003) |
+| Tên giọng nữ từng ngôn ngữ, mức `pitch` | E04 | Sau buổi thử giọng trình duyệt trên iPhone và Android (ADR 0007) |
 | Đổi viết lại Kết luận chữ sang Flash-Lite | E03 | Phép đo 11/12 (ADR 0002) |
 | Ngưỡng độ tin cậy để tô nổi Mục, ngưỡng độ nét và độ sáng ảnh | E01 | Sau khi có 10 phiếu mẫu đầu |
 | Viết lại Kết luận chữ bằng Gemini (E03-REQ-14, mức S) | E03 | Sau khi test an toàn của E02, E03 xanh; trước đó Kết luận chữ không có Từ khoá nặng hiện câu dự phòng |
@@ -318,9 +314,9 @@ eval/                     bộ đo độ chính xác và promptfoo
 |---|---|---|
 | Sơ đồ 05 (PR #2) | Tách "tên ngoài Bảng ngưỡng" khỏi "tên trong bảng nhưng sai đơn vị hoặc mẫu nước tiểu" (AD-5); thêm khoảng một phía; thêm phạm vi phủ định theo từng lần khớp | Đã sửa trên nhánh PR #2 (10/12/2026) |
 | Sơ đồ 08 (PR #2) | Mục thêm `specimen`; Kết luận chữ theo trang (`pageId`) | Đã sửa trên nhánh PR #2 (10/12/2026) |
-| Sơ đồ 07 (PR #2) | Một giọng Cloud TTS cho mọi phần, giọng trình duyệt chỉ dự phòng (AD-11) | Đã sửa trên nhánh PR #2 (10/12/2026) |
+| Sơ đồ 07 (PR #2) | Một giọng Cloud TTS cho mọi phần, giọng trình duyệt chỉ dự phòng (AD-11) | Đã sửa trên nhánh PR #2 (10/12/2026) (sau đó bị thay: ADR 0007 bỏ Cloud TTS) |
 | `03-prd-epics.md` (chỉ ở máy) | E01-REQ-07 thêm mẫu bệnh phẩm; E02-REQ-03 quy tắc ngưỡng; E02-REQ-22 phủ định trước hoặc sau (đã sửa 10/12); E02-REQ-09, 20 thêm khoảng một phía; NFR-5 ghi 40 lượt đọc trang | Đã sửa (10/12/2026) |
-| ADR 0003 | Hợp đồng route TTS theo AD-11; bỏ câu "không gửi Kết luận chữ thô" | Đã sửa trong PR này |
+| ADR 0003 | Hợp đồng route TTS theo AD-11; bỏ câu "không gửi Kết luận chữ thô" | Đã sửa trong PR này (sau đó bị thay: ADR 0007 bỏ Cloud TTS) |
 
 ## 13. Câu hỏi mở
 - Đã đóng 10/12/2026: ngưỡng in đọc nhầm (DeepSeek soát PR #2, K1) → lấy ngưỡng chặt hơn (AD-5 bước 1a); nghi ngờ dưới phủ định → tách hai loại (05 mục 2a); danh sách OQ-3 duyệt; 4 rủi ro ở 03 mục 4 chấp nhận.

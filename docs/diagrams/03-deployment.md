@@ -20,7 +20,7 @@ flowchart TD
         STG["Bản preview cho mỗi PR (staging, địa chỉ riêng mỗi PR, chỉ dùng Bộ phiếu mẫu)"]
         PROD["Bản prod (từ main), tên miền vercel.app, TLS và định tuyến do Vercel, không LB riêng"]
         VC_ENV_STG["Biến môi trường Vercel Preview: khoá Gemini preview hạn mức thấp, DISABLE_API"]
-        VC_ENV_PROD["Biến môi trường Vercel Prod: khoá Gemini prod, khoá Cloud TTS, DISABLE_API"]
+        VC_ENV_PROD["Biến môi trường Vercel Prod: khoá Gemini prod (dự án không gắn thanh toán), ENABLE_CAPTURE=0, DISABLE_API"]
         RB["Rollback: promote lại bản deploy trước trên Vercel"]
 
         VC_ENV_STG -.->|"Cấp cấu hình"| STG
