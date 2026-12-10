@@ -25,7 +25,10 @@ export interface LogEntry {
   rule?: string;
 }
 
-/** Write a single-line JSON log entry with strictly allowlisted keys and safe token values. */
+/**
+ * Write a single-line JSON log entry with strictly allowlisted keys and safe token values.
+ * Never throws and never echoes the bad entry: a logging bug must not turn a successful request into a 500.
+ */
 export function log(entry: LogEntry): void {
   const result = LogEntrySchema.safeParse(entry);
   if (!result.success) {

@@ -35,7 +35,7 @@ describe("log", () => {
     });
   });
 
-  it("throws and writes nothing when an unknown key is present", () => {
+  it("writes only a LOG_INVALID marker when an unknown key is present", () => {
     const writeSpy = vi
       .spyOn(process.stdout, "write")
       .mockImplementation(() => true);
@@ -50,7 +50,7 @@ describe("log", () => {
     expect(writeSpy).not.toHaveBeenCalled();
   });
 
-  it("throws and writes nothing when a string exceeds 64 chars or has disallowed characters", () => {
+  it("writes only a LOG_INVALID marker when a string exceeds 64 chars or has disallowed characters", () => {
     const writeSpy = vi
       .spyOn(process.stdout, "write")
       .mockImplementation(() => true);
