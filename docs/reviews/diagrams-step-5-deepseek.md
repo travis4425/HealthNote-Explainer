@@ -6,10 +6,10 @@ Model: deepseek-reasoner. Diff so với: origin/main. 11 file, 1 lượt, có g�
 
 ## Phát hiện (2)
 
-1. **[TRUNG 80] docs/so-do/04-tuan-tu-doc-anh.md:25** — Trần thân request 4 MB không đủ cho ảnh 3 MB sau base64
+1. **[TRUNG 80] docs/diagrams/04-sequence-read-image.md:25** — Trần thân request 4 MB không đủ cho ảnh 3 MB sau base64
    - Kịch bản: Client nén ảnh tối đa 3 MB rồi gửi JSON base64 (phình ~4/3 ≈ 4 MB) + phần bao JSON, nên ảnh hợp lệ cỡ 3 MB bị R1 từ chối vì 'thân request > 4 MB', người dùng không đọc được phiếu.
    - Sửa: Nâng trần server lên ≥ 4,5 MB (hoặc tính cả base64) và giảm giới hạn client xuống ≤ 2,8 MB, ghi rõ trong hợp đồng API.
-2. **[TRUNG 72] docs/so-do/03-trien-khai.md:24** — Cổng merge đạt dù bỏ qua job an toàn cho PR fork/không đổi AI
+2. **[TRUNG 72] docs/diagrams/03-deployment.md:24** — Cổng merge đạt dù bỏ qua job an toàn cho PR fork/không đổi AI
    - Kịch bản: PR từ fork hoặc PR không đụng phần AI/Kho nguồn/Đoạn soạn sẵn sẽ không chạy CI_KEY (Bộ phiếu mẫu + promptfoo), nhưng GATE 'mọi job đã chạy đều đạt' vẫn cho merge, nên thay đổi logic an toàn có thể vào prod mà không kiểm '0 bỏ sót nguy hiểm'.
    - Sửa: Bắt buộc chạy CI_KEY (hoặc chặn merge thiếu required check) cho mọi PR chạm Bộ kiểm an toàn/Bảng ngưỡng/route, kể cả fork.
 

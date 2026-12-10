@@ -6,13 +6,13 @@ Model: deepseek-chat. Diff so với: HEAD. 1 file, 1 lượt, có gửi kèm ng�
 
 ## Phát hiện (3)
 
-1. **[CAO 85] docs/so-do/07-tuan-tu-giong-doc.md:18** — Gửi giá trị người dùng và Kết luận chữ lên Cloud TTS
+1. **[CAO 85] docs/diagrams/07-sequence-voice.md:18** — Gửi giá trị người dùng và Kết luận chữ lên Cloud TTS
    - Kịch bản: Trước đây phần chứa giá trị người dùng và Kết luận chữ được đọc cục bộ, không gửi máy chủ; nay UI POST các chuỗi này lên route TTS rồi chuyển sang Google Cloud TTS, tức dữ liệu sức khoẻ cá nhân rời khỏi thiết bị tới bên thứ ba, trái cam kết không lưu/log/gửi dữ liệu phiếu.
    - Sửa: Giữ các phần chứa giá trị người dùng/Kết luận chữ ở giọng trình duyệt cục bộ, chỉ gửi Cloud TTS phần có mã soạn sẵn.
-2. **[TRUNG 75] docs/so-do/07-tuan-tu-giong-doc.md:18** — Chuỗi tự do của người dùng vào SSML có thể injection
+2. **[TRUNG 75] docs/diagrams/07-sequence-voice.md:18** — Chuỗi tự do của người dùng vào SSML có thể injection
    - Kịch bản: Route nhận 'Kết luận chữ như đang hiện' và giá trị so với phiếu là chuỗi tự do từ client; nếu escape chỉ xử lý '<' và '&' như mô tả, ký tự '>' hoặc thẻ SSML khác có thể phá cấu trúc SSML gửi Cloud TTS.
    - Sửa: Escape đầy đủ mọi ký tự đặc biệt SSML (<, >, &, ', ") và kiểm tra/loại bỏ thẻ trước khi ghép SSML.
-3. **[TRUNG 70] docs/so-do/07-tuan-tu-giong-doc.md:18** — Giới hạn theo IP dễ bị vượt qua, gây lạm dụng chi phí
+3. **[TRUNG 70] docs/diagrams/07-sequence-voice.md:18** — Giới hạn theo IP dễ bị vượt qua, gây lạm dụng chi phí
    - Kịch bản: Giới hạn 60 lời gọi/20.000 ký tự mỗi giờ theo IP có thể bị né bằng đổi IP/proxy, cho phép lạm dụng Cloud TTS bậc trả phí; đồng thời người dùng chung NAT bị chặn oan.
    - Sửa: Bổ sung giới hạn theo phiên/thiết bị và hạn mức tổng toàn cục, không chỉ theo IP.
 

@@ -98,7 +98,7 @@ Request (bảng **đã dò**, INV-6):
 - Luôn nhận toàn bộ Phiên, không chia lô (ADR 0006 bỏ nhu cầu chia lô). Giao diện chỉ gọi khi mọi trang đã đọc và đã dò (AD-4).
 
 Xử lý (thứ tự cố định, ADR 0006):
-1. `lib/safety` xét từng Mục (AD-5, AD-6) và từng mệnh đề của mọi Kết luận chữ ([05-tu-khoa-nang.md](05-tu-khoa-nang.md)).
+1. `lib/safety` xét từng Mục (AD-5, AD-6) và từng mệnh đề của mọi Kết luận chữ ([05-critical-keywords.md](05-critical-keywords.md)).
 2. Phiên "nguy hiểm": trả ngay, 0 lời gọi mô hình.
 3. Không nguy hiểm: ghép Đoạn soạn sẵn cho từng Mục; mệnh đề có Từ khoá nặng (bị phủ định, hoặc nằm trong cụm ngoại lệ) hiện nguyên văn. Phần còn lại của mọi trang, **không chứa bất kỳ lần khớp Từ khoá nặng nào**, được gửi Gemini **một lần** để viết lại thành **một** đoạn theo khuôn một ô, rồi qua Bộ lọc đầu ra. Bước viết lại là E03-REQ-14 (mức S): lát đầu bỏ qua, phần đó trả `fallback`.
 

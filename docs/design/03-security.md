@@ -114,7 +114,7 @@ Ranh giới tin cậy: (1) mọi thứ từ trình duyệt là không tin cậy,
 | P4 | Đầu ra mô hình hoặc chữ phiếu chứa HTML, script, thẻ SSML | React escape; cấm `dangerouslySetInnerHTML`; escape SSML ở route TTS | Lint; test SSML với `<`, `&` (ADR 0003) | unverified |
 | P5 | Mô hình làm việc ngoài phạm vi (gọi công cụ, mở URL) | Không có công cụ, không grounding, không kho tệp (ADR 0002) | — | n/a |
 | P6 | Lộ system prompt | Prompt không chứa bí mật; prompt nằm công khai trong repo | — | n/a |
-| P7 | Đọc sai làm Mức an toàn sai (thông tin sai) | Mức an toàn chỉ do code đặt sau khi người dùng dò lại; ngưỡng có nguồn ([04-bang-nguong.md](04-bang-nguong.md)); tô nổi Mục độ tin cậy thấp | Bộ đo OKR-2 trên ảnh xấu | unverified |
+| P7 | Đọc sai làm Mức an toàn sai (thông tin sai) | Mức an toàn chỉ do code đặt sau khi người dùng dò lại; ngưỡng có nguồn ([04-thresholds.md](04-thresholds.md)); tô nổi Mục độ tin cậy thấp | Bộ đo OKR-2 trên ảnh xấu | unverified |
 | P8 | Sửa trái phép `data/` (ngưỡng, từ khoá, Đoạn soạn sẵn) | Chỉ đổi qua PR; test và `deepseek-review --deep` bắt buộc (luật 4); kiểm khuôn lúc khởi động | Bảo vệ nhánh `main` ở lát 0 | unverified |
 
 ### 3.6 Telemetry (INV-1, E05-REQ-13)

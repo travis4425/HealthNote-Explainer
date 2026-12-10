@@ -6,7 +6,7 @@ Model: deepseek-reasoner. Diff so với: HEAD~1. 4 file, 1 lượt, có gửi k�
 
 ## Phát hiện (1)
 
-1. **[CAO 72] docs/thiet-ke/05-tu-khoa-nang.md:38** — Cụm nghi ngờ bị phủ định bởi cụm phủ định của mục khác trong mệnh đề
+1. **[CAO 72] docs/design/05-critical-keywords.md:38** — Cụm nghi ngờ bị phủ định bởi cụm phủ định của mục khác trong mệnh đề
    - Kịch bản: Câu "Nghi ngờ ác tính, hạch nách âm tính": theo 2a, cụm phủ định `after` "âm tính" đứng sau trong cùng mệnh đề làm cụm nghi ngờ "nghi ngờ" hết hiệu lực, đồng thời phạm vi phủ định lùi của "âm tính" (không dừng ở dấu phẩy vì sau nó là "hạch", không phải Cụm mở nhận định) phủ luôn "ác tính" → Phiên KHÔNG "nguy hiểm". Trước thay đổi này cụm chưa loại trừ luôn thắng nên câu trên ra "nguy hiểm" — đây là hồi quy bỏ sót nguy hiểm.
    - Sửa: Định nghĩa "bị phủ định" theo đúng phạm vi ở bước 6 và bắt buộc cụm phủ định `after` không được vượt dấu phẩy (hoặc giới hạn ≤3 từ) để phủ cụm nghi ngờ.
 
