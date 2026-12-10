@@ -306,7 +306,7 @@ eval/                     bộ đo độ chính xác và promptfoo
 | Đổi viết lại Kết luận chữ sang Flash-Lite | E03 | Phép đo 11/12 (ADR 0002) |
 | Ngưỡng độ tin cậy để tô nổi Mục, ngưỡng độ nét và độ sáng ảnh | E01 | Sau khi có 10 phiếu mẫu đầu |
 | Viết lại Kết luận chữ bằng Gemini (E03-REQ-14, mức S) | E03 | Sau khi test an toàn của E02, E03 xanh; trước đó Kết luận chữ không có Từ khoá nặng hiện câu dự phòng |
-| Header CSP cụ thể (nonce cho script của Next.js) | lát 0 | Khi dựng lát 0 |
+| ~~Header CSP cụ thể (nonce cho script của Next.js)~~ (đã chốt, xem 03-security W1) | lát 0 | Khi dựng lát 0 |
 
 ## 12. Thay đổi kéo theo cho tài liệu khác
 
