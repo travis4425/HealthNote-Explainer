@@ -349,13 +349,13 @@ async function main() {
 
   if (errors.length > 0) {
     for (const err of errors) {
-      console.error(err);
+      process.stderr.write(`${err}\n`);
     }
     process.exit(1);
   }
 
   if (validateOnly) {
-    console.log(`Validated ${fixtures.length} fixtures.`);
+    process.stdout.write(`Validated ${fixtures.length} fixtures.\n`);
     process.exit(0);
   }
 
@@ -391,10 +391,10 @@ async function main() {
     fs.writeFileSync(answerPath, JSON.stringify(answer, null, 2) + '\n', 'utf8');
   }
 
-  console.log(`Generated ${fixtures.length} fixtures in ${OUT_DIR}.`);
+  process.stdout.write(`Generated ${fixtures.length} fixtures in ${OUT_DIR}.\n`);
 }
 
 main().catch((err) => {
-  console.error(err);
+  process.stderr.write(`${err}\n`);
   process.exit(1);
 });
