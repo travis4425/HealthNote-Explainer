@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  PROMPTFOO_DISABLE_TELEMETRY: "1"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run tests
+        run: npx vitest run
+
+      - name: Build
+        run: npm run build
+
+      - name: Scan static bundle for leaked keys
+        run: node scripts/check-no-keys.mjs .next/static
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
+
+  # E05-S3: Job eval có khoá API sẽ thêm ở đây sau khi nối Gemini:
+  # - Chỉ chạy cho nhánh trong repo, không chạy cho PR từ fork (K3):
+  #   if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+  # - Dùng khoá dự án Gemini `ci` không gắn thanh toán (bậc miễn phí, ADR 0007).
+  # - Chỉ chạy "lô nhanh" cố định 3 phiếu và chỉ khi PR chạm prompt, mô hình hoặc parser (E05-REQ-15).
+  # - Chỉ gửi phiếu mẫu trong fixtures/ (E05-REQ-16).
+  # - Bộ đủ chạy tay theo lô (eval:batch), không chạy mỗi PR.
