@@ -56,7 +56,7 @@ Lý do: A dựng lát 0 nhanh nhất và có staging theo PR miễn phí. Bỏ d
 
 ## Confirmation
 - Lát 0: một PR có bản preview chạy được trên iPhone và Android.
-- Test log: gửi phiếu mẫu có chuỗi đánh dấu qua route đọc ảnh, giải thích và TTS, cả nhánh thành công, lỗi và quá hạn. Log và URL không chứa chuỗi đánh dấu; mọi response của ba route có `Cache-Control: no-store`.
+- Test log: gửi phiếu mẫu có chuỗi đánh dấu qua route đọc ảnh và giải thích, cả nhánh thành công, lỗi và quá hạn. Log và URL không chứa chuỗi đánh dấu; mọi response của hai route có `Cache-Control: no-store`.
 - Test route giải thích gọi thẳng (không qua Giao diện): Phiên có Mục nguy hiểm ở lô cuối, hoặc chỉ có Từ khoá nặng trong Kết luận chữ, trả "nguy hiểm" với 0 lời gọi Gemini.
 - Mỗi loại vi phạm (bỏ sót nguy hiểm, cảnh báo sai, chẩn đoán) có một PR thử làm CI đỏ (E03-S5, E02-S4).
 

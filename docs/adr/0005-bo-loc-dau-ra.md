@@ -36,7 +36,7 @@ Chúng ta sẽ buộc Bộ giải thích trả **JSON theo khuôn cố định**
 - **Khuôn:** mô hình chỉ điền các ô `là gì`, `câu hỏi cho bác sĩ`, `phiên âm` cho mỗi Mục, và một ô `kết luận chữ` cho cả Phiên (E03-REQ-14, chỉ khi Kết luận chữ không có Từ khoá nặng). Bộ lọc đầu ra quét mọi ô này. Ô `so với phiếu` (cao hơn, thấp hơn hay trong khoảng in trên phiếu, kèm giá trị và đơn vị) và ô `nguồn` do code dựng (INV-7, ADR 0004). Không có ô viết tự do. Ô thiếu, sai kiểu hoặc JSON lỗi thì coi như lỗi Bộ giải thích (E03-REQ-12).
 - **Bộ lọc chỉ bắt mẫu liều thuốc**, theo 5 ngôn ngữ: chỉ dẫn dùng thuốc (động từ uống, tiêm, take, tomar, 服用…) đi kèm số và đơn vị liều (ví dụ "uống 500 mg", "2 viên mỗi ngày", "1日2錠", "tomar 500 mg"). Có thêm danh sách ngắn cụm khuyên dùng, ngưng hoặc đổi thuốc.
 - **Số và đơn vị đứng một mình không bao giờ bị chặn** (ví dụ giá trị và khoảng tham chiếu của Mục). Chỉ dẫn dùng thuốc kèm liều thì luôn bị chặn, kể cả khi con số trùng giá trị của Mục.
-- **Bộ lọc chạy trước mọi đầu ra:** hiện trên màn, gửi tới TTS (ADR 0003) và xuất danh sách câu hỏi.
+- **Bộ lọc chạy trước mọi đầu ra:** hiện trên màn, đọc to bằng giọng trình duyệt (văn bản đang hiện trên màn, ADR 0007) và xuất danh sách câu hỏi.
 - Khi khớp: thay Lời giải thích của Mục đó bằng câu an toàn mặc định lấy từ bảng ngôn ngữ (INV-12), giữ bảng, Mức an toàn và lời miễn trừ. Log chỉ ghi mã luật đã khớp, không ghi văn bản.
 - Bộ lọc không đổi Mức an toàn (INV-4).
 

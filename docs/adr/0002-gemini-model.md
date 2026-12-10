@@ -9,11 +9,11 @@ updated: 2026-12-10
 # ADR 0002: Gemini 3.8 Flash cố định phiên bản cho Bộ đọc ảnh và Bộ giải thích
 
 ## Status
-accepted. Travis quyết ngày 10/12/2026 (bước 4). Trả lời OQ-5. Vai trò Bộ giải thích lúc chạy được thay một phần bởi ADR 0006: lúc chạy chỉ còn viết lại Kết luận chữ.
+accepted. Travis quyết ngày 10/12/2026 (bước 4). Trả lời OQ-5. Điều kiện "bậc trả phí" và phần chi phí bị thay một phần bởi ADR 0007 (11/12/2026): chạy bậc miễn phí cho phiếu mẫu, nút chụp tắt trên prod. Vai trò Bộ giải thích lúc chạy được thay một phần bởi ADR 0006: lúc chạy chỉ còn viết lại Kết luận chữ.
 
 ## Context
 - Bộ đọc ảnh trích Mục và Kết luận chữ từ Ảnh phiếu; Bộ giải thích viết Lời giải thích từ Mục đã dò và Kho nguồn.
-- Chỉ gửi dữ liệu phiếu tới dịch vụ bậc trả phí không dùng dữ liệu để huấn luyện (INV-10).
+- ~~Chỉ gửi dữ liệu phiếu tới dịch vụ bậc trả phí không dùng dữ liệu để huấn luyện (INV-10).~~ Thay bởi ADR 0007: dữ liệu phiếu thật chỉ tới dịch vụ không huấn luyện hoặc khi có đồng ý riêng; trên prod chỉ phiếu mẫu tới Gemini bậc miễn phí (INV-10 sửa 11/12).
 - Số trên trang độ chính xác phải lặp lại được (E05-REQ-08, UJ-5). Alias kiểu "latest" làm mô hình đổi mà không ai biết.
 - OKR-1 Good ≥ 95% Mục đúng; OKR-5 Good ≤ 2 cent mỗi phiếu.
 - Giá bậc trả phí (trang giá Google Cloud và Gemini API, tra ngày 10/12/2026), USD mỗi 1 triệu token vào / ra:
@@ -57,8 +57,8 @@ Lý do: A cho chất lượng Flash mới nhất với giá thấp hơn B; C đ�
 ## Consequences
 - Dễ hơn: một mô hình, một bộ khoá, một chỗ thanh toán; số đo gắn với phiên bản cụ thể.
 - Khó hơn: Google có thể ngừng phiên bản cố định; khi đó phải đổi và đo lại.
-- Chi phí: trong thời gian chấm, mỗi phiếu khoảng 2,2 cent theo ước tính, trên OKR-5 Good (≤ 2 cent) nhưng dưới Passable (≤ 5 cent). Phép đo ngày 11/12 và lựa chọn C là đường kéo về dưới 2 cent.
-- Việc kéo theo: Bộ test ghi số token thật mỗi phiếu, gồm token suy luận, các lô và lần thử lại (E01-REQ-23), để thay ước tính ở trên bằng số đo. Chi phí TTS (ADR 0003) báo riêng.
+- Chi phí: ~~mỗi phiếu khoảng 2,2 cent~~ theo ADR 0007 chạy bậc miễn phí nên bằng 0 USD thật; OKR-5 vẫn tính theo giá niêm yết ở bảng trên (khoảng 2,2 cent mỗi phiếu theo ước tính, trên Good, dưới Passable). Phép đo ngày 11/12 và lựa chọn C là đường kéo về dưới 2 cent.
+- Việc kéo theo: Bộ test ghi số token thật mỗi phiếu, gồm token suy luận, các lô và lần thử lại (E01-REQ-23), để thay ước tính ở trên bằng số đo.
 - Rủi ro điều khoản: NẾU Travis đánh giá luồng giải thích vi phạm điều khoản "medical advice", THÌ phải đổi phạm vi hoặc nhà cung cấp; khi đó quyết định này bị thay bằng một ADR mới.
 
 ## Confirmation
