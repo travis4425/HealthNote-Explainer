@@ -43,7 +43,7 @@ Cụm đứng trước hoặc sau **Từ khoá nặng** trong cùng mệnh đề
 _Avoid_: negation word
 
 **Cụm chưa loại trừ** (`UnresolvedCue`):
-Cụm cho biết điều nặng chưa được loại trừ hoặc còn nghi ngờ, ví dụ "không loại trừ", "nghi ngờ", "cannot exclude"; thắng **Cụm phủ định**.
+Cụm cho biết điều nặng chưa được loại trừ hoặc còn nghi ngờ, ví dụ "không loại trừ", "nghi ngờ", "cannot exclude"; thắng **Cụm phủ định**, trừ khi chính cụm nghi ngờ bị phủ định ("không thấy hình ảnh nghi ngờ").
 _Avoid_: phủ định kép, hedge
 
 **Bộ kiểm an toàn** (`SafetyChecker`):

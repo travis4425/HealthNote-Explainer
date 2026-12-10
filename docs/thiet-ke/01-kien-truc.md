@@ -127,7 +127,7 @@ Hướng phụ thuộc: `lib/safety` và `lib/filter` không import gì ngoài `
 - **Prevents:** hai người code hai cách hiểu E02-REQ-06, 07, 08, 09, 20.
 - **Rule:** cho mỗi Mục, theo thứ tự:
   1. **Chọn ngưỡng nguy hiểm.** Quy tắc dùng chung *tra bảng*: chỉ lấy một dòng Bảng ngưỡng khi tên khớp đúng một tên gọi (đã chuẩn hoá, không khớp chuỗi con), mẫu là máu hoặc không rõ, **và** đơn vị của Mục khớp đơn vị của dòng.
-     (a) Ngưỡng nguy hiểm in trên phiếu hợp lệ: phân tích được (cú pháp ở AD-6), không in đơn vị hoặc in đúng đơn vị của Mục, và khi có hai phía thì thấp < cao. Hợp lệ thì dùng nó (E02-REQ-07); nếu chỉ in một phía, phía kia lấy bằng *tra bảng* (nếu được), rồi kiểm lại thấp < cao sau khi ghép, sai thì bỏ phía lấy từ bảng. Không hợp lệ thì coi như không có ngưỡng in.
+     (a) Ngưỡng nguy hiểm in trên phiếu hợp lệ: phân tích được (cú pháp ở AD-6), không in đơn vị hoặc in đúng đơn vị của Mục, và khi có hai phía thì thấp < cao. Hợp lệ thì dùng nó cùng với Bảng ngưỡng (E02-REQ-07, Travis 10/12): nếu Mục *tra bảng* được thì mỗi phía lấy ngưỡng **chặt hơn** giữa ngưỡng in và dòng bảng (phía thấp lấy số lớn hơn, phía cao lấy số nhỏ hơn), phía chỉ một nguồn có thì dùng nguồn đó. Lý do: Bộ đọc ảnh có thể đọc nhầm ngưỡng in ("≥ 6,5" thành "≥ 65") làm ngưỡng lỏng đi. Sau khi ghép mà thấp ≥ cao thì ngưỡng in bị coi là đọc nhầm: bỏ nó, chỉ dùng dòng bảng. Không *tra bảng* được (mẫu nước tiểu, tên không có trong bảng) thì chỉ dùng ngưỡng in. Không hợp lệ thì coi như không có ngưỡng in.
      (b) Không có ngưỡng in hợp lệ: tên khớp Bảng ngưỡng mà mẫu là nước tiểu hoặc khác thì Mục là **"không xác định"**, dừng (Travis 10/12). Tên khớp, mẫu là máu hoặc không rõ, nhưng không có dòng cùng đơn vị: **"không xác định"**, dừng (E02-REQ-06). *Tra bảng* được: dùng dòng đó.
      (c) Tên không có trong Bảng ngưỡng (ví dụ cholesterol) và không có ngưỡng in: không có bước nguy hiểm, sang bước 3.
   2. **Xét nguy hiểm** (E02-REQ-10). Giá trị là số: chạm hoặc vượt ngưỡng (≤ thấp, ≥ cao) là "nguy hiểm". Giá trị có dấu so sánh (`< 20`, `> 400`, `≤`, `≥`) là khoảng một phía: nằm trọn trong miền nguy hiểm thì "nguy hiểm"; giao một phần với miền nguy hiểm thì "không xác định" (không loại trừ được); không giao thì sang bước 3. Số đọc được hai cách (AD-6): xét từng cách, lấy mức nặng nhất.
@@ -323,6 +323,6 @@ eval/                     bộ đo độ chính xác và promptfoo
 | ADR 0003 | Route TTS nhận phần có mã (AD-11) thay cho văn bản | Đã thêm dòng ở mục Status trong PR này (DeepSeek phát hiện 2) |
 
 ## 13. Câu hỏi mở
-- **Ngưỡng in trên phiếu đọc nhầm** (DeepSeek soát PR #2, K1): Bộ đọc ảnh đọc "≥ 6,5" thành "≥ 65" thì ngưỡng in lỏng đi và E02-REQ-07 làm bỏ sót. Phương án: khi Mục cũng *tra bảng* được, dùng ngưỡng **chặt hơn** giữa ngưỡng in và Bảng ngưỡng. Chờ Travis.
-- Đã đóng 10/12/2026: danh sách OQ-3 duyệt; 4 rủi ro ở 03 mục 4 chấp nhận. Còn mở: I6 (03 mục 7).
+- Đã đóng 10/12/2026: ngưỡng in đọc nhầm (DeepSeek soát PR #2, K1) → lấy ngưỡng chặt hơn (AD-5 bước 1a); nghi ngờ dưới phủ định → tách hai loại (05 mục 2a); danh sách OQ-3 duyệt; 4 rủi ro ở 03 mục 4 chấp nhận.
+- Còn mở: I6 (03 mục 7).
 - Xem thêm [03-bao-mat.md](03-bao-mat.md) mục 7 và [05-tu-khoa-nang.md](05-tu-khoa-nang.md) mục 6.

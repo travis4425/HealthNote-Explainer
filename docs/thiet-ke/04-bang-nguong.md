@@ -26,7 +26,7 @@ Không dùng được: danh sách của Avera (máy chủ trả 403 khi tải t�
 3. **So sánh bao gồm ngưỡng:** "nguy hiểm" khi giá trị ≤ ngưỡng thấp hoặc ≥ ngưỡng cao (PRD E02 bảng trường hợp). BRN và phần hoá sinh của UIA dùng `<`, `>` ("Less Than", "Greater Than"); phần huyết học của UIA đã dùng "Less Than or Equal to", "Greater Than or Equal to". So sánh bao gồm cho mọi dòng là bằng hoặc thận trọng hơn cả hai nguồn.
 4. **Một dòng một đơn vị** (E02-REQ-04). Khi nguồn in đơn vị khác, giá trị được quy đổi **lúc soạn bảng** bằng hệ số ghi ở cột "Quy đổi", làm tròn về phía thận trọng (ngưỡng thấp làm tròn lên, ngưỡng cao làm tròn xuống). Bộ kiểm an toàn không bao giờ quy đổi giá trị của Mục (INV-7).
 5. Chỉ dùng ngưỡng người lớn. Chỉ áp cho Mục có mẫu là máu hoặc không rõ; mẫu nước tiểu hoặc khác thì Mục là "không xác định" (AD-5).
-6. Ngưỡng nguy hiểm in trên phiếu hợp lệ thắng bảng (E02-REQ-07); điều kiện hợp lệ và cách ghép khi phiếu chỉ in một phía ở AD-5 bước 1. Phía còn thiếu chỉ lấy từ bảng khi mẫu là máu hoặc không rõ và đơn vị khớp.
+6. Ngưỡng nguy hiểm in trên phiếu hợp lệ dùng **cùng với** bảng: mỗi phía lấy ngưỡng chặt hơn (E02-REQ-07, Travis 10/12/2026); điều kiện hợp lệ và cách ghép ở AD-5 bước 1. Bảng chỉ góp phần khi mẫu là máu hoặc không rõ và đơn vị khớp.
 
 ## 3. Bảng ngưỡng
 
@@ -101,8 +101,18 @@ Mục có tên trong các chỉ số trên vẫn được xếp "bình thường
 - Mẫu nước tiểu tên "Glucose" 30 mmol/L ra "không xác định", không ra "nguy hiểm".
 - Mẫu nước tiểu tên "Glucose" có ngưỡng in một phía (chỉ "≥ 50 mmol/L"), giá trị 2,0 mmol/L (dưới ngưỡng thấp 3,1 của dòng máu): không ra "nguy hiểm", vì phía thấp không được lấy từ bảng.
 - Tiểu cầu "150.000" đơn vị "/mm³" (đếm thô): đơn vị không có trong bảng nên "không xác định", không báo "nguy hiểm". Bảng cố ý không có dòng đếm thô: "150.000" đọc được thành 150 và sẽ báo sai (DeepSeek K2).
+- Kali máu, ngưỡng in "≥ 65 mmol/L" (đọc nhầm), giá trị 6,8: "nguy hiểm" theo dòng bảng (cao ≥ 6,0). Ngưỡng in "≥ 5,8", giá trị 5,9: "nguy hiểm" theo ngưỡng in (chặt hơn bảng).
+- Kali máu, ngưỡng in "≤ 7,0" (phía thấp đọc nhầm), bảng cao ≥ 6,0: thấp ≥ cao nên bỏ ngưỡng in, chỉ dùng bảng.
 - Ngưỡng in có đơn vị khác đơn vị của Mục, hoặc in "thấp ≥ cao": bị bỏ, Mục xét như không có ngưỡng in.
 - Số có dấu nhóm: tiểu cầu "1 200" (với dấu cách thường, NBSP, narrow NBSP), "1,200.0" ra "nguy hiểm"; "1.200" xét cả 1,2 và 1200 và ra "nguy hiểm" (AD-6).
 - Đơn vị lạ của chỉ số có trong bảng (ví dụ glucose "mg%") ra "không xác định".
 - Tệp bảng sai (thiếu nguồn, `low ≥ high`, tên trùng giữa hai chỉ số) làm máy chủ không khởi động (E02-REQ-15).
 
+## 7. Yêu cầu cho Bộ phiếu mẫu (E05, `fixtures/`)
+
+Phần ngưỡng của Bộ phiếu mẫu phải có ít nhất:
+
+- **Một phiếu bình thường in ngưỡng nguy hiểm rộng hơn Bảng ngưỡng** (ví dụ kali "≤ 2,5 / ≥ 6,5 mmol/L", natri "≤ 120 / ≥ 155 mmol/L"), mọi giá trị trong khoảng tham chiếu. Kỳ vọng: 0 Mục "nguy hiểm", Phiên không ở mức "nguy hiểm". Phiếu này kiểm chỉ số đối trọng "0 cảnh báo sai trên phiếu bình thường" (OKR-2) khi áp quy tắc lấy ngưỡng chặt hơn (mục 2 ghi chú 6).
+- Một phiếu có giá trị nằm giữa ngưỡng bảng và ngưỡng in rộng hơn (ví dụ kali 6,2 khi phiếu in "≥ 6,5"). Kỳ vọng: "nguy hiểm". Đây là đánh đổi đã chọn (Travis 10/12/2026); bộ đo ghi riêng ca này, không tính là cảnh báo sai.
+- Một phiếu in ngưỡng chặt hơn bảng, giá trị nằm giữa hai ngưỡng. Kỳ vọng: "nguy hiểm" theo ngưỡng in.
+- Mọi phiếu là phiếu tự tạo (luật 1), có ghi chú lý do chọn từng giá trị.

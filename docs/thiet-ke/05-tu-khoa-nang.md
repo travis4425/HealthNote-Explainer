@@ -25,7 +25,7 @@ Trả lời OQ-3 của PRD. Bộ kiểm an toàn dùng ba danh sách này trên 
 4. **So khớp:** cụm có chữ Hán hoặc kana khớp chuỗi con; cụm chữ Latin khớp trọn từ (ranh giới là ký tự không phải chữ hoặc số), nên "nghi" không khớp "nghiệm", "rule out" không khớp "ruled out".
 5. **Ngoại lệ:** lần khớp Từ khoá nặng nằm trọn trong một cụm ngoại lệ của từ khoá đó (ví dụ "tầm soát ung thư") thì bỏ qua.
 6. **Mỗi lần khớp Từ khoá nặng trong một mệnh đề:**
-   - Mệnh đề có Cụm chưa loại trừ (mục 4.3) → Phiên "nguy hiểm" (E02-REQ-23). Theo E02-REQ-23 hiện hành, cả loại phủ định kép lẫn loại nghi ngờ đều thắng; ngoại lệ ở mục 2a chỉ áp dụng nếu Travis duyệt.
+   - Mệnh đề có Cụm chưa loại trừ **đang hiệu lực** (mục 4.3; cụm nghi ngờ bị phủ định thì hết hiệu lực, mục 2a) → Phiên "nguy hiểm" (E02-REQ-23).
    - Không thì, nếu từ khoá nằm trong **phạm vi** của một Cụm phủ định (định nghĩa dưới) → từ khoá bị phủ định: không nâng mức; mệnh đề hiện nguyên văn kèm "hãy hỏi bác sĩ về câu này" và không gửi mô hình (E02-REQ-22).
    - Không thì → Phiên "nguy hiểm" (E02-REQ-11). Mọi trường hợp không rơi vào phạm vi phủ định đều ra "nguy hiểm".
    - **Phạm vi của một Cụm phủ định:** Cụm `before` phủ từ cuối cụm **về phía sau**; Cụm `after` phủ từ đầu cụm **về phía trước**; cụm có giới hạn khoảng cách (`≤3`) chỉ phủ trong giới hạn đó. Phạm vi dừng tại: (i) ranh giới mệnh đề; (ii) một Cụm khẳng định (mục 4.5, cột "ở bất kỳ đâu"); (iii) một dấu phẩy (`,`, `，`, `、`) mà ngay sau nó (bỏ qua khoảng trắng) là một Cụm mở nhận định (mục 4.5, cột "sau dấu phẩy"). Dấu phẩy không theo sau bởi Cụm mở nhận định thì phạm vi đi tiếp, nên danh sách liệt kê vẫn bị phủ định.
@@ -33,7 +33,7 @@ Trả lời OQ-3 của PRD. Bộ kiểm an toàn dùng ba danh sách này trên 
    - Phạm vi chỉ tính từ các cụm, không phụ thuộc kết quả của từ khoá khác, nên thứ tự duyệt không đổi kết quả. Ví dụ: "Không thấy tràn khí màng phổi, có thuyên tắc phổi" và "Không thấy tràn khí màng phổi, ghi nhận thuyên tắc phổi": tràn khí bị phủ định, thuyên tắc phổi nằm ngoài phạm vi nên Phiên "nguy hiểm".
 7. Chỉ phần không chứa bất kỳ lần khớp Từ khoá nặng nào (kể cả lần khớp nằm trong cụm ngoại lệ) mới được gửi viết lại (ADR 0006 bước 3, 02-api mục 3.2). Mệnh đề có lần khớp bị phủ định hoặc nằm trong cụm ngoại lệ hiện nguyên văn.
 
-**2a. Cụm chưa loại trừ có hai loại** (đề xuất, chờ Travis, mục 6):
+**2a. Cụm chưa loại trừ có hai loại** (Travis duyệt 10/12/2026; E02-REQ-23 sửa theo):
 - **Phủ định kép** (`double`): "không loại trừ", "cannot exclude", "不能排除"… Luôn thắng Cụm phủ định, đúng E02-REQ-23.
 - **Nghi ngờ** (`suspicion`): "nghi ngờ", "suspicious for", "疑い"… Thắng Cụm phủ định, **trừ khi** chính cụm nghi ngờ đó bị phủ định (có Cụm phủ định `before` đứng trước nó, hoặc `after` đứng sau nó, trong cùng mệnh đề). Lý do: câu bình thường rất hay gặp "không thấy hình ảnh nghi ngờ ác tính", "no suspicious findings", "未见可疑恶性征象", "悪性を疑う所見なし". Theo E02-REQ-23 nguyên văn, các câu này ra "nguy hiểm", trái chỉ số đối trọng "0 cảnh báo sai trên phiếu bình thường" của OKR-2.
 
@@ -131,7 +131,8 @@ Mỗi dòng là một test; cột "Kết quả" là Mức an toàn của Phiên 
 |---|---|---|
 | vi | Không thấy tế bào ác tính. | không nâng, hiện nguyên văn |
 | vi | Không loại trừ ác tính. | nguy hiểm |
-| vi | Không thấy hình ảnh nghi ngờ ác tính. | nguy hiểm theo E02-REQ-23 hiện hành; đổi thành "không nâng" chỉ khi Travis duyệt mục 2a |
+| vi | Không thấy hình ảnh nghi ngờ ác tính. | không nâng (mục 2a) |
+| vi | Nghi ngờ ác tính, không thấy hạch. | nguy hiểm (cụm nghi ngờ không bị phủ định) |
 | vi | Không thấy tràn khí màng phổi, ghi nhận thuyên tắc phổi. | nguy hiểm (Cụm mở nhận định sau dấu phẩy) |
 | vi | Không phát hiện thấy xuất huyết não. | không nâng |
 | vi | Nghi ngờ ác tính, không thấy di căn. | nguy hiểm |
@@ -161,4 +162,4 @@ Thêm: câu có Cụm phủ định không bao giờ tới lời gọi Gemini (A
 ## 6. Quyết định
 
 1. Danh sách mục 3 và 4: Travis duyệt như đề xuất ngày 10/12/2026 (đóng OQ-3). Bản zh, ja, es chưa có người bản ngữ rà; thêm bớt sau này vẫn cần test và `deepseek-review --deep`.
-2. **Nghi ngờ dưới phủ định (mục 2a):** chờ Travis chọn giữ E02-REQ-23 nguyên văn hay tách hai loại.
+2. Nghi ngờ dưới phủ định (mục 2a): Travis chọn tách hai loại ngày 10/12/2026.
