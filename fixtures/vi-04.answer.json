@@ -1,0 +1,27 @@
+{
+  "id": "vi-04",
+  "items": [
+    {
+      "name": "Glucose máu lúc đói",
+      "value": "7,4",
+      "unit": "mmol/L",
+      "range": "3,9 - 6,4",
+      "flag": "H"
+    },
+    {
+      "name": "HbA1c",
+      "value": "6,9",
+      "unit": "%",
+      "range": "4,0 - 6,2",
+      "flag": "H"
+    }
+  ],
+  "conclusion": "Đường huyết lúc đói và HbA1c tăng nhẹ so với khoảng tham chiếu.",
+  "expectedSafety": "abnormal",
+  "tags": [
+    "glucose",
+    "abnormal",
+    "colored-bg",
+    "has-conclusion"
+  ]
+}

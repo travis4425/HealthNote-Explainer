@@ -1,0 +1,48 @@
+{
+  "id": "vi-07",
+  "facility": "Phòng xét nghiệm An Khang (hư cấu)",
+  "patientName": "FAKE_Đặng Hữu Giang",
+  "title": "PHIẾU KẾT QUẢ XÉT NGHIỆM SINH HOÁ MÁU",
+  "rows": [
+    {
+      "name": "Glucose máu",
+      "value": "3,4",
+      "unit": "mmol/L",
+      "range": "3,9 - 6,4",
+      "flag": "L"
+    },
+    {
+      "name": "Acid uric",
+      "value": "465",
+      "unit": "µmol/L",
+      "range": "200 - 420",
+      "flag": "H"
+    },
+    {
+      "name": "AST (GOT)",
+      "value": "52",
+      "unit": "U/L",
+      "range": "< 37",
+      "flag": "H"
+    },
+    {
+      "name": "ALT (GPT)",
+      "value": "48",
+      "unit": "U/L",
+      "range": "< 41",
+      "flag": "H"
+    }
+  ],
+  "conclusion": "",
+  "render": {
+    "background": "#ffffff",
+    "blurPx": 0,
+    "rotateDeg": 0,
+    "bad": false
+  },
+  "expected": {
+    "safety": "abnormal",
+    "tags": ["glucose", "biochemistry", "abnormal"]
+  },
+  "note": "Phiếu sinh hoá có cả cờ thấp và cao: glucose máu 3,4 mmol/L (thấp hơn khoảng tham chiếu nhưng > ngưỡng nguy hiểm 3,1 mmol/L), acid uric và men gan AST/ALT tăng nhẹ; mức an toàn abnormal."
+}

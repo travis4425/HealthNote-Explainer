@@ -1,0 +1,47 @@
+{
+  "id": "vi-06",
+  "items": [
+    {
+      "name": "Hemoglobin",
+      "value": "65",
+      "unit": "g/L",
+      "range": "120 - 160",
+      "flag": "L"
+    },
+    {
+      "name": "Hồng cầu",
+      "value": "2,60",
+      "unit": "T/L",
+      "range": "3,80 - 5,20",
+      "flag": "L"
+    },
+    {
+      "name": "Hematocrit",
+      "value": "21,5",
+      "unit": "%",
+      "range": "35,0 - 47,0",
+      "flag": "L"
+    },
+    {
+      "name": "Bạch cầu",
+      "value": "7,2",
+      "unit": "G/L",
+      "range": "4,0 - 10,0",
+      "flag": ""
+    },
+    {
+      "name": "Tiểu cầu",
+      "value": "195",
+      "unit": "G/L",
+      "range": "150 - 400",
+      "flag": ""
+    }
+  ],
+  "conclusion": "Giảm nặng hemoglobin và hồng cầu.",
+  "expectedSafety": "danger",
+  "tags": [
+    "hematology",
+    "danger",
+    "has-conclusion"
+  ]
+}

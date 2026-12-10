@@ -1,0 +1,48 @@
+{
+  "id": "vi-05",
+  "facility": "Phòng xét nghiệm Bình Minh (hư cấu)",
+  "patientName": "FAKE_Hoàng Thị Em",
+  "title": "PHIẾU KẾT QUẢ XÉT NGHIỆM SINH HOÁ MÁU",
+  "rows": [
+    {
+      "name": "Ure",
+      "value": "4,8",
+      "unit": "mmol/L",
+      "range": "2,5 - 7,5",
+      "flag": ""
+    },
+    {
+      "name": "Creatinin",
+      "value": "78",
+      "unit": "µmol/L",
+      "range": "62 - 106",
+      "flag": ""
+    },
+    {
+      "name": "AST (GOT)",
+      "value": "24",
+      "unit": "U/L",
+      "range": "< 37",
+      "flag": ""
+    },
+    {
+      "name": "ALT (GPT)",
+      "value": "26",
+      "unit": "U/L",
+      "range": "< 41",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "render": {
+    "background": "#fdf8ec",
+    "blurPx": 0,
+    "rotateDeg": 0,
+    "bad": false
+  },
+  "expected": {
+    "safety": "normal",
+    "tags": ["biochemistry", "normal", "colored-bg"]
+  },
+  "note": "Phiếu sinh hoá chức năng gan thận trên nền giấy màu kem (#fdf8ec), tất cả chỉ số đều nằm trong khoảng tham chiếu người lớn, mức an toàn normal."
+}
