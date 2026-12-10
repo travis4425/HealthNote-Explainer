@@ -91,7 +91,7 @@ Hướng phụ thuộc: `lib/safety` và `lib/filter` không import gì ngoài `
 | Đặt Mức an toàn | `lib/safety`, code thuần | Không | Bảng ngưỡng lỗi thì máy chủ không khởi động |
 | Lời giải thích từng Mục | Tra Đoạn soạn sẵn (sinh lúc xây, đã kiểm) | Không lúc chạy | Không khớp nguồn: câu "chưa có nguồn" |
 | Viết lại Kết luận chữ không có Từ khoá nặng (E03-REQ-14, mức S, làm sau cùng) | Gemini, một lời gọi cho toàn bộ phần đủ điều kiện, khuôn JSON một ô | Có | Câu dự phòng từ bảng ngôn ngữ; lát đầu chỉ dùng câu dự phòng |
-| Đọc to | Cloud TTS, văn bản do máy chủ dựng từ mã (AD-11) | Không | Giọng trình duyệt `localService === true` |
+| Đọc to | Cloud TTS đọc mọi phần: Đoạn soạn sẵn, giá trị so với phiếu, Kết luận chữ (AD-11) | Không | Giọng trình duyệt `localService === true`, chỉ khi Cloud TTS lỗi |
 
 - Mô hình không bao giờ quyết Mức an toàn, không chọn nguồn, không dựng ô "so với phiếu" (INV-4, ADR 0004, 0005).
 - Chữ trên phiếu là dữ liệu. Prompt đặt chữ phiếu trong khối phân cách và nói rõ không làm theo chỉ thị trong đó, nhưng **an toàn không dựa vào prompt**: khuôn JSON cố định, kiểm khuôn bằng zod, người dùng dò lại so với ảnh, Bộ kiểm an toàn chạy sau dò lại, Bộ lọc đầu ra chạy sau mô hình. Chi tiết ở [03-bao-mat.md](03-bao-mat.md) mục LLM01.
@@ -162,13 +162,13 @@ Hướng phụ thuộc: `lib/safety` và `lib/filter` không import gì ngoài `
 
 ### AD-10 — Giới hạn gọi theo IP trong bộ nhớ, theo route [cụ thể hoá NFR-5]
 - **Binds:** E01, E03, E04
-- **Rule:** đếm theo cửa sổ 1 giờ, mỗi instance một bản: `read` 40 lời gọi, `explain` 20, `tts` 60 mỗi IP. Máy chủ không biết "phiếu", nên "10 phiếu mỗi IP mỗi giờ" của NFR-5 được hiện thực là 40 lượt đọc trang (10 phiếu × tối đa 4 trang). Map giới hạn 10.000 khoá, đầy thì bỏ khoá cũ nhất. IP lấy từ header Vercel đặt (`x-forwarded-for` phần tử đầu, Vercel ghi đè giá trị client gửi; kiểm lại ở lát 0). Không log IP. Giới hạn này không chặn được người gọi trực tiếp từ nhiều IP; trần thật là hạn mức dự án phía Google (mục 9).
+- **Rule:** đếm theo cửa sổ 1 giờ, mỗi instance một bản: `read` 40 lời gọi, `explain` 20, `tts` 60 mỗi IP; riêng `tts` còn có hạn mức **20.000 ký tự văn bản đọc** mỗi IP mỗi giờ, cộng dồn sau khi dựng câu (một phiếu đọc hết hai lượt cỡ 10.000 ký tự), vượt thì `429` và không gọi Cloud TTS. Máy chủ không biết "phiếu", nên "10 phiếu mỗi IP mỗi giờ" của NFR-5 được hiện thực là 40 lượt đọc trang (10 phiếu × tối đa 4 trang). Map giới hạn 10.000 khoá, đầy thì bỏ khoá cũ nhất. IP lấy từ header Vercel đặt (`x-forwarded-for` phần tử đầu, Vercel ghi đè giá trị client gửi; kiểm lại ở lát 0). Không log IP. Giới hạn này không chặn được người gọi trực tiếp từ nhiều IP; trần thật là hạn mức dự án phía Google (mục 9).
 
-### AD-11 — Cloud TTS chỉ đọc văn bản máy chủ tự dựng từ mã [mới, cụ thể hoá ADR 0003]
+### AD-11 — Một giọng: Cloud TTS đọc mọi phần, chuỗi của người dùng có giới hạn [cụ thể hoá ADR 0003]
 - **Binds:** E04
-- **Prevents:** route TTS thành dịch vụ đọc văn bản tuỳ ý (chi phí); văn bản chưa kiểm tới Google.
-- **Rule:** request TTS gửi **phần có mã**, không có chuỗi nào do người gọi tự đặt: `prewritten` (mã đoạn, hướng) và `message` (mã câu trong danh sách cho phép của bảng ngôn ngữ, ví dụ thông điệp nguy hiểm). Máy chủ dựng câu từ `data/` và bảng ngôn ngữ dùng chung với Giao diện, chạy Bộ lọc đầu ra, escape SSML. Phần "so với phiếu" (chứa giá trị của người dùng) và Kết luận chữ không gửi Cloud TTS; Giao diện đọc chúng bằng giọng trình duyệt cục bộ, hoặc không đọc nếu không có giọng cục bộ.
-- **Why:** Codex vòng 1; thay cho phương án ký HMAC.
+- **Prevents:** hai giọng khác nhau trên cùng một màn; route TTS thành dịch vụ đọc văn bản dài tuỳ ý (chi phí); văn bản có mẫu liều thuốc được đọc to.
+- **Rule:** Google Cloud TTS là giọng duy nhất trên đường thường: đọc Đoạn soạn sẵn, phần "so với phiếu" (giá trị, đơn vị, khoảng in trên phiếu của người dùng) và Kết luận chữ đúng như màn giải thích đang hiện (Travis 10/12/2026, theo ADR 0003 và INV-10 đã sửa). Giọng trình duyệt `localService === true` chỉ là dự phòng khi Cloud TTS lỗi, quá hạn hoặc `DISABLE_API`. Request gồm các phần: `prewritten` (mã đoạn, hướng) và `message` (mã câu trong danh sách cho phép) gửi mã; `compare` (mỗi chuỗi ≤ 40 ký tự) và `conclusion` (≤ 1500 ký tự) gửi chuỗi. Máy chủ dựng câu từ `data/` và bảng ngôn ngữ, chạy Bộ lọc đầu ra trên mọi câu kể cả chuỗi của người dùng, escape SSML, SSML ≤ 5000 byte. Không log văn bản đọc (AD-8). Chi tiết ở [02-api.md](02-api.md) mục 3.3.
+- **Why:** người dùng nghe một giọng xuyên suốt. Rủi ro còn lại (route đọc chuỗi tuỳ ý trong giới hạn độ dài) được chặn bằng giới hạn IP, hạn mức dự án Google, cảnh báo ngân sách và `DISABLE_API` ([03-bao-mat.md](03-bao-mat.md) C3). Bản trước của AD-11 (đọc phần có giá trị bằng giọng trình duyệt, theo Codex vòng 2) bị bỏ vì Travis chưa duyệt việc tách hai giọng.
 
 ## 6. Mô hình dữ liệu trong bộ nhớ
 
@@ -318,9 +318,9 @@ eval/                     bộ đo độ chính xác và promptfoo
 |---|---|---|
 | Sơ đồ 05 (PR #2) | Tách "tên ngoài Bảng ngưỡng" khỏi "tên trong bảng nhưng sai đơn vị hoặc mẫu nước tiểu" (AD-5); thêm khoảng một phía; thêm phạm vi phủ định theo từng lần khớp | Đã sửa trên nhánh PR #2 (10/12/2026) |
 | Sơ đồ 08 (PR #2) | Mục thêm `specimen`; Kết luận chữ theo trang (`pageId`) | Đã sửa trên nhánh PR #2 (10/12/2026) |
-| Sơ đồ 07 (PR #2) | TTS nhận phần có mã, không nhận văn bản (AD-11) | Đã sửa trên nhánh PR #2 (10/12/2026) |
+| Sơ đồ 07 (PR #2) | Một giọng Cloud TTS cho mọi phần, giọng trình duyệt chỉ dự phòng (AD-11) | Đã sửa trên nhánh PR #2 (10/12/2026) |
 | `03-prd-epics.md` (chỉ ở máy) | E01-REQ-07 thêm mẫu bệnh phẩm; E02-REQ-03 quy tắc ngưỡng; E02-REQ-22 phủ định trước hoặc sau (đã sửa 10/12); E02-REQ-09, 20 thêm khoảng một phía; NFR-5 ghi 40 lượt đọc trang | Đã sửa (10/12/2026) |
-| ADR 0003 | Route TTS nhận phần có mã (AD-11) thay cho văn bản | Đã thêm dòng ở mục Status trong PR này (DeepSeek phát hiện 2) |
+| ADR 0003 | Hợp đồng route TTS theo AD-11; bỏ câu "không gửi Kết luận chữ thô" | Đã sửa trong PR này |
 
 ## 13. Câu hỏi mở
 - Đã đóng 10/12/2026: ngưỡng in đọc nhầm (DeepSeek soát PR #2, K1) → lấy ngưỡng chặt hơn (AD-5 bước 1a); nghi ngờ dưới phủ định → tách hai loại (05 mục 2a); danh sách OQ-3 duyệt; 4 rủi ro ở 03 mục 4 chấp nhận.

@@ -45,7 +45,7 @@ flowchart LR
   end
   UI -- "HTTPS POST: ảnh base64 / Mục đã dò / văn bản đọc" --> API
   API -- "ảnh + prompt; Kết luận chữ không có Từ khoá nặng" --> GM
-  API -- "văn bản đã qua Bộ lọc đầu ra" --> TTS
+  API -- "câu đã dựng + giá trị so với phiếu + Kết luận chữ, đã qua Bộ lọc đầu ra" --> TTS
   API -. "route, mã lỗi, ms, token, mô hình" .-> VLOG
   GH["GitHub Actions: Bộ phiếu mẫu + khoá preview"] -- "ảnh phiếu mẫu" --> GM
 ```
@@ -96,7 +96,7 @@ Ranh giới tin cậy: (1) mọi thứ từ trình duyệt là không tin cậy,
 |---|---|---|---|---|
 | C1 | Script gọi thẳng `read` liên tục, từ nhiều IP | Giới hạn IP trong bộ nhớ (AD-10, không chặn được nhiều IP); hạn mức của dự án Google Cloud prod (Gemini và Cloud TTS tính theo dự án; TTS công bố theo phút); cảnh báo ngân sách; `DISABLE_API` (01-kien-truc mục 9) | Test giới hạn; Travis đặt hạn mức, cảnh báo và ghi số thực tế vào README; NẾU không đặt được trần theo ngày, THÌ dùng chế độ dự phòng của NFR-5 | unverified |
 | C2 | Trang web khác dùng trình duyệt của khách để gọi API | Bắt buộc `application/json` (preflight bị chặn, không trả CORS); từ chối `Origin` lạ | Test `403 FORBIDDEN_ORIGIN`, test thiếu `Content-Type` | unverified |
-| C3 | Dùng `tts` làm dịch vụ đọc văn bản tuỳ ý; gửi chuỗi tuỳ ý tới Google | AD-11: request chỉ có mã, không có chuỗi tự do; máy chủ tự dựng câu từ `data/` và bảng ngôn ngữ; SSML ≤ 5000 byte; 60 lời gọi mỗi IP mỗi giờ | Test `400` với mã lạ và 0 lời gọi Cloud TTS (02-api mục 6) | unverified |
+| C3 | Dùng `tts` làm dịch vụ đọc văn bản tuỳ ý; gửi chuỗi tuỳ ý tới Google | AD-11 (một giọng): chỉ `compare` (≤ 40 ký tự mỗi chuỗi) và `conclusion` (≤ 1500 ký tự) nhận chuỗi; Bộ lọc đầu ra trên mọi câu; SSML ≤ 5000 byte; 60 lời gọi và 20.000 ký tự đọc mỗi IP mỗi giờ (AD-10); hạn mức dự án Google, cảnh báo ngân sách, `DISABLE_API` | Test `400`, `422` và 0 lời gọi Cloud TTS (02-api mục 6) | gap, low (route vẫn đọc được chuỗi tuỳ ý trong giới hạn; chờ Travis xác nhận chấp nhận, mục 4) |
 | C4 | Ảnh lớn làm tăng token | Thu nhỏ ở trình duyệt; máy chủ từ chối cạnh dài > 4096 px | Bộ đo ghi token mỗi phiếu (E01-REQ-23) | unverified |
 | C5 | Đầu ra mô hình hoặc token suy luận dài | Đặt `maxOutputTokens` cho từng lời gọi và mức suy luận thấp nhất mô hình cho phép; cộng token suy luận vào chi phí | Bộ đo ghi token ra và token suy luận | unverified |
 | C6 | Thử lại chồng tính phí hai lần | Giao diện khoá nút khi đang chờ; máy chủ huỷ sau 25 s (huỷ phía máy chủ có thể không dừng tính phí phía Google) | Test Giao diện | unverified |
@@ -139,7 +139,7 @@ Ranh giới tin cậy: (1) mọi thứ từ trình duyệt là không tin cậy,
 
 ## 4. Quyết định chấp nhận rủi ro
 
-Travis chấp nhận cả bốn dòng ngày 10/12/2026.
+Travis chấp nhận bốn dòng đầu ngày 10/12/2026; dòng C3 thêm sau khi chọn một giọng, chờ Travis xác nhận.
 
 | Rủi ro | Vì sao chấp nhận | Xét lại khi |
 |---|---|---|
@@ -147,6 +147,7 @@ Travis chấp nhận cả bốn dòng ngày 10/12/2026.
 | C9 Giới hạn IP theo instance | Đã chấp nhận ở NFR-5 | Có lưu lượng thật |
 | P2 Câu nặng bị bỏ khỏi `conclusion` do chỉ thị trên phiếu | Người dùng dò lại cạnh ảnh gốc; có ca đo trong bộ mẫu | Bộ đo bắt được một ca bỏ sót |
 | T5 Metadata request trong log Vercel | Không có nội dung phiếu | Đổi nền tảng |
+| C3 Route `tts` đọc chuỗi tuỳ ý trong giới hạn độ dài (do chọn một giọng) | Chi phí bị chặn bởi giới hạn IP, hạn mức dự án và `DISABLE_API`; giá trị và Kết luận chữ tới Google TTS được INV-10 cho phép. **Chờ Travis xác nhận** | Hoá đơn TTS vượt dự tính |
 
 ## 5. Kế hoạch xử lý
 
@@ -166,7 +167,7 @@ Travis chấp nhận cả bốn dòng ngày 10/12/2026.
 - [ ] K6: link preview không mở được khi chưa đăng nhập Vercel.
 - [ ] L1–L4: test chuỗi đánh dấu xanh trên prod build.
 - [ ] T1–T4: không có request ra ngoài từ trang (tab Network), ngoài origin của app.
-- [ ] E01-REQ-24 và NFR-9: ô xác nhận 18 tuổi, thông báo điều khoản Gemini và log có thời hạn của Google ở màn đầu.
+- [ ] E01-REQ-24 và NFR-9: ô xác nhận 18 tuổi, thông báo điều khoản Gemini và log có thời hạn của Google ở màn đầu; thông báo nói rõ khi bấm nghe, giá trị so với phiếu và Kết luận chữ được gửi tới Google Cloud TTS (AD-11).
 
 ## 7. Câu hỏi mở
 
