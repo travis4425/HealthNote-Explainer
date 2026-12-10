@@ -18,12 +18,12 @@ sequenceDiagram
     else Ảnh mờ hoặc tối dưới ngưỡng
         UI-->>BN: Nêu lý do, nhắc chụp lại trước khi gửi
     else Hợp lệ
-        UI->>UI: Thu nhỏ cạnh dài <= 1600 px, JPEG <= 3 MB
+        UI->>UI: Thu nhỏ cạnh dài <= 1600 px, JPEG, chuỗi base64 <= 3 triệu ký tự (khoảng 2,2 MB ảnh)
     end
     Note over UI: Nhiều trang (mức S): mỗi trang một lời gọi, chạy song song, Giao diện gộp Mục và tô nổi Mục trùng tên
 
     BN->>UI: Gửi đọc ảnh
-    UI->>R1: HTTPS POST, thân JSON (1 Ảnh phiếu <= 3 MB)
+    UI->>R1: HTTPS POST, thân JSON (1 Ảnh phiếu, base64 <= 3 triệu ký tự)
     Note over UI: Giao diện tự huỷ chờ sau 30 s
 
     alt Thân request > 4 MB hoặc ảnh giải mã bất thường

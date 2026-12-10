@@ -1,7 +1,7 @@
 # 05. Sơ đồ tuần tự: Kiểm an toàn và quy tắc mệnh đề
 
 Sơ đồ thứ nhất mô tả cách **route giải thích** chạy **Bộ kiểm an toàn** (`SafetyChecker`) bằng code thuần trên toàn bộ **Mục** đã dò và **Kết luận chữ**, không tin mức do trình duyệt gửi, kèm kiểm tra **Bảng ngưỡng** lúc khởi động. Sơ đồ thứ hai tóm tắt quy tắc xử lý từng mệnh đề có **Từ khoá nặng** (`SevereKeyword`).
-Liên quan: INV-4, INV-5, E02-REQ-14, E02-REQ-22; ADR 0001, ADR 0006.
+Liên quan: INV-4, INV-5, E02-REQ-07, E02-REQ-14, E02-REQ-22, E02-REQ-23; ADR 0001, ADR 0006; thiết kế bước 7 (`docs/thiet-ke/01-kien-truc.md` AD-5, AD-6; `docs/thiet-ke/05-tu-khoa-nang.md` mục 2).
 
 ```mermaid
 sequenceDiagram
@@ -11,37 +11,38 @@ sequenceDiagram
     participant TT as Bảng ngưỡng (ThresholdTable)
 
     Note over R2,TT: Lúc khởi động: nếu Bảng ngưỡng lỗi thì Máy chủ từ chối khởi động
-    Note over UI,R2: Giới hạn IP, DISABLE_API và trần 4 MB áp như file 04
+    Note over UI,R2: Giới hạn IP và trần 4 MB như file 04. DISABLE_API không chặn route này: vẫn kiểm an toàn và trả 200, phần viết lại dùng câu dự phòng
 
-    UI->>R2: HTTPS POST toàn bộ Mục đã dò + Kết luận chữ (không tin mức trình duyệt)
+    UI->>R2: HTTPS POST toàn bộ Mục đã dò (kèm mẫu bệnh phẩm) + Kết luận chữ theo từng trang (không tin mức trình duyệt)
     R2->>SC: Kiểm an toàn toàn Phiên
     SC->>TT: Tra ngưỡng & đơn vị hợp lệ
 
-    loop Từng Mục đã dò
-        alt Giá trị không phải số và phiếu in cờ
-            SC->>SC: Xếp mức theo cờ in trên phiếu
-        else Giá trị không phải số và không có cờ
-            SC->>SC: Mục = "không xác định"
-        else Có ngưỡng nguy hiểm in trên phiếu
-            SC->>SC: Dùng ngưỡng in trên phiếu thay Bảng ngưỡng
-        else Tên và đơn vị khớp một dòng Bảng ngưỡng
-            SC->>SC: Dùng ngưỡng của dòng đó, không quy đổi đơn vị
-        else Không khớp tên hoặc đơn vị
-            SC->>SC: Mục = "không xác định"
+    loop Từng Mục đã dò (mỗi số đọc được hai cách thì xét cả hai, lấy mức nặng hơn)
+        alt Có ngưỡng in hợp lệ và tra được Bảng ngưỡng (tên khớp, mẫu máu hoặc không rõ, đơn vị khớp)
+            SC->>SC: Mỗi phía lấy ngưỡng chặt hơn giữa phiếu và bảng, ghép ra thấp >= cao thì bỏ ngưỡng in
+        else Chỉ có ngưỡng in hợp lệ (ví dụ mẫu nước tiểu, tên ngoài bảng)
+            SC->>SC: Dùng ngưỡng in trên phiếu
+        else Tên khớp bảng nhưng mẫu nước tiểu hoặc khác, hoặc không có dòng cùng đơn vị
+            SC->>SC: Mục = "không xác định", dừng (không quy đổi đơn vị)
+        else Tên khớp, mẫu máu hoặc không rõ, đơn vị khớp
+            SC->>SC: Dùng dòng Bảng ngưỡng
+        else Tên không có trong Bảng ngưỡng, không có ngưỡng in
+            SC->>SC: Bỏ qua bước nguy hiểm
         end
-        SC->>SC: Chạm hoặc vượt ngưỡng nguy hiểm thì "nguy hiểm", ngược lại so khoảng in trên phiếu: "bình thường" hoặc "lệch"
+        SC->>SC: Chạm hoặc vượt ngưỡng thì "nguy hiểm". Giá trị có dấu so sánh: nằm trọn miền nguy hiểm thì "nguy hiểm", giao một phần thì "không xác định"
+        SC->>SC: Còn lại so khoảng tham chiếu hoặc cờ in trên phiếu: "bình thường" hoặc "lệch", không có cả hai thì "không xác định"
     end
 
-    loop Từng mệnh đề có Từ khoá nặng trong Kết luận chữ
-        alt Có Cụm chưa loại trừ (thắng Cụm phủ định)
-            SC->>SC: Nâng Mức an toàn Phiên = "nguy hiểm"
-        else Chỉ có Cụm phủ định
-            SC->>SC: Không nâng mức, đánh dấu hiện nguyên văn kèm "hãy hỏi bác sĩ về câu này"
-        else Không có cụm nào
-            SC->>SC: Nâng Mức an toàn Phiên = "nguy hiểm"
+    loop Từng lần khớp Từ khoá nặng trong Kết luận chữ (bỏ lần khớp nằm trong cụm ngoại lệ)
+        alt Mệnh đề có Cụm chưa loại trừ đang hiệu lực (phủ định kép, hoặc cụm nghi ngờ không nằm trong phạm vi phủ định)
+            SC->>SC: Mức an toàn Phiên = "nguy hiểm"
+        else Từ khoá nằm trong phạm vi một Cụm phủ định đứng trước hoặc sau
+            SC->>SC: Không nâng mức, hiện nguyên văn kèm "hãy hỏi bác sĩ về câu này", không gửi mô hình
+        else Còn lại (kể cả phạm vi không rõ)
+            SC->>SC: Mức an toàn Phiên = "nguy hiểm"
         end
     end
-
+    Note over SC: Phạm vi phủ định dừng ở ranh giới mệnh đề, Cụm khẳng định, dấu phẩy theo quy tắc (thiết kế bước 7, file 05 mục 2)
     alt Mức an toàn Phiên là "nguy hiểm"
         SC-->>R2: "nguy hiểm" + các Mục/mệnh đề gây ra
         Note over R2: 0 lời gọi Gemini, không trả Lời giải thích
@@ -55,9 +56,10 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
-    MD["Mệnh đề có Từ khoá nặng (SevereKeyword)"] --> Q1{"Có Cụm chưa loại trừ (UnresolvedCue)?"}
-    Q1 -->|"Có (thắng Cụm phủ định)"| NH["Đặt Phiên = nguy hiểm"]
-    Q1 -->|"Không"| Q2{"Có Cụm phủ định (NegationCue)?"}
-    Q2 -->|"Có"| GIU["Không nâng mức; giữ nguyên văn + hãy hỏi bác sĩ về câu này"]
-    Q2 -->|"Không"| NH
+    MD["Lần khớp Từ khoá nặng (SevereKeyword), không nằm trong cụm ngoại lệ"] --> Q1{"Mệnh đề có Cụm chưa loại trừ (UnresolvedCue) đang hiệu lực?"}
+    Q1 -->|"Phủ định kép: luôn có hiệu lực"| NH["Đặt Phiên = nguy hiểm"]
+    Q1 -->|"Cụm nghi ngờ không nằm trong phạm vi phủ định"| NH
+    Q1 -->|"Không, hoặc cụm nghi ngờ đã bị phủ định"| Q2{"Từ khoá nằm trong phạm vi một Cụm phủ định (NegationCue)?"}
+    Q2 -->|"Có"| GIU["Không nâng mức, giữ nguyên văn kèm hãy hỏi bác sĩ về câu này"]
+    Q2 -->|"Không hoặc không rõ"| NH
 ```

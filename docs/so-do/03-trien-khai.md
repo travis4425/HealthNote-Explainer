@@ -11,7 +11,7 @@ flowchart TD
     subgraph GHA["GitHub Actions (CI)"]
         CI_FREE["Job không cần khoá: lint, typecheck, unit test, Bảng ngưỡng, Bộ kiểm an toàn, Bộ lọc đầu ra"]
         CI_KEY["Job có khoá (chỉ nhánh trong repo, không chạy cho fork): Bộ phiếu mẫu + promptfoo (tắt telemetry)"]
-        GATE{"Mọi job đã chạy đều đạt? (0 bỏ sót nguy hiểm, 0 cảnh báo sai, 0 vi phạm OKR-3)"}
+        GATE{"Job không cần khoá đạt? Và nếu PR thuộc diện cần job có khoá: job đó đã chạy và đạt? (0 bỏ sót nguy hiểm, 0 cảnh báo sai, 0 vi phạm OKR-3)"}
         GH_ENV["Biến môi trường GitHub: khoá Gemini preview hạn mức thấp"]
         GH_ENV -.->|"Cấp khoá"| CI_KEY
     end
@@ -29,11 +29,12 @@ flowchart TD
     end
 
     DEV -->|"Mở / cập nhật PR"| CI_FREE
-    DEV -->|"Nếu là nhánh trong repo & đổi phần AI / Kho nguồn / Đoạn soạn sẵn / fixtures"| CI_KEY
+    DEV -->|"PR đổi đọc ảnh, prompt, cấu hình mô hình, Bảng ngưỡng, Bộ kiểm an toàn, Bộ lọc đầu ra, Kho nguồn, Đoạn soạn sẵn hoặc fixtures (chỉ nhánh trong repo)"| CI_KEY
     DEV -->|"Tự động tạo preview"| STG
 
     CI_FREE --> GATE
     CI_KEY --> GATE
     GATE -->|"Đạt mới cho merge"| MAIN
+    GATE -->|"PR từ fork thuộc diện cần job có khoá: job không chạy nên chặn merge; người duyệt đưa thay đổi sang nhánh trong repo để chạy"| DEV
     MAIN -->|"Tự động deploy"| PROD
 ```

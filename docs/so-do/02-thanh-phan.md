@@ -52,7 +52,7 @@ flowchart LR
     GM["Gemini API (bậc trả phí)"]
     TTS["Google Cloud TTS (bậc trả phí)"]
 
-    UI -->|"HTTPS POST, thân JSON (1 Ảnh phiếu ≤ 3 MB), Cache-Control: no-store"| R1
+    UI -->|"HTTPS POST, thân JSON (1 Ảnh phiếu, chuỗi base64 ≤ 3 triệu ký tự, khoảng 2,2 MB ảnh), Cache-Control: no-store"| R1
     UI -->|"HTTPS POST, thân JSON (toàn bộ Mục đã dò + Kết luận chữ), no-store"| R2
     UI -->|"HTTPS POST, thân JSON (văn bản đã qua kiểm), trả âm thanh no-store"| R3
 
