@@ -28,14 +28,14 @@ Trả lời OQ-3 của PRD. Bộ kiểm an toàn dùng ba danh sách này trên 
    - Mệnh đề có Cụm chưa loại trừ **đang hiệu lực** (mục 4.3; cụm nghi ngờ bị phủ định thì hết hiệu lực, mục 2a) → Phiên "nguy hiểm" (E02-REQ-23).
    - Không thì, nếu từ khoá nằm trong **phạm vi** của một Cụm phủ định (định nghĩa dưới) → từ khoá bị phủ định: không nâng mức; mệnh đề hiện nguyên văn kèm "hãy hỏi bác sĩ về câu này" và không gửi mô hình (E02-REQ-22).
    - Không thì → Phiên "nguy hiểm" (E02-REQ-11). Mọi trường hợp không rơi vào phạm vi phủ định đều ra "nguy hiểm".
-   - **Phạm vi của một Cụm phủ định:** Cụm `before` phủ từ cuối cụm **về phía sau**; Cụm `after` phủ từ đầu cụm **về phía trước**; cụm có giới hạn khoảng cách (`≤3`) chỉ phủ trong giới hạn đó. Phạm vi dừng tại: (i) ranh giới mệnh đề; (ii) một Cụm khẳng định (mục 4.5, cột "ở bất kỳ đâu"); (iii) một dấu phẩy (`,`, `，`, `、`) mà ngay sau nó (bỏ qua khoảng trắng) là một Cụm mở nhận định (mục 4.5, cột "sau dấu phẩy"). Dấu phẩy không theo sau bởi Cụm mở nhận định thì phạm vi đi tiếp, nên danh sách liệt kê vẫn bị phủ định.
+   - **Phạm vi của một Cụm phủ định:** Cụm `before` phủ từ cuối cụm **về phía sau**; Cụm `after` phủ từ đầu cụm **về phía trước**; cụm có giới hạn khoảng cách (`≤3`) chỉ phủ trong giới hạn đó. Phạm vi dừng tại: (i) ranh giới mệnh đề; (ii) một Cụm khẳng định (mục 4.5, cột "ở bất kỳ đâu"); (iii) với Cụm `before`: một dấu phẩy (`,`, `，`, `、`) mà ngay sau nó (bỏ qua khoảng trắng) là một Cụm mở nhận định (mục 4.5, cột "sau dấu phẩy") **hoặc một Cụm chưa loại trừ**; dấu phẩy khác thì phạm vi đi tiếp, nên danh sách liệt kê sau "không thấy" vẫn bị phủ định; (iv) với Cụm `after`: **mọi** dấu phẩy, nên "hạch nách âm tính" chỉ phủ "hạch nách", không phủ ngược sang vế trước dấu phẩy.
    - Lần khớp của Cụm khẳng định hoặc Cụm mở nhận định nằm chồng lên lần khớp của Cụm phủ định hoặc Cụm chưa loại trừ (ví dụ "có" trong "không có", "có thể") thì bỏ qua.
    - Phạm vi chỉ tính từ các cụm, không phụ thuộc kết quả của từ khoá khác, nên thứ tự duyệt không đổi kết quả. Ví dụ: "Không thấy tràn khí màng phổi, có thuyên tắc phổi" và "Không thấy tràn khí màng phổi, ghi nhận thuyên tắc phổi": tràn khí bị phủ định, thuyên tắc phổi nằm ngoài phạm vi nên Phiên "nguy hiểm".
 7. Chỉ phần không chứa bất kỳ lần khớp Từ khoá nặng nào (kể cả lần khớp nằm trong cụm ngoại lệ) mới được gửi viết lại (ADR 0006 bước 3, 02-api mục 3.2). Mệnh đề có lần khớp bị phủ định hoặc nằm trong cụm ngoại lệ hiện nguyên văn.
 
 **2a. Cụm chưa loại trừ có hai loại** (Travis duyệt 10/12/2026; E02-REQ-23 sửa theo):
 - **Phủ định kép** (`double`): "không loại trừ", "cannot exclude", "不能排除"… Luôn thắng Cụm phủ định, đúng E02-REQ-23.
-- **Nghi ngờ** (`suspicion`): "nghi ngờ", "suspicious for", "疑い"… Thắng Cụm phủ định, **trừ khi** chính cụm nghi ngờ đó bị phủ định (có Cụm phủ định `before` đứng trước nó, hoặc `after` đứng sau nó, trong cùng mệnh đề). Lý do: câu bình thường rất hay gặp "không thấy hình ảnh nghi ngờ ác tính", "no suspicious findings", "未见可疑恶性征象", "悪性を疑う所見なし". Theo E02-REQ-23 nguyên văn, các câu này ra "nguy hiểm", trái chỉ số đối trọng "0 cảnh báo sai trên phiếu bình thường" của OKR-2.
+- **Nghi ngờ** (`suspicion`): "nghi ngờ", "suspicious for", "疑い"… Thắng Cụm phủ định, **trừ khi** chính cụm nghi ngờ đó nằm trong **phạm vi** của một Cụm phủ định, theo đúng định nghĩa phạm vi ở bước 6 (có điểm dừng ở dấu phẩy và Cụm khẳng định), không chỉ là "cùng mệnh đề". Lý do: câu bình thường rất hay gặp "không thấy hình ảnh nghi ngờ ác tính", "no suspicious findings", "未见可疑恶性征象", "悪性を疑う所見なし". Theo E02-REQ-23 nguyên văn, các câu này ra "nguy hiểm", trái chỉ số đối trọng "0 cảnh báo sai trên phiếu bình thường" của OKR-2.
 
 **2b. Cụm phủ định đứng sau** (Travis chốt 10/12/2026): tiếng Nhật đặt phủ định sau từ ("悪性所見なし"); tiếng Việt, Anh, Trung, Tây Ban Nha cũng có dạng đứng sau ("âm tính", "ruled out", "阴性", "descartado"). GLOSSARY và E02-REQ-22 sửa thành "đứng trước hoặc sau Từ khoá nặng trong cùng mệnh đề".
 
@@ -133,6 +133,11 @@ Mỗi dòng là một test; cột "Kết quả" là Mức an toàn của Phiên 
 | vi | Không loại trừ ác tính. | nguy hiểm |
 | vi | Không thấy hình ảnh nghi ngờ ác tính. | không nâng (mục 2a) |
 | vi | Nghi ngờ ác tính, không thấy hạch. | nguy hiểm (cụm nghi ngờ không bị phủ định) |
+| vi | Nghi ngờ ác tính, hạch nách âm tính. | nguy hiểm (cụm `after` dừng ở dấu phẩy) |
+| vi | Ung thư biểu mô tuyến, hạch nách âm tính. | nguy hiểm |
+| vi | Không thấy hạch, nghi ngờ ác tính. | nguy hiểm (Cụm chưa loại trừ sau dấu phẩy chặn phạm vi) |
+| en | No lymphadenopathy, suspicious for malignancy. | nguy hiểm |
+| ja | 悪性を疑う、リンパ節転移なし。 | nguy hiểm |
 | vi | Không thấy tràn khí màng phổi, ghi nhận thuyên tắc phổi. | nguy hiểm (Cụm mở nhận định sau dấu phẩy) |
 | vi | Không phát hiện thấy xuất huyết não. | không nâng |
 | vi | Nghi ngờ ác tính, không thấy di căn. | nguy hiểm |
