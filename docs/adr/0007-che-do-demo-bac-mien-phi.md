@@ -64,6 +64,7 @@ Chúng ta sẽ chọn **B**.
 - Báo cáo độ chính xác chỉ sinh khi mọi phiếu của bộ đã có kết quả **từ cùng một phiên bản** mô hình, prompt, Kho nguồn và Bộ phiếu mẫu; đổi phiên bản thì tiến độ cũ bị bỏ. Báo cáo ghi số lô, ngày chạy từng lô; không chọn lô đẹp (E05-REQ-08, 14).
 - CI mỗi PR chỉ chạy **lô nhanh cố định** (khoảng 6 phiếu: UJ-1, UJ-2, một phiếu nền màu, hai ảnh xấu, một phiếu có Kết luận chữ). Bộ đủ chạy tay theo lô trước khi merge PR đổi prompt hoặc phần đọc ảnh, và ghi kết quả vào PR (luật 6); số liệu trên trang độ chính xác luôn lấy từ bộ đủ.
 - Tiến độ và báo cáo gắn với một **dấu vân tay phiên bản** (prompt, cấu hình, tên mô hình trả về, pipeline đọc, parser, Bộ kiểm an toàn, Bộ lọc, Kho nguồn, fixtures, đáp án, mã chấm); đổi một thành phần thì bỏ tiến độ cũ, đổi mô hình trả về giữa các lô thì dừng gộp. Ghi checkpoint nguyên tử theo từng phiếu, không để hai tiến trình ghi cùng lượt; phiếu lỗi hạ tầng không có kết quả thì chạy lại. **Kết quả ghi sẵn không bao giờ được tính là kết quả đọc ảnh.** Báo cáo nêu số phiếu dự kiến, số hoàn tất, mẫu số từng chỉ số, tiêu chí đạt.
+- **Lịch prompt (Travis chốt 11/12/2026).** Đóng băng prompt ngày **20/12** (sau mốc này một thay đổi prompt kéo theo chạy lại cả bộ, luật 6, nên không còn chỗ trống). Chạy bộ đủ và ghi sẵn kết quả đọc (mặc định trên prod) vào **21–23/12/2026** trên dự án Gemini `eval`, theo lô `eval:batch`; từ 23/12 chỉ ghép báo cáo, quay demo và nộp (hạn Devpost 26/12 05:00 GMT+7). Mốc này nằm ở milestone E03 và E04+E05 của GitHub.
 - **Luật 6 thành điều kiện merge:** PR đổi prompt, mô hình hoặc cấu hình mô hình, pipeline đọc, parser, Kho nguồn hay Bộ phiếu mẫu phải đính kèm báo cáo bộ đủ đạt, gắn với dấu vân tay của bản sắp merge; đổi tiếp thứ ảnh hưởng thì báo cáo hết hiệu lực; hết hạn mức thì trạng thái là "đang chờ đánh giá". PR từ fork: Travis rà mã rồi chạy job có khoá trên chính mã đó; báo cáo phải khớp dấu vân tay của bản sắp merge. Kiểm thử không cần khoá (an toàn, bộ lọc) vẫn chạy mọi PR.
 - Chi phí báo cáo vẫn **quy đổi theo giá niêm yết bậc trả phí** (ADR 0002) để OKR-5 không đẹp lên chỉ vì chạy free.
 
@@ -73,7 +74,7 @@ Lý do: B là phương án duy nhất vừa không tốn tiền, không cần t�
 
 ## Consequences
 - Dễ hơn: chi phí bằng 0; không cần theo dõi ngân sách; không route TTS, không khoá TTS, không SSML; ít bề mặt tấn công.
-- Khó hơn: iterate prompt chậm (bộ đủ cần nhiều lô, có thể qua nhiều ngày); giám khảo không thử phiếu riêng trên prod; phải làm đường "kết quả ghi sẵn" và hai trạng thái giao diện (demo, chụp).
+- Khó hơn: iterate prompt chậm (bộ đủ cần nhiều lô, có thể qua nhiều ngày; vì vậy prompt đóng băng 20/12 và bộ đủ chạy 21–23/12, không còn chỗ cho vòng chạy lại thứ hai); giám khảo không thử phiếu riêng trên prod; phải làm đường "kết quả ghi sẵn" và hai trạng thái giao diện (demo, chụp).
 - Giọng không đồng đều: tuỳ máy; có thể không có giọng cục bộ cho vi, zh, ja trên một số điện thoại (nút nghe bị ẩn); giới tính giọng và mức hạ nốt không bảo đảm. Ghi vào "giới hạn đã biết" (NFR-9). OKR-6 (giọng chạy được trên iPhone và Android) có thể thấp hơn kế hoạch.
 - Rủi ro còn lại: hạn mức miễn phí cạn đúng lúc chấm. Giảm bằng kết quả ghi sẵn, giới hạn IP (AD-10) và `DISABLE_API`.
 - Rủi ro điều khoản: bậc miễn phí cũng chịu điều khoản "medical advice" và 18 tuổi của ADR 0002; NFR-9 thêm một dòng về dữ liệu của bậc miễn phí.
