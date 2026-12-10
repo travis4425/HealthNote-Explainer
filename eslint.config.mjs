@@ -16,6 +16,13 @@ const eslintConfig = defineConfig([
         "indexedDB",
         "caches",
       ],
+      // window.localStorage và globalThis.localStorage không lọt qua no-restricted-globals.
+      "no-restricted-properties": [
+        "error",
+        ...["window", "globalThis", "self"].flatMap((object) =>
+          ["localStorage", "sessionStorage", "indexedDB", "caches"].map((property) => ({ object, property })),
+        ),
+      ],
     },
   },
   // Override default ignores of eslint-config-next.
