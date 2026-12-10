@@ -316,10 +316,10 @@ eval/                     bộ đo độ chính xác và promptfoo
 
 | Tài liệu | Sửa gì | Ở đâu |
 |---|---|---|
-| Sơ đồ 05 (PR #2) | Tách "tên ngoài Bảng ngưỡng" khỏi "tên trong bảng nhưng sai đơn vị hoặc mẫu nước tiểu" (AD-5); thêm khoảng một phía; thêm phạm vi phủ định theo từng lần khớp | Sửa trên nhánh PR #2 sau khi Travis duyệt bước 7 |
-| Sơ đồ 08 (PR #2) | Mục thêm `specimen`; Kết luận chữ theo trang (`pageId`) | như trên |
-| Sơ đồ 07 (PR #2) | TTS nhận phần có mã, không nhận văn bản (AD-11) | như trên |
-| `03-prd-epics.md` (chỉ ở máy) | E01-REQ-07 thêm mẫu bệnh phẩm; E02-REQ-03 quy tắc ngưỡng; E02-REQ-22 phủ định trước hoặc sau (đã sửa 10/12); E02-REQ-09, 20 thêm khoảng một phía; NFR-5 ghi 40 lượt đọc trang | Claude sửa sau khi Travis duyệt |
+| Sơ đồ 05 (PR #2) | Tách "tên ngoài Bảng ngưỡng" khỏi "tên trong bảng nhưng sai đơn vị hoặc mẫu nước tiểu" (AD-5); thêm khoảng một phía; thêm phạm vi phủ định theo từng lần khớp | Đã sửa trên nhánh PR #2 (10/12/2026) |
+| Sơ đồ 08 (PR #2) | Mục thêm `specimen`; Kết luận chữ theo trang (`pageId`) | Đã sửa trên nhánh PR #2 (10/12/2026) |
+| Sơ đồ 07 (PR #2) | TTS nhận phần có mã, không nhận văn bản (AD-11) | Đã sửa trên nhánh PR #2 (10/12/2026) |
+| `03-prd-epics.md` (chỉ ở máy) | E01-REQ-07 thêm mẫu bệnh phẩm; E02-REQ-03 quy tắc ngưỡng; E02-REQ-22 phủ định trước hoặc sau (đã sửa 10/12); E02-REQ-09, 20 thêm khoảng một phía; NFR-5 ghi 40 lượt đọc trang | Đã sửa (10/12/2026) |
 | ADR 0003 | Route TTS nhận phần có mã (AD-11) thay cho văn bản | Đã thêm dòng ở mục Status trong PR này (DeepSeek phát hiện 2) |
 
 ## 13. Câu hỏi mở
