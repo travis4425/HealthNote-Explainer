@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const SRC_DIR = path.resolve('eval/fixtures-src');
 const OUT_DIR = path.resolve('fixtures');
+const FONT_DIR = path.resolve('eval/fonts');
 const EXPECTED_COUNT = 10;
 const REQUIRED_SAMPLE_LABEL = 'PHIẾU MẪU — DỮ LIỆU GIẢ';
 const VALID_FLAGS = new Set(['H', 'L', '']);
@@ -11,10 +12,10 @@ const VALID_SAFETY = new Set(['normal', 'abnormal', 'danger']);
 const RENDER_CONFIG = {
   width: 1200,
   sampleLabel: REQUIRED_SAMPLE_LABEL,
+  // Phông Noto Sans (OFL) nằm trong repo để ảnh vẽ giống nhau ở mọi máy; ja/zh thêm phông ở E05-S2.
   fonts: [
-    { path: 'C:/Windows/Fonts/segoeui.ttf', family: 'SegoeUI' },
-    { path: 'C:/Windows/Fonts/YuGothR.ttc', family: 'YuGothic' },
-    { path: 'C:/Windows/Fonts/msyh.ttc', family: 'YaHei' },
+    { path: path.join(FONT_DIR, 'NotoSans-Regular.ttf'), family: 'NotoSans' },
+    { path: path.join(FONT_DIR, 'NotoSans-Bold.ttf'), family: 'NotoSans' },
   ],
 };
 
@@ -158,10 +159,8 @@ function loadFixtures() {
   return { fixtures, errors };
 }
 
-function fontForId(id) {
-  if (id.startsWith('ja-')) return 'YuGothic';
-  if (id.startsWith('zh-')) return 'YaHei';
-  return 'SegoeUI';
+function fontForId() {
+  return 'NotoSans';
 }
 
 function wrapText(ctx, text, maxWidth) {
@@ -362,8 +361,8 @@ async function main() {
 
   const { createCanvas, GlobalFonts } = await import('@napi-rs/canvas');
   for (const font of RENDER_CONFIG.fonts) {
-    if (fs.existsSync(font.path)) {
-      GlobalFonts.registerFromPath(font.path, font.family);
+    if (!GlobalFonts.registerFromPath(font.path, font.family)) {
+      throw new Error(`Không nạp được phông: ${font.path}`);
     }
   }
 
