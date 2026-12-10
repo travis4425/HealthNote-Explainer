@@ -69,7 +69,9 @@ var STRINGS = {
     "lim.h": "Giới hạn đã biết",
     "lim.1": "Bộ phiếu mẫu là mô phỏng, nên số liệu không đại diện cho mọi phiếu thật.",
     "lim.2": "Điều khoản Gemini của Google không cho lời khuyên y tế và chỉ dành cho người từ 18 tuổi.",
-    "lim.3": "Bản dịch tiếng Trung, Tây Ban Nha và Nhật chưa có người bản ngữ rà soát.",
+    "lim.3": "Bản mẫu này chỉ có tiếng Việt và tiếng Anh. Ở bản thật, bản dịch tiếng Trung, Tây Ban Nha và Nhật chưa có người bản ngữ rà soát.",
+    "lang.todo": "Bản mẫu chỉ có tiếng Việt và tiếng Anh; tiếng Trung, Tây Ban Nha và Nhật có ở bản thật.",
+    "trig.unk": "Phiếu không in khoảng tham chiếu cho dòng này nên app không so được, hãy hỏi bác sĩ.",
     "lim.4": "Giọng đọc có thể phát âm lệch.",
     "lim.5": "Lệnh chạy lại phép đo nằm trong README (sẽ có).",
 
@@ -151,7 +153,9 @@ var STRINGS = {
     "lim.h": "Known limits",
     "lim.1": "The sample set is simulated, so the numbers do not represent every real sheet.",
     "lim.2": "Google's Gemini terms forbid medical advice and are for people aged 18 and over.",
-    "lim.3": "Chinese, Spanish and Japanese translations have not been reviewed by native speakers.",
+    "lim.3": "This mock-up has Vietnamese and English only. In the real app, the Chinese, Spanish and Japanese translations have not been reviewed by native speakers.",
+    "lang.todo": "This mock-up has Vietnamese and English only; Chinese, Spanish and Japanese are in the real app.",
+    "trig.unk": "The sheet prints no reference range for this line, so the app cannot compare it. Please ask your doctor.",
     "lim.4": "The voice may mispronounce some words.",
     "lim.5": "The command to rerun the measurement is in the README (to come).",
 
@@ -169,11 +173,11 @@ var STRINGS = {
 (function () {
   var params = new URLSearchParams(location.search);
   var lang = params.get("lang");
-  if (lang !== "vi" && lang !== "en" && ["zh", "es", "ja"].indexOf(lang) < 0) lang = "vi";
-  var dict = STRINGS[lang] || STRINGS.vi; // zh/es/ja chưa có bản dịch: rơi về vi
+  if (!STRINGS[lang]) lang = "vi"; // zh/es/ja chưa có bản dịch trong bản mẫu
+  var dict = STRINGS[lang];
   function t(k) { return k in dict ? dict[k] : STRINGS.vi[k]; }
 
-  document.documentElement.lang = STRINGS[lang] ? lang : "vi";
+  document.documentElement.lang = lang;
 
   document.querySelectorAll("[data-i18n]").forEach(function (el) {
     var v = t(el.getAttribute("data-i18n"));
@@ -186,6 +190,7 @@ var STRINGS = {
   });
 
   document.querySelectorAll("[data-lang]").forEach(function (b) {
+    if (!STRINGS[b.getAttribute("data-lang")]) { b.disabled = true; b.setAttribute("aria-pressed", "false"); return; }
     b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
     b.addEventListener("click", function () { location.search = "?lang=" + b.getAttribute("data-lang"); });
   });
