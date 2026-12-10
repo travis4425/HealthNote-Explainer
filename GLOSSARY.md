@@ -13,7 +13,7 @@ _Avoid_: lượt, hồ sơ, tài khoản
 _Avoid_: scan, tài liệu, phim chụp
 
 **Mục** (`Item`):
-Một dòng chỉ số đọc từ **Ảnh phiếu**: tên, giá trị, đơn vị, khoảng tham chiếu, cờ và ngưỡng nguy hiểm in trên phiếu (nếu có), độ tin cậy.
+Một dòng chỉ số đọc từ **Ảnh phiếu**: tên, giá trị, đơn vị, khoảng tham chiếu, cờ và ngưỡng nguy hiểm in trên phiếu (nếu có), mẫu bệnh phẩm (máu, nước tiểu, khác, không rõ), độ tin cậy.
 _Avoid_: chỉ số (khi nói về dòng đã đọc), field, row
 
 **Kết luận chữ** (`Conclusion`):
@@ -39,11 +39,11 @@ Từ hoặc cụm từ trong **Kết luận chữ** đủ để đặt **Phiên*
 _Avoid_: red flag
 
 **Cụm phủ định** (`NegationCue`):
-Cụm đứng trước **Từ khoá nặng** trong cùng mệnh đề cho biết điều đó không có, ví dụ "không thấy", "no evidence of".
+Cụm đứng trước hoặc sau **Từ khoá nặng** trong cùng mệnh đề cho biết điều đó không có, ví dụ "không thấy", "no evidence of", "なし" (tiếng Nhật đặt sau).
 _Avoid_: negation word
 
 **Cụm chưa loại trừ** (`UnresolvedCue`):
-Cụm cho biết điều nặng chưa được loại trừ hoặc còn nghi ngờ, ví dụ "không loại trừ", "nghi ngờ", "cannot exclude"; thắng **Cụm phủ định**.
+Cụm cho biết điều nặng chưa được loại trừ hoặc còn nghi ngờ, ví dụ "không loại trừ", "nghi ngờ", "cannot exclude"; thắng **Cụm phủ định**, trừ khi chính cụm nghi ngờ bị phủ định ("không thấy hình ảnh nghi ngờ").
 _Avoid_: phủ định kép, hedge
 
 **Bộ kiểm an toàn** (`SafetyChecker`):

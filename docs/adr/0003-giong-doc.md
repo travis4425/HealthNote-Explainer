@@ -9,7 +9,7 @@ updated: 2026-12-10
 # ADR 0003: Google Cloud TTS làm giọng chính, giọng trình duyệt làm dự phòng
 
 ## Status
-accepted (nhà cung cấp). Travis quyết ngày 10/12/2026 (bước 4). Trả lời OQ-1. Tên giọng cho từng ngôn ngữ chốt sau buổi nghe thử 11–12/12 và ghi bổ sung vào ADR này.
+accepted (nhà cung cấp). Travis quyết ngày 10/12/2026 (bước 4). Trả lời OQ-1. Hợp đồng route TTS được cụ thể hoá bởi `docs/thiet-ke/01-architecture.md` AD-11 (bước 7): một giọng Cloud TTS đọc Đoạn soạn sẵn, giá trị so với phiếu và Kết luận chữ; phần soạn sẵn gửi mã, phần có dữ liệu của người dùng gửi chuỗi có giới hạn độ dài; giọng trình duyệt chỉ là dự phòng. Tên giọng cho từng ngôn ngữ chốt sau buổi nghe thử 11–12/12 và ghi bổ sung vào ADR này.
 
 ## Context
 - Bộ phát giọng đọc Lời giải thích và thông điệp nguy hiểm bằng 5 ngôn ngữ (E04-REQ-01, 03). Giọng nữ, ấm, nhẹ nhàng, hạ giọng một nốt (E04-REQ-04, 05; OQ-E04-1).
@@ -36,7 +36,7 @@ Chúng ta sẽ dùng **Google Cloud TTS bậc trả phí làm Bộ phát giọng
 
 - **Sửa INV-10:** Máy chủ phải chỉ gửi ảnh hoặc nội dung phiếu tới Gemini API và Google Cloud TTS, cả hai ở bậc trả phí không dùng dữ liệu để huấn luyện.
 - Máy chủ gọi TTS; trình duyệt không giữ khoá. Âm thanh trả về có `Cache-Control: no-store` và không lưu ở máy chủ. Chỉ gọi TTS khi người dùng bấm nghe.
-- **Chỉ đọc văn bản đã qua kiểm:** Lời giải thích đã qua Bộ lọc đầu ra (ADR 0005), hoặc thông điệp nguy hiểm dựng sẵn trong bảng ngôn ngữ (E04-REQ-09). Route TTS tự chạy lại Bộ lọc đầu ra trên văn bản nhận được và từ chối nếu khớp, vì route có thể bị gọi thẳng. Không gửi Ảnh phiếu hay Kết luận chữ thô. Mọi chữ đưa vào SSML phải được escape.
+- **Chỉ đọc văn bản đã qua kiểm:** Lời giải thích đã qua Bộ lọc đầu ra (ADR 0005), Kết luận chữ đúng như màn giải thích đang hiện, hoặc thông điệp nguy hiểm dựng sẵn trong bảng ngôn ngữ (E04-REQ-09). Route TTS tự chạy lại Bộ lọc đầu ra trên văn bản nhận được và từ chối nếu khớp, vì route có thể bị gọi thẳng. Không gửi Ảnh phiếu. Mọi chữ đưa vào SSML phải được escape. *(Sửa 10/12/2026, bước 7: bản đầu ghi "không gửi Kết luận chữ thô"; Travis chọn một giọng đọc cả Kết luận chữ, theo INV-10 đã sửa.)*
 - **Dự phòng trình duyệt chỉ dùng giọng có `localService === true`** đúng ngôn ngữ đã chọn. NẾU không có giọng như vậy, THÌ ẩn nút nghe và nói lý do (E04-REQ-11).
 - **Buổi nghe thử 11–12/12:** với mỗi ngôn ngữ, Travis nghe 2–3 giọng nữ trên iPhone và Android, và kiểm giọng đó có hạ được −1 semitone không (SSML `<prosody pitch>` hoặc `audioConfig.pitch`). NẾU giọng hay nhất của một ngôn ngữ không hạ được cao độ, THÌ Claude hỏi Travis chọn giữa giọng đó (bỏ hạ nốt, sửa E04-REQ-05 cho ngôn ngữ đó) và giọng kém hơn có hạ nốt.
 
