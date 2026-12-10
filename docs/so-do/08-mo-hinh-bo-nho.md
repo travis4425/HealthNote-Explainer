@@ -1,7 +1,7 @@
 # 08. Mô hình bộ nhớ trình duyệt (thay ERD)
 
 Sơ đồ lớp mô tả dữ liệu của một **Phiên** (`Session`) chỉ tồn tại trong bộ nhớ trình duyệt; **Máy chủ** không giữ trạng thái và dự án không có cơ sở dữ liệu (không có ERD). **Bảng ngưỡng** (`ThresholdTable`) và **Kho nguồn** (`SourceLibrary`) là các tệp tĩnh trong repo dùng để tra cứu.
-Liên quan: INV-1, INV-2, INV-4, INV-8, NFR-4, E01-REQ-07; ADR 0001, ADR 0004; thiết kế bước 7 (`docs/thiet-ke/01-kien-truc.md` mục 6, kiểu TypeScript tên tiếng Anh). Kết luận chữ chỉ giữ nguyên văn; kết quả kiểm an toàn và bản viết lại nằm trong trả lời của route giải thích.
+Liên quan: INV-1, INV-2, INV-4, INV-8, NFR-4, E01-REQ-07; ADR 0001, ADR 0004; thiết kế bước 7 (`docs/thiet-ke/01-architecture.md` mục 6, kiểu TypeScript tên tiếng Anh). Kết luận chữ chỉ giữ nguyên văn; kết quả kiểm an toàn và bản viết lại nằm trong trả lời của route giải thích.
 
 ```mermaid
 classDiagram

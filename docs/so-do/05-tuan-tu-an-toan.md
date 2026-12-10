@@ -1,7 +1,7 @@
 # 05. Sơ đồ tuần tự: Kiểm an toàn và quy tắc mệnh đề
 
 Sơ đồ thứ nhất mô tả cách **route giải thích** chạy **Bộ kiểm an toàn** (`SafetyChecker`) bằng code thuần trên toàn bộ **Mục** đã dò và **Kết luận chữ**, không tin mức do trình duyệt gửi, kèm kiểm tra **Bảng ngưỡng** lúc khởi động. Sơ đồ thứ hai tóm tắt quy tắc xử lý từng mệnh đề có **Từ khoá nặng** (`SevereKeyword`).
-Liên quan: INV-4, INV-5, E02-REQ-07, E02-REQ-14, E02-REQ-22, E02-REQ-23; ADR 0001, ADR 0006; thiết kế bước 7 (`docs/thiet-ke/01-kien-truc.md` AD-5, AD-6; `docs/thiet-ke/05-tu-khoa-nang.md` mục 2).
+Liên quan: INV-4, INV-5, E02-REQ-07, E02-REQ-14, E02-REQ-22, E02-REQ-23; ADR 0001, ADR 0006; thiết kế bước 7 (`docs/thiet-ke/01-architecture.md` AD-5, AD-6; `docs/thiet-ke/05-tu-khoa-nang.md` mục 2).
 
 ```mermaid
 sequenceDiagram

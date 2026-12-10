@@ -28,4 +28,4 @@ Model: deepseek-reasoner. Diff so với: origin/main. 11 file, 1 lượt, có g�
 | K1 | Ngưỡng in trên phiếu sửa được ở màn dò lại, Bộ kiểm an toàn tin tuyệt đối | Đúng, là rủi ro thật | Đọc nhầm ngưỡng in (6,5 thành 65) sẽ làm lỏng ngưỡng và bỏ sót. Travis chọn (10/12): mỗi phía lấy ngưỡng chặt hơn giữa ngưỡng in và Bảng ngưỡng; ghi ở thiết kế bước 7 AD-5 và E02-REQ-07 |
 | K2 | Giới hạn IP theo instance, đủ cho 4 lời gọi song song không | Đã có | AD-10: theo instance (đã chấp nhận ở NFR-5); `read` 40 mỗi giờ, đủ cho 4 trang song song |
 | K3 | Client có tính phần phình base64 không | Đã có | 02-api 3.1: giới hạn tính trên chuỗi base64 |
-Cùng lần sửa: sơ đồ 05, 07, 08 cập nhật theo thiết kế bước 7 (01-kien-truc mục 12).
+Cùng lần sửa: sơ đồ 05, 07, 08 cập nhật theo thiết kế bước 7 (01-architecture mục 12).
