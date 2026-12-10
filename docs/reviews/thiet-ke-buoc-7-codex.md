@@ -1,6 +1,6 @@
 # Soát thiết kế bước 7 bằng Codex (codex-review:plan)
 
-Ngày 10/12/2026. Tài liệu soát: `docs/thiet-ke/01-kien-truc.md`, `02-api.md`, `03-bao-mat.md`, `04-bang-nguong.md`, `05-tu-khoa-nang.md`, `GLOSSARY.md`. Tối đa 2 vòng (AI-RULES §9). Kết quả: **REVISE ở cả hai vòng**; Claude kiểm từng điểm trên tài liệu và sửa sau vòng 2, không gửi vòng 3.
+Ngày 10/12/2026. Tài liệu soát: `docs/thiet-ke/01-architecture.md`, `02-api.md`, `03-security.md`, `04-bang-nguong.md`, `05-tu-khoa-nang.md`, `GLOSSARY.md`. Tối đa 2 vòng (AI-RULES §9). Kết quả: **REVISE ở cả hai vòng**; Claude kiểm từng điểm trên tài liệu và sửa sau vòng 2, không gửi vòng 3.
 
 ## Vòng 1 (8 điểm)
 

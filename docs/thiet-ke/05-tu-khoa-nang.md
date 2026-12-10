@@ -7,7 +7,7 @@ updated: 2026-12-10
 
 # Từ khoá nặng, Cụm phủ định, Cụm chưa loại trừ (OQ-3)
 
-Trả lời OQ-3 của PRD. Bộ kiểm an toàn dùng ba danh sách này trên **Kết luận chữ** (E02-REQ-11, 22, 23, 24). Bản máy đọc: `data/severe-keywords.json` và `data/cues.json` ([01-kien-truc.md](01-kien-truc.md) mục 6).
+Trả lời OQ-3 của PRD. Bộ kiểm an toàn dùng ba danh sách này trên **Kết luận chữ** (E02-REQ-11, 22, 23, 24). Bản máy đọc: `data/severe-keywords.json` và `data/cues.json` ([01-architecture.md](01-architecture.md) mục 6).
 
 ## 1. Nguồn và mức tin cậy
 

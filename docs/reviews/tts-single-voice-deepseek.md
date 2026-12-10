@@ -9,7 +9,7 @@ Model: deepseek-reasoner. Diff so với: HEAD. 5 file, 1 lượt, có gửi kèm
 1. **[CAO 75] docs/thiet-ke/05-tu-khoa-nang.md:59** — Nhãn K11 nhận đối chiếu "leaking aortic aneurysm" nhưng cụm chỉ có "ruptured"
    - Kịch bản: Phiếu ghi "leaking aortic aneurysm" (hoặc "phình động mạch chủ dò") — WSAC Standard 1, phải báo ngay — không khớp cụm nào của K11 nên Phiên ra bình thường/không xác định, bỏ sót nguy hiểm; tương tự nhãn K01 nêu "cerebral tumour" nhưng danh sách K01 không có "tumour"/"u não".
    - Sửa: Thêm cụm "leaking"/"dò, rò" cho K11 (và "tumour, u não" cho K01), hoặc bỏ câu khẳng định đối chiếu ở nhãn.
-2. **[TRUNG 72] docs/thiet-ke/03-bao-mat.md:99** — Hạn mức tts 60/IP/giờ không tính lại khi mỗi request đọc được 1500 ký tự
+2. **[TRUNG 72] docs/thiet-ke/03-security.md:99** — Hạn mức tts 60/IP/giờ không tính lại khi mỗi request đọc được 1500 ký tự
    - Kịch bản: AD-10 giữ nguyên 60 lời gọi tts/IP/giờ nhưng hợp đồng mới cho mỗi request tới ~5000 byte SSML (conclusion 1500 ký tự/phần, tối đa 6 phần), nên trần chi phí mỗi IP mỗi giờ tăng hàng chục lần mà C3 vẫn xếp "low"; người dùng đọc phiếu 4 trang bị chia nhiều request cũng dễ chạm 429 và rơi khỏi giọng Cloud.
    - Sửa: Tính lại trần ký tự/giờ theo IP (hoặc hạ số lời gọi tts) và ghi con số mới vào AD-10/C3 trước khi xếp "low".
 

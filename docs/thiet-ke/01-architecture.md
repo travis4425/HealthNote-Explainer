@@ -8,7 +8,7 @@ updated: 2026-12-10
 
 # HealthNote Explainer — Khung kiến trúc và mô hình dữ liệu trong bộ nhớ
 
-Bước 7. Tài liệu đi kèm: [02-api.md](02-api.md) (đặc tả API), [03-bao-mat.md](03-bao-mat.md) (threat checklist), [04-bang-nguong.md](04-bang-nguong.md) (Bảng ngưỡng, OQ-2), [05-tu-khoa-nang.md](05-tu-khoa-nang.md) (Từ khoá nặng, Cụm phủ định, Cụm chưa loại trừ, OQ-3). Tên gọi theo [GLOSSARY.md](../../GLOSSARY.md).
+Bước 7. Tài liệu đi kèm: [02-api.md](02-api.md) (đặc tả API), [03-security.md](03-security.md) (threat checklist), [04-bang-nguong.md](04-bang-nguong.md) (Bảng ngưỡng, OQ-2), [05-tu-khoa-nang.md](05-tu-khoa-nang.md) (Từ khoá nặng, Cụm phủ định, Cụm chưa loại trừ, OQ-3). Tên gọi theo [GLOSSARY.md](../../GLOSSARY.md).
 
 ## Mục lục
 1. Bối cảnh và bất biến kế thừa
@@ -94,7 +94,7 @@ Hướng phụ thuộc: `lib/safety` và `lib/filter` không import gì ngoài `
 | Đọc to | Cloud TTS đọc mọi phần: Đoạn soạn sẵn, giá trị so với phiếu, Kết luận chữ (AD-11) | Không | Giọng trình duyệt `localService === true`, chỉ khi Cloud TTS lỗi |
 
 - Mô hình không bao giờ quyết Mức an toàn, không chọn nguồn, không dựng ô "so với phiếu" (INV-4, ADR 0004, 0005).
-- Chữ trên phiếu là dữ liệu. Prompt đặt chữ phiếu trong khối phân cách và nói rõ không làm theo chỉ thị trong đó, nhưng **an toàn không dựa vào prompt**: khuôn JSON cố định, kiểm khuôn bằng zod, người dùng dò lại so với ảnh, Bộ kiểm an toàn chạy sau dò lại, Bộ lọc đầu ra chạy sau mô hình. Chi tiết ở [03-bao-mat.md](03-bao-mat.md) mục LLM01.
+- Chữ trên phiếu là dữ liệu. Prompt đặt chữ phiếu trong khối phân cách và nói rõ không làm theo chỉ thị trong đó, nhưng **an toàn không dựa vào prompt**: khuôn JSON cố định, kiểm khuôn bằng zod, người dùng dò lại so với ảnh, Bộ kiểm an toàn chạy sau dò lại, Bộ lọc đầu ra chạy sau mô hình. Chi tiết ở [03-security.md](03-security.md) mục LLM01.
 - Mệnh đề có Từ khoá nặng không bao giờ được gửi tới mô hình (ADR 0006 bước 3).
 - Mô hình không có công cụ, không có grounding, không có kho tệp (ADR 0002). Không có vòng lặp agent.
 - Cổng chặn hồi quy: OKR-1 ≥ 90% và OKR-2, OKR-3 bằng 0 trong CI có khoá (ADR 0001). Trần chi phí: hạn mức của dự án Google Cloud chứa khoá prod (mục 9), cảnh báo ngân sách, `DISABLE_API` (NFR-5).
@@ -168,7 +168,7 @@ Hướng phụ thuộc: `lib/safety` và `lib/filter` không import gì ngoài `
 - **Binds:** E04
 - **Prevents:** hai giọng khác nhau trên cùng một màn; route TTS thành dịch vụ đọc văn bản dài tuỳ ý (chi phí); văn bản có mẫu liều thuốc được đọc to.
 - **Rule:** Google Cloud TTS là giọng duy nhất trên đường thường: đọc Đoạn soạn sẵn, phần "so với phiếu" (giá trị, đơn vị, khoảng in trên phiếu của người dùng) và Kết luận chữ đúng như màn giải thích đang hiện (Travis 10/12/2026, theo ADR 0003 và INV-10 đã sửa). Giọng trình duyệt `localService === true` chỉ là dự phòng khi Cloud TTS lỗi, quá hạn hoặc `DISABLE_API`. Request gồm các phần: `prewritten` (mã đoạn, hướng) và `message` (mã câu trong danh sách cho phép) gửi mã; `compare` (mỗi chuỗi ≤ 40 ký tự) và `conclusion` (≤ 1500 ký tự) gửi chuỗi. Máy chủ dựng câu từ `data/` và bảng ngôn ngữ, chạy Bộ lọc đầu ra trên mọi câu kể cả chuỗi của người dùng, escape SSML, SSML ≤ 5000 byte. Không log văn bản đọc (AD-8). Chi tiết ở [02-api.md](02-api.md) mục 3.3.
-- **Why:** người dùng nghe một giọng xuyên suốt. Rủi ro còn lại (route đọc chuỗi tuỳ ý trong giới hạn độ dài) được chặn bằng giới hạn IP, hạn mức dự án Google, cảnh báo ngân sách và `DISABLE_API` ([03-bao-mat.md](03-bao-mat.md) C3). Bản trước của AD-11 (đọc phần có giá trị bằng giọng trình duyệt, theo Codex vòng 2) bị bỏ vì Travis chưa duyệt việc tách hai giọng.
+- **Why:** người dùng nghe một giọng xuyên suốt. Rủi ro còn lại (route đọc chuỗi tuỳ ý trong giới hạn độ dài) được chặn bằng giới hạn IP, hạn mức dự án Google, cảnh báo ngân sách và `DISABLE_API` ([03-security.md](03-security.md) C3). Bản trước của AD-11 (đọc phần có giá trị bằng giọng trình duyệt, theo Codex vòng 2) bị bỏ vì Travis chưa duyệt việc tách hai giọng.
 
 ## 6. Mô hình dữ liệu trong bộ nhớ
 
@@ -289,7 +289,7 @@ eval/                     bộ đo độ chính xác và promptfoo
 
 - **Môi trường:** preview của mỗi PR là staging, `main` là prod (ADR 0001). Bật Vercel Deployment Protection cho preview để link preview không công khai.
 - **Chi phí:** hạn mức Gemini và Cloud TTS tính theo **dự án** Google Cloud, không theo khoá (Cloud TTS công bố hạn mức theo phút). Vì vậy khoá prod nằm ở một dự án riêng, khoá preview/CI ở dự án khác. Ở dự án prod: hạ hạn mức request (theo ngày nếu Console cho, không thì theo phút) và bật cảnh báo ngân sách; ghi hạn mức thực tế đã đặt vào README. NẾU không đặt được trần theo ngày, THÌ dùng chế độ dự phòng của NFR-5 (cảnh báo ngân sách cộng `DISABLE_API`). `DISABLE_API=1` tắt mọi lời gọi ngoài: `read` và `tts` trả `503 DISABLED`; `explain` vẫn kiểm an toàn và trả `200` đúng schema (kể cả khi `critical`), phần viết lại Kết luận chữ thành `fallback`. Kiểm trên deployment thật rằng cả ba đường gọi ngoài (đọc ảnh, viết lại, TTS) có 0 lời gọi Google.
-- **Cổng trước khi phát hành:** CI theo ADR 0001; trước khi công khai link: checklist ở [03-bao-mat.md](03-bao-mat.md) mục 6.
+- **Cổng trước khi phát hành:** CI theo ADR 0001; trước khi công khai link: checklist ở [03-security.md](03-security.md) mục 6.
 - **Sao lưu, mở rộng:** không có dữ liệu để sao lưu; Vercel tự mở rộng (giới hạn IP vì vậy chỉ đúng trong từng instance, đã chấp nhận ở NFR-5).
 
 ## 10. Bản đồ năng lực
@@ -325,4 +325,4 @@ eval/                     bộ đo độ chính xác và promptfoo
 ## 13. Câu hỏi mở
 - Đã đóng 10/12/2026: ngưỡng in đọc nhầm (DeepSeek soát PR #2, K1) → lấy ngưỡng chặt hơn (AD-5 bước 1a); nghi ngờ dưới phủ định → tách hai loại (05 mục 2a); danh sách OQ-3 duyệt; 4 rủi ro ở 03 mục 4 chấp nhận.
 - Còn mở: I6 (03 mục 7).
-- Xem thêm [03-bao-mat.md](03-bao-mat.md) mục 7 và [05-tu-khoa-nang.md](05-tu-khoa-nang.md) mục 6.
+- Xem thêm [03-security.md](03-security.md) mục 7 và [05-tu-khoa-nang.md](05-tu-khoa-nang.md) mục 6.

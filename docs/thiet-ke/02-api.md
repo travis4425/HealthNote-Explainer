@@ -8,7 +8,7 @@ updated: 2026-12-10
 
 # HealthNote Explainer — Đặc tả API
 
-Cha: [01-kien-truc.md](01-kien-truc.md) (AD-2, AD-4, AD-8, AD-9, AD-10). Kiểu `Item`, `Lang`, `SafetyLevel`, `Specimen`, `Direction` định nghĩa ở mục 6 của tài liệu cha.
+Cha: [01-architecture.md](01-architecture.md) (AD-2, AD-4, AD-8, AD-9, AD-10). Kiểu `Item`, `Lang`, `SafetyLevel`, `Specimen`, `Direction` định nghĩa ở mục 6 của tài liệu cha.
 
 ## Mục lục
 1. Người dùng API và ca dùng

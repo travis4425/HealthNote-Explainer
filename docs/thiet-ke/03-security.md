@@ -8,7 +8,7 @@ updated: 2026-12-10
 
 # HealthNote Explainer — Threat checklist
 
-Soát **thiết kế** ở bước 7, trước khi có code. Vì chưa có code và chưa có kết quả test hay quét nào, mọi biện pháp có trạng thái `unverified` kèm cách kiểm; `gap` là chỗ thiết kế chưa che được và cần quyết định. Tài liệu cha: [01-kien-truc.md](01-kien-truc.md), [02-api.md](02-api.md).
+Soát **thiết kế** ở bước 7, trước khi có code. Vì chưa có code và chưa có kết quả test hay quét nào, mọi biện pháp có trạng thái `unverified` kèm cách kiểm; `gap` là chỗ thiết kế chưa che được và cần quyết định. Tài liệu cha: [01-architecture.md](01-architecture.md), [02-api.md](02-api.md).
 
 ## Mục lục
 1. Phạm vi và hệ thống
@@ -94,7 +94,7 @@ Ranh giới tin cậy: (1) mọi thứ từ trình duyệt là không tin cậy,
 
 | ID | Mối đe doạ | Biện pháp | Kiểm bằng | Trạng thái |
 |---|---|---|---|---|
-| C1 | Script gọi thẳng `read` liên tục, từ nhiều IP | Giới hạn IP trong bộ nhớ (AD-10, không chặn được nhiều IP); hạn mức của dự án Google Cloud prod (Gemini và Cloud TTS tính theo dự án; TTS công bố theo phút); cảnh báo ngân sách; `DISABLE_API` (01-kien-truc mục 9) | Test giới hạn; Travis đặt hạn mức, cảnh báo và ghi số thực tế vào README; NẾU không đặt được trần theo ngày, THÌ dùng chế độ dự phòng của NFR-5 | unverified |
+| C1 | Script gọi thẳng `read` liên tục, từ nhiều IP | Giới hạn IP trong bộ nhớ (AD-10, không chặn được nhiều IP); hạn mức của dự án Google Cloud prod (Gemini và Cloud TTS tính theo dự án; TTS công bố theo phút); cảnh báo ngân sách; `DISABLE_API` (01-architecture mục 9) | Test giới hạn; Travis đặt hạn mức, cảnh báo và ghi số thực tế vào README; NẾU không đặt được trần theo ngày, THÌ dùng chế độ dự phòng của NFR-5 | unverified |
 | C2 | Trang web khác dùng trình duyệt của khách để gọi API | Bắt buộc `application/json` (preflight bị chặn, không trả CORS); từ chối `Origin` lạ | Test `403 FORBIDDEN_ORIGIN`, test thiếu `Content-Type` | unverified |
 | C3 | Dùng `tts` làm dịch vụ đọc văn bản tuỳ ý; gửi chuỗi tuỳ ý tới Google | AD-11 (một giọng): chỉ `compare` (≤ 40 ký tự mỗi chuỗi) và `conclusion` (≤ 1500 ký tự) nhận chuỗi; Bộ lọc đầu ra trên mọi câu; SSML ≤ 5000 byte; 60 lời gọi và 20.000 ký tự đọc mỗi IP mỗi giờ (AD-10); hạn mức dự án Google, cảnh báo ngân sách, `DISABLE_API` | Test `400`, `422` và 0 lời gọi Cloud TTS (02-api mục 6) | gap, low (route vẫn đọc được chuỗi tuỳ ý trong giới hạn; chờ Travis xác nhận chấp nhận, mục 4) |
 | C4 | Ảnh lớn làm tăng token | Thu nhỏ ở trình duyệt; máy chủ từ chối cạnh dài > 4096 px | Bộ đo ghi token mỗi phiếu (E01-REQ-23) | unverified |

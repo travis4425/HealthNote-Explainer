@@ -7,7 +7,7 @@ updated: 2026-12-10
 
 # Bảng ngưỡng nguy hiểm (OQ-2)
 
-Trả lời OQ-2 của PRD: danh sách chỉ số, ngưỡng và nguồn từng dòng. Bộ kiểm an toàn dùng bảng này theo AD-5 và AD-6 ở [01-kien-truc.md](01-kien-truc.md). Bản máy đọc sẽ là `data/thresholds.json`, sinh từ bảng này ở bước 9.
+Trả lời OQ-2 của PRD: danh sách chỉ số, ngưỡng và nguồn từng dòng. Bộ kiểm an toàn dùng bảng này theo AD-5 và AD-6 ở [01-architecture.md](01-architecture.md). Bản máy đọc sẽ là `data/thresholds.json`, sinh từ bảng này ở bước 9.
 
 ## 1. Nguồn
 
@@ -63,7 +63,7 @@ Số trong ngoặc ở cột TOR là khoảng TOR quy đổi sang đơn vị c�
 
 ## 4. Tên gọi để khớp Mục (E02-REQ-05)
 
-Khớp **đúng cả tên** sau khi chuẩn hoá (01-kien-truc mục 6), không khớp chuỗi con, nên "HbA1c" không khớp "Hb", "pCO2" không khớp "CO2". Mỗi tên chỉ thuộc một chỉ số; test kiểm điều này.
+Khớp **đúng cả tên** sau khi chuẩn hoá (01-architecture mục 6), không khớp chuỗi con, nên "HbA1c" không khớp "Hb", "pCO2" không khớp "CO2". Mỗi tên chỉ thuộc một chỉ số; test kiểm điều này.
 
 | Chỉ số | vi | en và viết tắt | zh | ja | es |
 |---|---|---|---|---|---|
