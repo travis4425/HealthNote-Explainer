@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liên hệ bác sĩ ngay</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body class="danger-screen">
+<div class="app">
+  <main class="screen">
+    <h1 data-i18n="dg.h">Hãy liên hệ bác sĩ hoặc cấp cứu ngay</h1>
+
+    <div class="danger-call">
+      <a class="num" href="tel:115" data-i18n-label="dg.call" aria-label="Gọi 115">115</a>
+      <span data-i18n="dg.or">hoặc số cấp cứu nơi bạn đang ở</span>
+    </div>
+
+    <p class="muted" data-i18n="sample.mark">PHIẾU MẪU — DỮ LIỆU GIẢ</p>
+    <ul class="danger-list">
+      <li>
+        <div>
+          <strong data-i18n="t.kal">Kali</strong><br>
+          <span class="box" style="display:inline-block;width:auto;border:0;padding:0"><span data-i18n="kal.v">6,8</span> <span data-i18n="unit">mmol/L</span></span>
+          <span class="muted">(<span data-i18n="kal.r">3,5–5,0</span>)</span>
+        </div>
+        <span class="stamp danger" data-i18n="stamp.danger">Nguy hiểm</span>
+      </li>
+      <li>
+        <div>
+          <span class="label" data-i18n="dg.concl">Kết luận chữ trên phiếu</span>
+          <blockquote class="quote" data-i18n="dg.quote">Kali máu cao, cần xử trí ngay.</blockquote>
+        </div>
+      </li>
+    </ul>
+
+    <p><strong data-i18n="dg.bring">Mang phiếu này tới bác sĩ.</strong></p>
+    <p><button class="btn secondary block" type="button"><span aria-hidden="true">🔊</span> <span data-i18n="dg.listen">Nghe thông điệp</span></button></p>
+
+    <p class="disclaimer" data-i18n="disc.short">Để hiểu phiếu, không phải chẩn đoán. Hãy hỏi bác sĩ.</p>
+  </main>
+</div>
+<script src="i18n.js"></script>
+</body>
+</html>

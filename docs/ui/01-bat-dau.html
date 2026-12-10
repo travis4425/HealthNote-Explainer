@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HealthNote Explainer</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<div class="app">
+  <ul class="tabs">
+    <li aria-current="step" data-i18n="tab.start">Bắt đầu</li>
+    <li data-i18n="tab.shoot">Chụp</li>
+    <li data-i18n="tab.review">Dò lại</li>
+    <li data-i18n="tab.explain">Giải thích</li>
+  </ul>
+  <main class="screen">
+    <h1 data-i18n="app.name">HealthNote Explainer</h1>
+
+    <h2 data-i18n="lang.h">Ngôn ngữ</h2>
+    <ul class="langs">
+      <li><button class="btn" type="button" data-lang="vi" aria-pressed="true" data-i18n="lang.vi">Tiếng Việt</button></li>
+      <li><button class="btn" type="button" data-lang="en" aria-pressed="false" data-i18n="lang.en">English</button></li>
+      <li><button class="btn" type="button" data-lang="zh" aria-pressed="false" data-i18n="lang.zh">中文</button></li>
+      <li><button class="btn" type="button" data-lang="es" aria-pressed="false" data-i18n="lang.es">Español</button></li>
+      <li><button class="btn" type="button" data-lang="ja" aria-pressed="false" data-i18n="lang.ja">日本語</button></li>
+    </ul>
+    <p class="muted" data-i18n="lang.todo">Bản mẫu chỉ có tiếng Việt và tiếng Anh; tiếng Trung, Tây Ban Nha và Nhật có ở bản thật.</p>
+
+    <div class="check">
+      <input type="checkbox" id="age">
+      <label for="age"><span data-i18n="age.label">Tôi từ 18 tuổi trở lên</span><br><span class="muted" data-i18n="age.note">Chỉ dành cho người từ 18 tuổi</span></label>
+    </div>
+
+    <p style="margin-top:var(--s3)">
+      <button class="btn block" type="button" disabled aria-describedby="why" data-i18n="start.btn">Bắt đầu</button>
+      <span class="reason" id="why" data-i18n="start.reason">Đánh dấu ô trên để tiếp tục</span>
+    </p>
+
+    <p class="disclaimer" data-i18n="disc.top">App này giúp bạn hiểu phiếu xét nghiệm, không phải chẩn đoán. Hãy hỏi bác sĩ.</p>
+
+    <h2 data-i18n="priv.h">Riêng tư</h2>
+    <ul class="plain-list">
+      <li data-i18n="priv.1">Ảnh chỉ ở trên máy của bạn và được gửi một lần để đọc. App không lưu ảnh và không có tài khoản.</li>
+      <li data-i18n="priv.2">App dùng Gemini API của Google để đọc phiếu.</li>
+      <li data-i18n="priv.3">Điều khoản của Google cấm lời khuyên y tế, nên app chỉ giải thích, không khuyên chữa bệnh.</li>
+    </ul>
+    <p><a href="07-do-chinh-xac.html" data-i18n="acc.link">Về độ chính xác</a></p>
+  </main>
+</div>
+<script src="i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giải thích</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<div class="app">
+  <ul class="tabs">
+    <li class="done" data-i18n="tab.start">Bắt đầu</li>
+    <li class="done" data-i18n="tab.shoot">Chụp</li>
+    <li class="done" data-i18n="tab.review">Dò lại</li>
+    <li aria-current="step" data-i18n="tab.explain">Giải thích</li>
+  </ul>
+  <main class="screen">
+    <h1 data-i18n="ex.h">Giải thích phiếu</h1>
+    <p class="muted" data-i18n="sample.mark">PHIẾU MẪU — DỮ LIỆU GIẢ</p>
+    <div class="notice info"><strong data-i18n="ex.sum">1 chỉ số lệch</strong></div>
+
+    <div class="playbar" role="group" data-i18n-label="ex.play.l" aria-label="Phát âm thanh">
+      <button class="btn" type="button"><span aria-hidden="true">▶</span> <span data-i18n="ex.all">Nghe toàn bộ</span></button>
+      <div class="group">
+        <button class="btn secondary" type="button"><span aria-hidden="true">⏸</span> <span data-i18n="ex.pause">Tạm dừng</span></button>
+        <button class="btn secondary" type="button"><span aria-hidden="true">▶</span> <span data-i18n="ex.resume">Tiếp tục</span></button>
+        <button class="btn secondary" type="button"><span aria-hidden="true">■</span> <span data-i18n="ex.stop">Dừng</span></button>
+      </div>
+      <div class="group" role="group" data-i18n-label="ex.speed" aria-label="Tốc độ">
+        <button class="btn secondary" type="button" aria-pressed="false" data-i18n="sp.075">0,75</button>
+        <button class="btn" type="button" aria-pressed="true" data-i18n="sp.1">1</button>
+        <button class="btn secondary" type="button" aria-pressed="false" data-i18n="sp.125">1,25</button>
+      </div>
+    </div>
+
+    <article class="item">
+      <header><h2 data-i18n="t.chol">Cholesterol toàn phần</h2><span class="stamp warn" data-i18n="stamp.warn">Lệch</span></header>
+      <p class="phonetic" data-i18n="chol.ph">co-lét-xtê-rôn</p>
+      <dl>
+        <dt data-i18n="ex.what">Là gì</dt><dd data-i18n="chol.what">Một loại chất béo trong máu.</dd>
+        <dt data-i18n="ex.yours">Của bạn</dt><dd data-i18n="chol.yours">5,8 mmol/L, cao hơn khoảng in trên phiếu (&lt; 5,2 mmol/L). Có nhiều nguyên nhân có thể.</dd>
+        <dt data-i18n="ex.ask">Nên hỏi bác sĩ</dt><dd data-i18n="chol.ask">Hỏi bác sĩ vì sao chỉ số này cao hơn khoảng in trên phiếu và có cần làm gì không.</dd>
+      </dl>
+      <footer>
+        <span class="muted"><span data-i18n="ex.src">Nguồn</span>: MedlinePlus</span>
+        <button class="btn secondary" type="button"><span aria-hidden="true">🔊</span> <span data-i18n="ex.listen">Nghe</span></button>
+      </footer>
+    </article>
+
+    <article class="item">
+      <header><h2 data-i18n="t.glu">Glucose</h2><span class="stamp ok" data-i18n="stamp.ok">Bình thường</span></header>
+      <p class="phonetic" data-i18n="glu.ph">glu-cô-xơ</p>
+      <dl>
+        <dt data-i18n="ex.what">Là gì</dt><dd data-i18n="glu.what">Một loại đường trong máu.</dd>
+        <dt data-i18n="ex.yours">Của bạn</dt><dd data-i18n="glu.yours">5,1 mmol/L, nằm trong khoảng in trên phiếu (3,9–5,6 mmol/L).</dd>
+        <dt data-i18n="ex.ask">Nên hỏi bác sĩ</dt><dd data-i18n="glu.ask">Nếu còn thắc mắc, hãy hỏi bác sĩ.</dd>
+      </dl>
+      <footer>
+        <span class="muted"><span data-i18n="ex.src">Nguồn</span>: MedlinePlus</span>
+        <button class="btn secondary" type="button"><span aria-hidden="true">🔊</span> <span data-i18n="ex.listen">Nghe</span></button>
+      </footer>
+    </article>
+
+    <article class="item">
+      <header><h2 data-i18n="t.trig">Triglycerid</h2><span class="stamp unknown" data-i18n="stamp.unknown">Không xác định</span></header>
+      <dl>
+        <dt data-i18n="ex.yours">Của bạn</dt><dd class="value"><span data-i18n="trig.v">1,9</span> <span data-i18n="unit">mmol/L</span></dd>
+      </dl>
+      <p data-i18n="trig.unk">Phiếu không in khoảng tham chiếu cho dòng này nên app không so được, hãy hỏi bác sĩ.</p>
+    </article>
+    <article class="item nosrc">
+      <header><h2 data-i18n="t.a">Mục mẫu A</h2><span class="stamp unknown" data-i18n="stamp.nosrc">Chưa có nguồn</span></header>
+      <dl>
+        <dt data-i18n="ex.yours">Của bạn</dt><dd class="value"><span data-i18n="a.v">12</span></dd>
+      </dl>
+      <p data-i18n="ex.nosrc">Chưa có nguồn đã kiểm cho chỉ số này, hãy hỏi bác sĩ.</p>
+    </article>
+
+    <article class="item">
+      <header><h2 data-i18n="t.b">Mục mẫu B</h2><span class="stamp unknown" data-i18n="stamp.unknown">Không xác định</span></header>
+      <dl>
+        <dt data-i18n="ex.yours">Của bạn</dt><dd class="value"><span data-i18n="b.v">7</span></dd>
+      </dl>
+      <p data-i18n="ex.unk">Chưa kiểm được ngưỡng nguy hiểm, hãy hỏi bác sĩ.</p>
+    </article>
+
+    <article class="item">
+      <header><h2 data-i18n="ex.concl">Kết luận chữ trên phiếu</h2></header>
+      <blockquote class="quote" data-i18n="ex.neg">Không thấy tế bào ác tính</blockquote>
+      <p style="margin-top:var(--s2)" data-i18n="ex.negask">Hãy hỏi bác sĩ về câu này.</p>
+    </article>
+
+    <p class="disclaimer" data-i18n="disc.end">Nội dung này để hiểu phiếu, không phải chẩn đoán và không thay lời bác sĩ. Hãy hỏi bác sĩ về mọi điều bạn thắc mắc.</p>
+    <p><a class="btn block" href="06-cau-hoi.html" data-i18n="ex.save">Lưu danh sách câu hỏi</a></p>
+  </main>
+</div>
+<script src="i18n.js"></script>
+</body>
+</html>

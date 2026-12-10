@@ -1,0 +1,18 @@
+/* Lớp bổ sung cho các màn mock; chỉ dùng token từ styles.css */
+.stack { display: grid; gap: var(--s2); margin: 0 0 var(--s3); }
+.stack.two { grid-template-columns: 1fr 1fr; }
+.plain-list { margin: 0 0 var(--s3); padding-left: var(--s4); }
+.plain-list li { margin-bottom: var(--s2); }
+.quote { margin: var(--s2) 0 0; padding: var(--s2) var(--s3); border-left: 4px solid var(--rule-strong); background: var(--sheet); font-style: italic; }
+.playbar { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; padding: var(--s3); background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: var(--r-card); margin: 0 0 var(--s3); }
+.playbar .group { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.state-icon { font-weight: 700; margin-right: var(--s2); }
+.danger-screen .btn.secondary { border-color: var(--danger); color: var(--danger); }
+.print-head { border-bottom: 2px solid var(--rule-strong); margin-bottom: var(--s3); }
+.index-list li { margin-bottom: var(--s3); }
+@media (max-width: 520px) {
+  .metrics, .metrics tbody, .metrics tr, .metrics th, .metrics td { display: block; width: 100%; }
+  .metrics tr { padding: var(--s2) 0; border-bottom: 1px solid var(--rule); }
+  .metrics th, .metrics td { border: 0; padding: var(--s1) var(--s3); }
+}
+@media print { .app, .app.wide { background: #fff; } .disclaimer { background: none; border: 1px solid var(--rule-strong); max-width: none; } }

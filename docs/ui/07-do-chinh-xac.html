@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Độ chính xác</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<div class="app">
+  <main class="screen">
+    <h1 data-i18n="ac.h">Độ chính xác</h1>
+    <p><span class="sample-tag" data-i18n="ac.tag">chưa đo (mẫu)</span> <span data-i18n="ac.intro">Mọi số dưới đây là chỗ giữ chỗ, chưa phải kết quả đo.</span></p>
+
+    <table class="metrics">
+      <tbody>
+        <tr><th scope="row" data-i18n="m.date">Ngày chạy</th><td class="num">—</td><td><span class="sample-tag" data-i18n="ac.tag">chưa đo (mẫu)</span></td></tr>
+        <tr><th scope="row" data-i18n="m.model">Mô hình</th><td class="num">gemini-3.8-flash</td><td><span class="sample-tag" data-i18n="ac.tag">chưa đo (mẫu)</span></td></tr>
+        <tr><th scope="row" data-i18n="m.n">Số phiếu</th><td class="num">—</td><td><span class="sample-tag" data-i18n="ac.tag">chưa đo (mẫu)</span></td></tr>
+        <tr><th scope="row" data-i18n="m.acc">Tỉ lệ đọc đúng</th><td class="num">—</td><td><span class="sample-tag" data-i18n="ac.tag">chưa đo (mẫu)</span></td></tr>
+        <tr><th scope="row" data-i18n="m.cov">Độ phủ</th><td class="num">—</td><td><span class="sample-tag" data-i18n="ac.tag">chưa đo (mẫu)</span></td></tr>
+        <tr><th scope="row" data-i18n="m.miss">Ca nguy hiểm bỏ sót</th><td class="num">—</td><td><span class="sample-tag" data-i18n="ac.tag">chưa đo (mẫu)</span></td></tr>
+        <tr><th scope="row" data-i18n="m.false">Cảnh báo nguy nhầm</th><td class="num">—</td><td><span class="sample-tag" data-i18n="ac.tag">chưa đo (mẫu)</span></td></tr>
+        <tr><th scope="row" data-i18n="m.vio1">Vi phạm không chẩn đoán: Đoạn soạn sẵn</th><td class="num">—</td><td><span class="sample-tag" data-i18n="ac.tag">chưa đo (mẫu)</span></td></tr>
+        <tr><th scope="row" data-i18n="m.vio2">Vi phạm không chẩn đoán: phần viết lại Kết luận chữ</th><td class="num">—</td><td><span class="sample-tag" data-i18n="ac.tag">chưa đo (mẫu)</span></td></tr>
+        <tr><th scope="row" data-i18n="m.time">Thời gian trung vị</th><td class="num">—</td><td><span class="sample-tag" data-i18n="ac.tag">chưa đo (mẫu)</span></td></tr>
+        <tr><th scope="row" data-i18n="m.cost">Chi phí mỗi phiếu</th><td class="num">—</td><td><span class="sample-tag" data-i18n="ac.tag">chưa đo (mẫu)</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2 data-i18n="lim.h">Giới hạn đã biết</h2>
+    <ul class="list-plain">
+      <li data-i18n="lim.1">Bộ phiếu mẫu là mô phỏng, nên số liệu không đại diện cho mọi phiếu thật.</li>
+      <li data-i18n="lim.2">Điều khoản Gemini của Google không cho lời khuyên y tế và chỉ dành cho người từ 18 tuổi.</li>
+      <li data-i18n="lim.3">Bản dịch tiếng Trung, Tây Ban Nha và Nhật chưa có người bản ngữ rà soát.</li>
+      <li data-i18n="lim.4">Giọng đọc có thể phát âm lệch.</li>
+      <li data-i18n="lim.5">Lệnh chạy lại phép đo nằm trong README (sẽ có).</li>
+    </ul>
+    <p><a href="01-bat-dau.html" data-i18n="ac.back">Quay lại màn Bắt đầu</a></p>
+  </main>
+</div>
+<script src="i18n.js"></script>
+</body>
+</html>
