@@ -23,7 +23,7 @@ Ngày 10/12/2026. Tài liệu soát: `docs/thiet-ke/01-kien-truc.md`, `02-api.md
 | 1 | Mẫu nước tiểu có ngưỡng in một phía vẫn mượn phía kia từ Bảng ngưỡng máu | Đúng | AD-5 bước 1: quy tắc *tra bảng* dùng chung (mẫu máu hoặc không rõ, đơn vị khớp); ngưỡng in phải cùng đơn vị, thấp < cao; thêm test |
 | 2 | "Không thấy tràn khí…, ghi nhận thuyên tắc phổi" vẫn bị phủ định cả hai; test đang theo ngoại lệ chưa duyệt | Đúng | Phạm vi phủ định dừng ở Cụm khẳng định hoặc ở dấu phẩy theo sau bởi Cụm mở nhận định; không phụ thuộc thứ tự; kỳ vọng test theo E02-REQ-23 hiện hành |
 | 3 | "1 200", "1,200.0" không được đọc là số; thứ tự gộp nhiều cách đọc chưa rõ | Đúng | AD-6: cú pháp số chặt có dấu nhóm (cả NBSP); "nguy hiểm" > "không xác định" > "lệch" > "bình thường" |
-| 4 | `compare` của TTS vẫn gửi chuỗi tuỳ ý tới Google | Đúng | Bỏ `compare`; "so với phiếu" đọc bằng giọng trình duyệt cục bộ |
+| 4 | `compare` của TTS vẫn gửi chuỗi tuỳ ý tới Google | Đúng | Lúc đầu bỏ `compare` và đọc "so với phiếu" bằng giọng trình duyệt. Travis không duyệt việc tách hai giọng (10/12/2026), nên AD-11 quay về một giọng Cloud TTS; rủi ro còn lại được chặn bằng giới hạn độ dài, hạn mức 20.000 ký tự mỗi IP mỗi giờ, Bộ lọc đầu ra trên mọi câu (03 C3) |
 | 5 | Hai hợp đồng khác nhau cho `DISABLE_API` | Đúng | `read`, `tts` trả `503`; `explain` trả `200` đúng schema; test 0 lời gọi Google |
 
 Không còn bất đồng với Codex. Ngoại lệ "nghi ngờ dưới phủ định" (05 §2a): Travis duyệt 10/12/2026.
