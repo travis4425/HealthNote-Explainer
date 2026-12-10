@@ -9,7 +9,7 @@ updated: 2026-12-10
 # ADR 0003: Google Cloud TTS làm giọng chính, giọng trình duyệt làm dự phòng
 
 ## Status
-accepted (nhà cung cấp). Travis quyết ngày 10/12/2026 (bước 4). Trả lời OQ-1. Tên giọng cho từng ngôn ngữ chốt sau buổi nghe thử 11–12/12 và ghi bổ sung vào ADR này.
+accepted (nhà cung cấp). Travis quyết ngày 10/12/2026 (bước 4). Trả lời OQ-1. Hợp đồng route TTS được cụ thể hoá bởi `docs/thiet-ke/01-kien-truc.md` AD-11 (bước 7): route nhận phần có mã (mã đoạn, mã câu), không nhận văn bản tự do; phần có giá trị của người dùng đọc bằng giọng trình duyệt cục bộ. Tên giọng cho từng ngôn ngữ chốt sau buổi nghe thử 11–12/12 và ghi bổ sung vào ADR này.
 
 ## Context
 - Bộ phát giọng đọc Lời giải thích và thông điệp nguy hiểm bằng 5 ngôn ngữ (E04-REQ-01, 03). Giọng nữ, ấm, nhẹ nhàng, hạ giọng một nốt (E04-REQ-04, 05; OQ-E04-1).
