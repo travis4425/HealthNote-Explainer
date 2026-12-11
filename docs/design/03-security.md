@@ -80,7 +80,7 @@ Ranh giới tin cậy: (1) mọi thứ từ trình duyệt là không tin cậy,
 
 | ID | Mối đe doạ | Biện pháp | Kiểm bằng | Trạng thái |
 |---|---|---|---|---|
-| K1 | Khoá lộ ra bundle trình duyệt | Chỉ đọc trong `lib/server/env.ts`; không biến `NEXT_PUBLIC_*` nào chứa khoá | CI: tìm mẫu `AIza` trong `.next/static` sau build | unverified |
+| K1 | Khoá lộ ra bundle trình duyệt | Chỉ đọc trong `lib/server/env.ts`; không biến `NEXT_PUBLIC_*` nào chứa khoá | CI: tìm mẫu `AIza` và `AQ.` + 30 ký tự trở lên (định dạng khoá mới, 53 ký tự) trong `.next/static` sau build | unverified |
 | K2 | Khoá bị commit | `.env*` trong `.gitignore`, chỉ commit `.env.example`; bật GitHub secret scanning và push protection | Kiểm cài đặt repo ở lát 0 | unverified |
 | K3 | PR từ fork lấy khoá CI | Job có khoá chỉ chạy cho nhánh trong repo (ADR 0001) | Đọc workflow ở lát 0 | unverified |
 | K4 | Khoá lộ qua URL trong log lỗi | Gửi khoá bằng header `x-goog-api-key`, không dùng `?key=`; AD-8 không log message | Review `lib/server/*` | unverified |
