@@ -72,6 +72,18 @@ export const MESSAGE_KEYS = [
   "errTimeoutD",
   "errGenericT",
   "errGenericD",
+  "explainBtn",
+  "explainBusy",
+  "explainDone",
+  "dgH",
+  "dgCall",
+  "dgOr",
+  "dgPrinted",
+  "dgStamp",
+  "dgUnknown",
+  "dgBring",
+  "dgListen",
+  "dgDisc",
 ] as const;
 
 export type MessageKey = (typeof MESSAGE_KEYS)[number];

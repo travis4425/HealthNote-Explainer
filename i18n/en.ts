@@ -74,4 +74,17 @@ export const en: Messages = {
   errTimeoutD: "The sheet could not be read. Your photo is kept. Please try again.",
   errGenericT: "The sheet could not be read",
   errGenericD: "Something went wrong while reading the sheet. Your photo is kept. Please try again.",
+  explainBtn: "Explain",
+  explainBusy: "Checking…",
+  explainDone: "Checks are done. The explanation will come in a later version.",
+  dgH: "Contact a doctor or emergency services now",
+  dgCall: "Call 115",
+  // Emergency numbers vary by location; 115 is Vietnam's and stays as is in every language.
+  dgOr: "or the emergency number where you are",
+  dgPrinted: "Range printed on the sheet",
+  dgStamp: "Danger",
+  dgUnknown: "The danger threshold could not be checked. Ask a doctor.",
+  dgBring: "Take this sheet to a doctor.",
+  dgListen: "Listen to the message",
+  dgDisc: "To help you understand the sheet, not a diagnosis. Ask a doctor.",
 };

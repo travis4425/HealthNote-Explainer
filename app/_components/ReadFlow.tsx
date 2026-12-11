@@ -5,13 +5,16 @@ import { MESSAGES } from "@/i18n";
 import { detectLang, errorKeys, submitRead } from "@/lib/client/read";
 import type { ErrorKind, ReadResult, ReadSource } from "@/lib/client/read";
 import { resizeToJpegBase64 } from "@/lib/client/image";
+import { dangerRows, submitExplain, unknownRows } from "@/lib/client/explain";
+import type { ExplainResult } from "@/lib/client/explain";
 import type { Lang } from "@/lib/types";
 import { SAMPLE_IMAGES } from "./samples";
+import { DangerScreen } from "./DangerScreen";
 import { ReviewScreen } from "./ReviewScreen";
 import { ShootScreen } from "./ShootScreen";
 import { StartScreen } from "./StartScreen";
 
-type Step = "start" | "shoot" | "review";
+type Step = "start" | "shoot" | "review" | "danger";
 type Photo = { url: string; base64: string };
 
 const CAPTURE_ENABLED = process.env.NEXT_PUBLIC_ENABLE_CAPTURE === "1";
@@ -33,6 +36,8 @@ export function ReadFlow() {
   const [error, setError] = useState<ErrorKind | null>(null);
   const [result, setResult] = useState<ReadResult | null>(null);
   const [quotaHit, setQuotaHit] = useState(false);
+  const [explained, setExplained] = useState<ExplainResult | null>(null);
+  const [explainFailed, setExplainFailed] = useState(false);
 
   const photoUrl = useRef<string | null>(null);
   const pickVersion = useRef(0);
@@ -77,6 +82,8 @@ export function ReadFlow() {
     if (busy) return;
     setBusy(true);
     setError(null);
+    setExplainFailed(false);
+    setExplained(null);
     const outcome = await submitRead({ lang, source, live, ageOk, freeConsent, busy: false, pageId: "page-1" });
     setBusy(false);
     if ("blocked" in outcome) return;
@@ -89,7 +96,23 @@ export function ReadFlow() {
     setError(outcome.kind);
   }
 
-  const quotaOffer = error === "QUOTA_EXHAUSTED" && source?.kind === "sample";
+  async function explain() {
+    if (busy || !result) return;
+    setBusy(true);
+    setError(null);
+    setExplainFailed(false);
+    const outcome = await submitExplain({ lang, items: result.items, conclusions: [] });
+    setBusy(false);
+    if (outcome.ok) {
+      setExplained(outcome.result);
+      if (outcome.result.level === "critical") setStep("danger");
+      return;
+    }
+    setExplainFailed(true);
+    setError(outcome.kind);
+  }
+
+  const quotaOffer = !explainFailed && error === "QUOTA_EXHAUSTED" && source?.kind === "sample";
   const notice = error && (
     <div className="notice warn" role="alert">
       <strong>{t[errorKeys(error).title]}</strong>
@@ -100,7 +123,7 @@ export function ReadFlow() {
         </button>
       ) : (
         error !== "QUOTA_EXHAUSTED" && (
-          <button type="button" className="btn secondary" disabled={busy} onClick={() => run(step === "review")}>
+          <button type="button" className="btn secondary" disabled={busy} onClick={() => (explainFailed ? explain() : run(step === "review"))}>
             {t.retry}
           </button>
         )
@@ -116,7 +139,8 @@ export function ReadFlow() {
   const order = tabs.map(([s]) => s);
 
   return (
-    <div className={step === "review" ? "app wide" : "app"}>
+    <div className={step === "review" ? "app wide" : step === "danger" ? "app danger-screen" : "app"}>
+      {step !== "danger" && (
       <ol className="tabs">
         {tabs.map(([s, label]) => (
           <li key={s} aria-current={s === step ? "step" : undefined} className={order.indexOf(s) < order.indexOf(step) ? "done" : undefined}>
@@ -124,6 +148,7 @@ export function ReadFlow() {
           </li>
         ))}
       </ol>
+      )}
       {step === "start" && (
         <StartScreen t={t} lang={lang} ageOk={ageOk} onLang={setChosen} onAge={setAgeOk} onStart={() => setStep("shoot")} />
       )}
@@ -159,12 +184,34 @@ export function ReadFlow() {
           isSample={source?.kind === "sample"}
           quotaHit={quotaHit}
           busy={busy}
-          notice={notice}
+          notice={
+            <>
+              {notice}
+              {explained && explained.level !== "critical" && (
+                <p className="notice info" role="status">
+                  {t.explainDone}
+                </p>
+              )}
+              <p>
+                <button type="button" className="btn block" disabled={busy} onClick={explain}>
+                  {busy ? t.explainBusy : t.explainBtn}
+                </button>
+              </p>
+            </>
+          }
           onLive={() => run(true)}
           onRetake={() => {
             setError(null);
             setStep("shoot");
           }}
+        />
+      )}
+      {step === "danger" && explained?.level === "critical" && result && (
+        <DangerScreen
+          t={t}
+          lang={lang}
+          rows={dangerRows(result.items, explained.causes)}
+          unknown={unknownRows(result.items, explained.items)}
         />
       )}
     </div>

@@ -74,4 +74,17 @@ export const vi: Messages = {
   errTimeoutD: "Chưa đọc được phiếu. Ảnh của bạn vẫn được giữ. Hãy thử lại.",
   errGenericT: "Chưa đọc được phiếu",
   errGenericD: "Có lỗi khi đọc phiếu. Ảnh của bạn vẫn được giữ. Hãy thử lại.",
+  explainBtn: "Giải thích",
+  explainBusy: "Đang kiểm…",
+  explainDone: "Đã kiểm xong. Phần giải thích sẽ có ở bản sau.",
+  dgH: "Hãy liên hệ bác sĩ hoặc cấp cứu ngay",
+  dgCall: "Gọi 115",
+  // Số cấp cứu thay đổi theo nơi ở; 115 là số ở Việt Nam, giữ nguyên ở mọi ngôn ngữ.
+  dgOr: "hoặc số cấp cứu nơi bạn đang ở",
+  dgPrinted: "Khoảng in trên phiếu",
+  dgStamp: "Nguy hiểm",
+  dgUnknown: "Chưa kiểm được ngưỡng nguy hiểm, hãy hỏi bác sĩ.",
+  dgBring: "Mang phiếu này tới bác sĩ.",
+  dgListen: "Nghe thông điệp",
+  dgDisc: "Để hiểu phiếu, không phải chẩn đoán. Hãy hỏi bác sĩ.",
 };
