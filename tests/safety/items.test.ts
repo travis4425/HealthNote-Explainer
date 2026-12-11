@@ -107,6 +107,20 @@ describe("classifyItem printed threshold with a spaced unit", () => {
   });
 });
 
+describe("classifyItem printed threshold in a synonym unit of the same table row", () => {
+  it("tiểu cầu 700 G/L với ngưỡng in >= 600 × 10^9/L là critical theo ngưỡng in", () => {
+    expect(
+      classifyItem({ ...platelets, value: "700", unit: "G/L", refRange: "150 - 800", criticalRange: ">= 600 × 10^9/L" }),
+    ).toEqual(printedCritical);
+  });
+
+  it("đơn vị khác chỉ số thì vẫn bỏ ngưỡng in", () => {
+    expect(
+      classifyItem({ ...platelets, value: "700", unit: "G/L", refRange: "150 - 800", criticalRange: ">= 600 mg/dL" }),
+    ).toEqual(normal);
+  });
+});
+
 describe("classifyItem outside the threshold table", () => {
   it.each([
     ["cholesterol 5,8 is above the reference range < 5,2", { ...cholesterol, refRange: "< 5,2" }, abnormal],

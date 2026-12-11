@@ -1,5 +1,6 @@
 import type { Item, SafetyLevel } from "../types";
 import { lookupThreshold } from "./match";
+import type { ThresholdRow } from "./table";
 import { normalizeUnit } from "./normalize";
 import { parseRange, parseValue, type ParsedRange } from "./parse";
 
@@ -17,14 +18,16 @@ function bareUnit(unit: string | null): string {
   return normalizeUnit(unit).replace(/^×(?=10)/, "");
 }
 
-function rangeInUnit(raw: string | null, unit: string | null): ParsedRange | null {
+// `row`: đơn vị đồng nghĩa của chính dòng bảng (G/L = ×10^9/L), khai theo từng dòng.
+function rangeInUnit(raw: string | null, unit: string | null, row?: ThresholdRow): ParsedRange | null {
   const range = parseRange(raw);
-  if (range?.unit && bareUnit(range.unit) !== bareUnit(unit)) return null;
+  const same = (a: string, b: string | null) => bareUnit(a) === bareUnit(b);
+  if (range?.unit && !same(range.unit, unit) && !(row && row.units.some((u) => same(u, range.unit ?? null)) && row.units.some((u) => same(u, unit)))) return null;
   return range;
 }
 
-function printedLimits(raw: string | null, unit: string | null): ParsedRange | null {
-  const range = rangeInUnit(raw, unit);
+function printedLimits(raw: string | null, unit: string | null, row?: ThresholdRow): ParsedRange | null {
+  const range = rangeInUnit(raw, unit, row);
   if (!range) return null;
   // A one-sided critical range describes the dangerous side: "≥ 6" sets the high alarm.
   if (range.low === undefined) return { low: range.high };
@@ -47,7 +50,7 @@ export function classifyItem({
   const lookup = lookupThreshold(name, unit);
   const table = lookup.kind === "found" && (specimen === "blood" || specimen === "unknown")
     ? lookup.row : undefined;
-  const printed = printedLimits(criticalRange, unit);
+  const printed = printedLimits(criticalRange, unit, lookup.kind === "found" ? lookup.row : undefined);
   if (!printed && !table && lookup.kind !== "name_not_in_table") return { id, level: "unknown" };
   const { low, high } = selectLimits(table, printed);
 
@@ -55,7 +58,7 @@ export function classifyItem({
   const parsed = parseValue(value);
   if (parsed.kind === "qualitative") return { id, level: flagged ? "abnormal" : "unknown" };
 
-  const reference = rangeInUnit(refRange, unit);
+  const reference = rangeInUnit(refRange, unit, lookup.kind === "found" ? lookup.row : undefined);
   const strictReference = /^\s*[<>](?!=)/.test(refRange ?? "");
   const op = parsed.kind === "bound" ? parsed.op : undefined;
   let level: SafetyLevel = flagged ? "abnormal" : reference ? "normal" : "unknown";
