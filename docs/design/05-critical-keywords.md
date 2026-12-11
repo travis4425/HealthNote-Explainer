@@ -124,6 +124,20 @@ nhưng, tuy nhiên, but, however, although, pero, sin embargo, aunque, 但, 但�
 
 Ví dụ ngoài đời: "Pulmonary embolism present, pneumothorax absent" thì "absent" chỉ phủ định pneumothorax ("present" chắn giữa PE và "absent"); "肺塞栓あり、気胸なし" tương tự. Tiếng Việt để "thấy", "ghi nhận", "phát hiện", "hình ảnh" ở cột "sau dấu phẩy" chứ không ở cột "bất kỳ đâu", vì chúng hay đứng giữa Cụm phủ định và từ khoá ("không phát hiện thấy xuất huyết", "không có hình ảnh xuất huyết"); đặt ở cột "bất kỳ đâu" sẽ làm câu bình thường thành "nguy hiểm". Các cụm "có", "seen", "見られる" cũng nằm trong Cụm phủ định dài hơn ("không thấy", "not seen", "見られない"); quy tắc chồng lấn ở mục 2 bước 6 xử lý trường hợp này.
 
+### 4.6 Cụm "không đổi" và trạng từ chen giữa (Travis duyệt 12/12/2026)
+
+**Cụm không đổi** (`unchanged`): nói bệnh lý vẫn còn như cũ, không phải vắng mặt; không phải Cụm phủ định. Khi chồng lên một Cụm phủ định thì cụm dài hơn thắng (quy tắc mục 2 bước 6), nên "no" trong "no significant change in pneumothorax" không còn phủ định pneumothorax và câu vẫn nâng. Lý do: báo cáo so sánh hay viết "no significant change" cho tổn thương đã có; bỏ sót ở đây là sai theo hướng nguy hiểm.
+
+| Ngôn ngữ | Cụm không đổi |
+|---|---|
+| vi | không thay đổi, không đổi, không thay đổi đáng kể, không có thay đổi, chưa thay đổi |
+| en | no change, no significant change, no interval change, no significant interval change, unchanged |
+| zh | 无变化, 无明显变化, 没有变化, 没有明显变化, 未见变化, 未见明显变化, 无改变, 无明显改变 |
+| ja | 変化なし, 変化はない, 変化を認めない, 著変なし, 変わらず, 変わらない, 不変 |
+| es | sin cambios, sin cambio, sin cambios significativos, sin cambio significativo, no hay cambios, no hay cambio, no se observan cambios, no se observa cambio, no ha cambiado, inalterado, inalterada |
+
+**Trạng từ chen giữa Cụm chưa loại trừ** (`double`): giữa hai từ liền nhau của cụm cho phép chen tối đa 2 từ (chữ Hán, kana: 2 ký tự), vd "cannot be reliably excluded", "không hoàn toàn loại trừ", "不能完全排除", "完全には否定できない", "no se descarta completamente". Chỉ áp cho `double` vì khớp rộng hơn chỉ làm câu nguy hiểm hơn, không bao giờ ít đi. Cụm `suspicion` và Cụm phủ định giữ khớp nguyên văn.
+
 ## 5. Test hai chiều bắt buộc (E02-REQ-24)
 
 Mỗi dòng là một test; cột "Kết quả" là Mức an toàn của Phiên khi Kết luận chữ chỉ có câu đó.
@@ -169,3 +183,11 @@ Thêm: câu có Cụm phủ định không bao giờ tới lời gọi Gemini (A
 
 1. Danh sách mục 3 và 4: Travis duyệt như đề xuất ngày 10/12/2026 (đóng OQ-3). Bản zh, ja, es chưa có người bản ngữ rà; thêm bớt sau này vẫn cần test và `deepseek-review --deep`.
 2. Nghi ngờ dưới phủ định (mục 2a): Travis chọn tách hai loại ngày 10/12/2026.
+3. Cụm "không đổi" và trạng từ chen giữa (mục 4.6): Travis duyệt ngày 12/12/2026.
+
+### Giới hạn đã biết
+
+- Danh sách zh, ja, es (từ khoá, cụm phủ định, cụm không đổi) chưa có người bản ngữ rà; thêm bớt vẫn cần test và `deepseek-review --deep` (NFR-7).
+- Trạng từ chen giữa chỉ cho phép ở Cụm chưa loại trừ; "reliably" chen giữa Cụm phủ định (vd "not reliably seen") vẫn không được coi là phủ định, nghĩa là rơi về "nguy hiểm" (an toàn).
+- Cho phép chen tối đa 2 từ ở mỗi khe giữa hai từ của cụm, nên cụm ba từ có thể nhận tới 4 từ chen tổng cộng.
+- Dấu kết hợp (U+0301) ngay sau dấu ngắt làm `start` của mệnh đề kế tiếp lùi về dấu ngắt: chỉ lệch vị trí cắt, không làm sót.

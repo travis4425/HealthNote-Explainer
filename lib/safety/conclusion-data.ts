@@ -33,6 +33,8 @@ const Cue = z.strictObject({
   negationAfter: RequiredPhrases,
   unresolvedDouble: RequiredPhrases,
   unresolvedSuspicion: RequiredPhrases,
+  // Cụm "không đổi": thắng Cụm phủ định chồng lên nó (mục 4.6), nên câu vẫn nâng.
+  unchanged: Phrases.optional(),
   affirmative: RequiredPhrases,
   openers: RequiredPhrases,
   terminators: RequiredPhrases,

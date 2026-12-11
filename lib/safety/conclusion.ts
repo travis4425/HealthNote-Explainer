@@ -5,7 +5,7 @@ type KeywordId = KeywordRow["id"];
 type Hit<T> = Span & { value: T };
 type Pattern<T> = { regex: RegExp; value: T };
 type Cue = {
-  kind: "negationBefore" | "negationAfter" | "unresolvedDouble" | "unresolvedSuspicion";
+  kind: "negationBefore" | "negationAfter" | "unresolvedDouble" | "unresolvedSuspicion" | "unchanged";
   maxGap?: number;
   countCharacters?: boolean;
 };
@@ -34,14 +34,26 @@ function normalizeWithOffsets(original: string) {
   return { text, starts, ends };
 }
 
-function phraseSource(phrase: string) {
+const escapeRegex = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const blank = "[^\\S\\r\\n\\u2028\\u2029]+";
+
+// gap: cho chen tối đa 2 từ (chữ Hán, kana: 2 ký tự) giữa các phần của cụm, vd "cannot be reliably excluded".
+function phraseSource(phrase: string, gap = false) {
   const text = fold(phrase);
-  const literal = text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "[^\\S\\r\\n\\u2028\\u2029]+");
-  return cjk.test(text) ? literal : "(?<![\\p{L}\\p{N}])" + literal + "(?![\\p{L}\\p{N}])";
+  const isCjk = cjk.test(text);
+  let literal: string;
+  if (gap && isCjk) {
+    literal = Array.from(text).map(escapeRegex).join("[\\p{L}\\p{N}]{0,2}");
+  } else if (gap) {
+    literal = text.split(" ").map(escapeRegex).join("(?:" + blank + "[\\p{L}\\p{N}]+){0,2}" + blank);
+  } else {
+    literal = escapeRegex(text).replace(/ /g, blank);
+  }
+  return isCjk ? literal : "(?<![\\p{L}\\p{N}])" + literal + "(?![\\p{L}\\p{N}])";
 }
 
-function pattern<T>(phrase: string, value: T): Pattern<T> {
-  return { regex: new RegExp(phraseSource(phrase), "gu"), value };
+function pattern<T>(phrase: string, value: T, gap = false): Pattern<T> {
+  return { regex: new RegExp(phraseSource(phrase, gap), "gu"), value };
 }
 
 function cached<T extends object, R>(compile: (rows?: T) => R) {
@@ -73,15 +85,15 @@ const cuePatterns = cached((table?: readonly CueRow[]) => {
     for (const { text, maxGap } of row.negationBefore) {
       cues.push(pattern(text, { kind: "negationBefore", maxGap, countCharacters: cjk.test(text) }));
     }
-    for (const kind of ["negationAfter", "unresolvedDouble", "unresolvedSuspicion"] as const) {
-      for (const phrase of row[kind]) cues.push(pattern(phrase, { kind }));
+    for (const kind of ["negationAfter", "unresolvedDouble", "unresolvedSuspicion", "unchanged"] as const) {
+      for (const phrase of row[kind] ?? []) cues.push(pattern(phrase, { kind }, kind === "unresolvedDouble"));
     }
     for (const kind of ["affirmative", "openers"] as const) {
       for (const phrase of row[kind]) blockers.push(pattern(phrase, kind));
     }
   }
   const terminators = rows.flatMap((row) => row.terminators).sort((a, b) => b.length - a.length);
-  const separators = ["\\.(?=[\\s\\p{L}\"'“”‘’«»「『(\\[]|$)|[;!?。\\r\\n\\u0085\\u2028\\u2029\\v\\f]", ...terminators.map(phraseSource), "$"];
+  const separators = ["\\.(?=[\\s\\p{L}\"'“”‘’«»「『(\\[]|$)|[;!?。\\r\\n\\u0085\\u2028\\u2029\\v\\f]", ...terminators.map((phrase) => phraseSource(phrase)), "$"];
   return { cues, blockers, separators: new RegExp(separators.join("|"), "gu") };
 });
 

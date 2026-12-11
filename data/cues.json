@@ -16,6 +16,7 @@
     "negationAfter": ["âm tính", "đã được loại trừ"],
     "unresolvedDouble": ["không loại trừ", "chưa loại trừ", "không thể loại trừ", "chưa thể loại trừ", "cần loại trừ", "đề nghị loại trừ", "loại trừ"],
     "unresolvedSuspicion": ["nghi ngờ", "nghi", "theo dõi", "td", "gợi ý", "hướng tới", "có thể", "khả năng"],
+    "unchanged": ["không thay đổi", "không đổi", "không thay đổi đáng kể", "không có thay đổi", "chưa thay đổi"],
     "affirmative": ["có", "kèm"],
     "openers": ["ghi nhận", "phát hiện", "thấy", "hình ảnh", "nghi"],
     "terminators": ["nhưng", "tuy nhiên"]
@@ -36,6 +37,7 @@
     "negationAfter": ["ruled out", "excluded", "not seen", "not identified", "not demonstrated", "absent", "negative"],
     "unresolvedDouble": ["cannot exclude", "cannot be excluded", "cannot rule out", "cannot be ruled out", "not excluded", "not ruled out", "rule out", "r/o"],
     "unresolvedSuspicion": ["suspicious for", "suspicious of", "suspicion of", "suspected", "possible", "probable", "likely", "concerning for", "worrisome for"],
+    "unchanged": ["no change", "no significant change", "no interval change", "no significant interval change", "unchanged"],
     "affirmative": ["present", "seen", "noted", "identified", "with", "there is", "there are", "shows", "demonstrates"],
     "openers": ["findings of", "suggests", "consistent with"],
     "terminators": ["but", "however", "although"]
@@ -54,6 +56,7 @@
     "negationAfter": ["阴性", "已排除"],
     "unresolvedDouble": ["不能排除", "不除外", "不排除", "待排除", "待排"],
     "unresolvedSuspicion": ["可疑", "疑似", "怀疑", "考虑", "可能"],
+    "unchanged": ["无变化", "无明显变化", "没有变化", "没有明显变化", "未见变化", "未见明显变化", "无改变", "无明显改变"],
     "affirmative": ["有", "可见", "见", "提示", "伴"],
     "openers": ["考虑", "发现"],
     "terminators": ["但", "但是", "然而"]
@@ -66,6 +69,7 @@
     "negationAfter": ["なし", "無し", "認めない", "認めず", "認められない", "みられない", "見られない", "指摘できない", "否定的", "陰性"],
     "unresolvedDouble": ["否定できない", "否定出来ない", "否定し得ない", "否定しえない", "除外できない"],
     "unresolvedSuspicion": ["疑い", "疑う", "疑われる", "可能性", "示唆"],
+    "unchanged": ["変化なし", "変化はない", "変化を認めない", "著変なし", "変わらず", "変わらない", "不変"],
     "affirmative": ["あり", "有り", "認める", "認められる", "見られる", "みられる"],
     "openers": ["所見として"],
     "terminators": ["しかし", "ただし"]
@@ -87,6 +91,7 @@
     "negationAfter": ["descartado", "descartada", "negativo", "negativa", "ausente"],
     "unresolvedDouble": ["no se descarta", "no se puede descartar", "no descartado", "a descartar", "descartar"],
     "unresolvedSuspicion": ["sospechoso", "sospechosa", "sospecha de", "posible", "probable", "sugestivo de"],
+    "unchanged": ["sin cambios", "sin cambio", "sin cambios significativos", "sin cambio significativo", "no hay cambios", "no hay cambio", "no se observan cambios", "no se observa cambio", "no ha cambiado", "inalterado", "inalterada"],
     "affirmative": ["presenta", "se observa", "se observan", "hay", "con", "existe"],
     "openers": ["se aprecia", "compatible con"],
     "terminators": ["pero", "sin embargo", "aunque"]
