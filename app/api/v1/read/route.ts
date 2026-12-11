@@ -18,12 +18,14 @@ function prerecordedResponse(
   prerecorded: PrerecordedRead,
   liveRemaining: number,
   liveExhausted = false,
+  liveUnavailable = false,
 ): Response {
   return Response.json({
     ...prerecorded.data,
     recorded: { model: prerecorded.model, date: prerecorded.recordedAt },
     liveRemaining,
     ...(liveExhausted && { liveExhausted: true }),
+    ...(liveUnavailable && { liveUnavailable: true }),
   });
 }
 
@@ -77,6 +79,14 @@ export const POST = withGuard(
       if (result.code === "QUOTA_EXHAUSTED") {
         exhaustLiveCalls();
         return prerecordedResponse(sample.prerecorded, 0, true);
+      }
+      // Google quá tải (503), 502 hoặc quá hạn: vẫn có kết quả ghi sẵn, không báo lỗi (ADR 0007).
+      if (
+        result.code === "UPSTREAM_ERROR" ||
+        result.code === "UPSTREAM_TIMEOUT" ||
+        result.code === "UPSTREAM_BAD_OUTPUT"
+      ) {
+        return prerecordedResponse(sample.prerecorded, liveCallsRemaining(), false, true);
       }
       return errorResponse(result.code, result.retryAfterSeconds);
     }

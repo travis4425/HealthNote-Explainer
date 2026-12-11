@@ -89,6 +89,7 @@ describe("POST /api/v1/read", () => {
 
   afterEach(() => {
     process.env = { ...originalEnv };
+    vi.useRealTimers();
     vi.restoreAllMocks();
   });
 
@@ -544,5 +545,40 @@ describe("POST /api/v1/read", () => {
     expect(exhaustedBody.liveRemaining).toBe(0);
     expect(exhaustedBody.liveExhausted).toBe(true);
     expect(generateContentMock).toHaveBeenCalledTimes(callsBeforeExhausted);
+  });
+
+  it.each([
+    ["503 UNAVAILABLE", () => Promise.reject(Object.assign(new Error("FAKE_503"), { status: 503 }))],
+    ["502 bad output", () => Promise.resolve({ text: "FAKE_NOT_JSON" })],
+  ])("live gặp %s thì trả kết quả ghi sẵn kèm liveUnavailable, không lỗi", async (name, impl) => {
+    // Ngày Pacific riêng cho từng ca để ngân sách live (bộ đếm toàn cục) còn lượt.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(name.startsWith("503") ? "2027-02-01T20:00:00Z" : "2027-02-02T20:00:00Z"));
+    generateContentMock.mockImplementationOnce(impl as never);
+    const res = await POST(
+      makeRequest({ lang: "vi", sampleId: "vi-01", live: true }, { "x-forwarded-for": "FAKE_IP_OVERLOAD" }),
+    );
+    expect(res.status).toBe(200);
+    expectSecurityHeaders(res);
+    const body = await res.json();
+    expect(body.liveUnavailable).toBe(true);
+    expect(body.recorded).toEqual({ model: expect.any(String), date: expect.any(String) });
+    expect(body.items.length).toBeGreaterThan(0);
+    expect(body.liveExhausted).toBeUndefined();
+  });
+
+  it("live quá thời gian chờ thì trả kết quả ghi sẵn kèm liveUnavailable", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2027-02-03T20:00:00Z"));
+    generateContentMock.mockImplementationOnce(
+      (async () => {
+        throw Object.assign(new Error("FAKE_ABORT"), { name: "AbortError" });
+      }) as never,
+    );
+    const res = await POST(
+      makeRequest({ lang: "vi", sampleId: "vi-01", live: true }, { "x-forwarded-for": "FAKE_IP_TIMEOUT" }),
+    );
+    expect(res.status).toBe(200);
+    expect((await res.json()).liveUnavailable).toBe(true);
   });
 });

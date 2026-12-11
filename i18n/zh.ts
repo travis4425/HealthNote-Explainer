@@ -41,6 +41,7 @@ export const zh: Messages = {
   readingD: "应用正在识别化验单，通常不到 30 秒。",
   prerecorded: "预先录制的结果，由 {model} 于 {date} 运行",
   prerecordedNoMeta: "预先录制的结果",
+  liveOverloaded: "AI 目前负载过高，这里显示的是预先录制的结果。请稍后再试。",
   liveBtn: "用 AI 实时重新识别",
   liveLeft: "今天还剩 {n} 次（估计）",
   liveOff: "今天的实时识别次数已用完。",

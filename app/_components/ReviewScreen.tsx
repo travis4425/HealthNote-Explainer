@@ -34,6 +34,11 @@ export function ReviewScreen({ t, lang, result, imageUrl, isSample, quotaHit, bu
               : t.prerecordedNoMeta}
           </p>
         )}
+        {result.liveUnavailable && (
+          <p className="notice warn" role="status">
+            {t.liveOverloaded}
+          </p>
+        )}
         {notice}
 
         <div className="review">
