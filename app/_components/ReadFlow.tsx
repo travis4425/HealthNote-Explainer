@@ -188,9 +188,19 @@ export function ReadFlow() {
             <>
               {notice}
               {explained && explained.level !== "critical" && (
-                <p className="notice info" role="status">
-                  {t.explainDone}
-                </p>
+                <div className="notice info" role="status">
+                  <p>{t.explainDone}</p>
+                  {result && unknownRows(result.items, explained.items).length > 0 && (
+                    <>
+                      <p>{t.dgUnknown}</p>
+                      <ul>
+                        {unknownRows(result.items, explained.items).map((it) => (
+                          <li key={it.id}>{it.name}</li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </div>
               )}
               <p>
                 <button type="button" className="btn block" disabled={busy} onClick={explain}>
