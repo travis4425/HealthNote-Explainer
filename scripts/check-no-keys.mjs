@@ -3,6 +3,8 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const KEY_PREFIX = "AI" + "za";
+// Khoá định dạng mới "AQ." (53 ký tự). Cần đuôi dài để "FAQ." trong chữ thường không báo nhầm.
+const NEW_KEY = /AQ\.[A-Za-z0-9_-]{30,}/;
 
 /**
  * Recursively scans a directory for files containing the Google API key prefix.
@@ -27,7 +29,7 @@ export function scan(dir) {
       matches.push(...scan(fullPath));
     } else if (entry.isFile()) {
       const content = fs.readFileSync(fullPath);
-      if (content.includes(KEY_PREFIX)) {
+      if (content.includes(KEY_PREFIX) || NEW_KEY.test(content.toString("latin1"))) {
         matches.push(fullPath);
       }
     }

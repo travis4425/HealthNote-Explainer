@@ -15,6 +15,12 @@ describe("parseEnv and captureAllowed", () => {
     expect(captureAllowed(env)).toBe(false);
   });
 
+  it("does not enforce a key format (AIza or the newer AQ. format)", () => {
+    for (const key of ["AI" + "zaFAKE_KEY", "AQ" + ".FAKE_KEY"]) {
+      expect(parseEnv({ GEMINI_API_KEY: key }).GEMINI_API_KEY).toBe(key);
+    }
+  });
+
   it("normalizes non-1 ENABLE_CAPTURE values to 0", () => {
     expect(parseEnv({ ENABLE_CAPTURE: "" }).ENABLE_CAPTURE).toBe("0");
     expect(parseEnv({ ENABLE_CAPTURE: "true" }).ENABLE_CAPTURE).toBe("0");

@@ -44,6 +44,17 @@ describe("scan", () => {
     expect(scan(dir)).toEqual([badFile]);
   });
 
+  it("finds the new AQ. key format and ignores short AQ. text", () => {
+    const dir = makeTempDir();
+    const badFile = path.join(dir, "bundle.js");
+    const fakeKey = ["AQ", ".", "FAKE_".padEnd(50, "x")].join("");
+    expect(fakeKey).toHaveLength(53);
+    fs.writeFileSync(badFile, `const k = "${fakeKey}";\n`);
+    fs.writeFileSync(path.join(dir, "faq.txt"), "See the FAQ. Short AQ.x is fine.\n");
+
+    expect(scan(dir)).toEqual([badFile]);
+  });
+
   it("throws an error when the directory does not exist", () => {
     const missingDir = path.join(os.tmpdir(), `missing-${Date.now()}-${Math.random()}`);
     expect(() => scan(missingDir)).toThrow();
