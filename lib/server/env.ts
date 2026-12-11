@@ -46,9 +46,17 @@ export const DAILY_LIVE_CALL_BUDGET = 16;
 let liveCallDay = "";
 let liveCallCount = 0;
 
-/** Consume one slot from the UTC daily live-call budget (16/day). */
+// Google đặt lại hạn mức lúc nửa đêm giờ Pacific (ADR 0007); en-CA cho dạng YYYY-MM-DD.
+const PACIFIC_DAY = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Los_Angeles",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+/** Consume one slot from the Pacific-time daily live-call budget (16/day). */
 export function consumeLiveCall(now: Date = new Date()): boolean {
-  const day = now.toISOString().slice(0, 10);
+  const day = PACIFIC_DAY.format(now);
   if (day !== liveCallDay) {
     liveCallDay = day;
     liveCallCount = 0;

@@ -69,15 +69,32 @@ describe("parseEnv and captureAllowed", () => {
 });
 
 describe("consumeLiveCall", () => {
-  it("allows 16 calls per UTC day, rejects the 17th, and resets on a new UTC day", () => {
-    const day1 = new Date("2026-12-11T10:00:00.000Z");
+  function exhaust(at: Date): void {
     for (let i = 0; i < DAILY_LIVE_CALL_BUDGET; i += 1) {
-      expect(consumeLiveCall(day1)).toBe(true);
+      expect(consumeLiveCall(at)).toBe(true);
     }
-    expect(consumeLiveCall(day1)).toBe(false);
-    expect(consumeLiveCall(new Date("2026-12-11T23:59:59.000Z"))).toBe(false);
+    expect(consumeLiveCall(at)).toBe(false);
+  }
 
-    const day2 = new Date("2026-12-12T00:00:00.000Z");
-    expect(consumeLiveCall(day2)).toBe(true);
+  it("allows 16 calls per Pacific day and rejects the 17th", () => {
+    // Distinct dates per test: the counter is module state, a new Pacific day resets it.
+    exhaust(new Date("2026-12-10T10:00:00.000Z"));
+    // 23:59:59Z is 15:59 PST, still the same Pacific day.
+    expect(consumeLiveCall(new Date("2026-12-10T23:59:59.000Z"))).toBe(false);
+  });
+
+  it("does not reset at UTC midnight, only at Pacific midnight (PST, UTC-8)", () => {
+    exhaust(new Date("2026-12-11T10:00:00.000Z"));
+    // 00:00Z on the 12th is 16:00 PST on the 11th: same Pacific day, so still rejected.
+    expect(consumeLiveCall(new Date("2026-12-12T00:00:00.000Z"))).toBe(false);
+    // 07:59:59Z is 23:59:59 PST: still rejected. 08:00:00Z is Pacific midnight: new day.
+    expect(consumeLiveCall(new Date("2026-12-12T07:59:59.000Z"))).toBe(false);
+    expect(consumeLiveCall(new Date("2026-12-12T08:00:00.000Z"))).toBe(true);
+  });
+
+  it("follows daylight saving time: Pacific midnight is 07:00Z in summer (PDT, UTC-7)", () => {
+    exhaust(new Date("2027-07-01T03:00:00.000Z"));
+    expect(consumeLiveCall(new Date("2027-07-01T06:59:59.000Z"))).toBe(false);
+    expect(consumeLiveCall(new Date("2027-07-01T07:00:00.000Z"))).toBe(true);
   });
 });
