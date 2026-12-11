@@ -46,8 +46,9 @@ describe("log", () => {
       extra: "FAKE_PATIENT_DATA",
     };
 
-    expect(() => log(entryWithExtraKey as never)).toThrow();
-    expect(writeSpy).not.toHaveBeenCalled();
+    expect(() => log(entryWithExtraKey as never)).not.toThrow();
+    expect(writeSpy).toHaveBeenCalledTimes(1);
+    expect(writeSpy).toHaveBeenCalledWith('{"code":"LOG_INVALID"}\n');
   });
 
   it("writes only a LOG_INVALID marker when a string exceeds 64 chars or has disallowed characters", () => {
@@ -56,10 +57,13 @@ describe("log", () => {
       .mockImplementation(() => true);
 
     const tooLong = "FAKE_" + "a".repeat(60);
-    expect(() => log({ route: tooLong, code: "OK" })).toThrow();
+    expect(() => log({ route: tooLong, code: "OK" })).not.toThrow();
     expect(() =>
       log({ route: "/api/v1/read", code: "FAKE freeform text" }),
-    ).toThrow();
-    expect(writeSpy).not.toHaveBeenCalled();
+    ).not.toThrow();
+    expect(writeSpy).toHaveBeenCalledTimes(2);
+    for (const call of writeSpy.mock.calls) {
+      expect(call[0]).toBe('{"code":"LOG_INVALID"}\n');
+    }
   });
 });

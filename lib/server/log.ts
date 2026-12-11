@@ -32,7 +32,8 @@ export interface LogEntry {
 export function log(entry: LogEntry): void {
   const result = LogEntrySchema.safeParse(entry);
   if (!result.success) {
-    throw new Error("Invalid log entry");
+    process.stdout.write('{"code":"LOG_INVALID"}\n');
+    return;
   }
   process.stdout.write(JSON.stringify(result.data) + "\n");
 }
