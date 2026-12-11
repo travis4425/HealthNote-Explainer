@@ -35,6 +35,7 @@ export function ReadFlow() {
   const [quotaHit, setQuotaHit] = useState(false);
 
   const photoUrl = useRef<string | null>(null);
+  const pickVersion = useRef(0);
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
@@ -53,8 +54,10 @@ export function ReadFlow() {
 
   async function pickPhoto(blob: Blob) {
     setError(null);
+    const version = ++pickVersion.current;
     try {
       const base64 = await resizeToJpegBase64(blob);
+      if (version !== pickVersion.current) return; // chọn khác trong lúc thu nhỏ
       dropPhoto();
       photoUrl.current = URL.createObjectURL(blob);
       setPhoto({ url: photoUrl.current, base64 });
@@ -135,6 +138,7 @@ export function ReadFlow() {
           block={!ageOk ? "age" : !source ? "sample" : source.kind === "image" && !freeConsent ? "consent" : null}
           notice={notice}
           onSample={(id) => {
+            pickVersion.current++;
             dropPhoto();
             setSampleId(id);
             setError(null);

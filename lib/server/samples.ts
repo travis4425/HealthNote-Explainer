@@ -3,6 +3,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import {
+  ReadModelOutputSchema,
   SAMPLE_IDS,
   type ReadItem,
   type ReadModelOutput,
@@ -104,11 +105,11 @@ export async function loadSample(sampleId: SampleId): Promise<LoadedSample> {
     const rawRead = await readFile(path.join(root, paths.read), "utf8");
     const parsed = JSON.parse(rawRead) as RawReadFile;
     prerecorded = {
-      data: {
+      data: ReadModelOutputSchema.parse({
         kind: parsed.kind,
         items: parsed.items,
         conclusion: parsed.conclusion ?? "",
-      },
+      }),
       model: parsed.model ?? "prerecorded",
       recordedAt: parsed.recordedAt ?? "2026-12-11",
     };

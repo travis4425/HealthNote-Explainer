@@ -52,6 +52,11 @@ export const POST = withGuard(
     }
 
     const sample = await loadSample(data.sampleId);
+    // ADR 0007: Preview chỉ có kết quả ghi sẵn, không lượt trực tiếp.
+    const liveOn = env.VERCEL_ENV === undefined || env.VERCEL_ENV === "production";
+    if (!liveOn) {
+      return prerecordedResponse(sample.prerecorded, 0);
+    }
     if (!data.live) {
       return prerecordedResponse(sample.prerecorded, liveCallsRemaining());
     }

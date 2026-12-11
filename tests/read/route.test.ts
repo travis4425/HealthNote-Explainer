@@ -471,6 +471,18 @@ describe("POST /api/v1/read", () => {
     expect(consoleWarnSpy).not.toHaveBeenCalled();
   });
 
+  it("on Preview serves prerecorded only: liveRemaining 0 and live=true makes 0 Gemini calls", async () => {
+    process.env.VERCEL_ENV = "preview";
+    const res = await POST(
+      makeRequest({ lang: "vi", sampleId: "vi-01", live: true }, { "x-forwarded-for": "FAKE_IP_PREVIEW" }),
+    );
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.liveRemaining).toBe(0);
+    expect(body.recorded).toBeDefined();
+    expect(generateContentMock).not.toHaveBeenCalled();
+  });
+
   it("consumes one slot on live=true and falls back to prerecorded on 429 or exhausted budget", async () => {
     generateContentMock.mockResolvedValueOnce({
       text: JSON.stringify(VALID_GEMINI_REPORT),
