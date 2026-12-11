@@ -515,6 +515,7 @@ describe("POST /api/v1/read", () => {
     const body429 = await liveFallback429.json();
     expect(body429.recorded).toEqual({ model: expect.any(String), date: expect.any(String) });
     expect(body429.liveRemaining).toBe(0);
+    expect(body429.liveExhausted).toBe(true);
     expect(generateContentMock).toHaveBeenCalledTimes(2);
 
     // Subsequent live calls when budget is exhausted -> 0 Gemini calls, prerecorded
@@ -541,6 +542,7 @@ describe("POST /api/v1/read", () => {
     const exhaustedBody = await exhaustedRes.json();
     expect(exhaustedBody.recorded).toEqual({ model: expect.any(String), date: expect.any(String) });
     expect(exhaustedBody.liveRemaining).toBe(0);
+    expect(exhaustedBody.liveExhausted).toBe(true);
     expect(generateContentMock).toHaveBeenCalledTimes(callsBeforeExhausted);
   });
 });

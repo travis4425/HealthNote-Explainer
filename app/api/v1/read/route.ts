@@ -17,11 +17,13 @@ export const maxDuration = 60;
 function prerecordedResponse(
   prerecorded: PrerecordedRead,
   liveRemaining: number,
+  liveExhausted = false,
 ): Response {
   return Response.json({
     ...prerecorded.data,
     recorded: { model: prerecorded.model, date: prerecorded.recordedAt },
     liveRemaining,
+    ...(liveExhausted && { liveExhausted: true }),
   });
 }
 
@@ -62,7 +64,7 @@ export const POST = withGuard(
     }
 
     if (!consumeLiveCall()) {
-      return prerecordedResponse(sample.prerecorded, 0);
+      return prerecordedResponse(sample.prerecorded, 0, true);
     }
 
     const result = await readReportImage({
@@ -74,7 +76,7 @@ export const POST = withGuard(
     if (!result.ok) {
       if (result.code === "QUOTA_EXHAUSTED") {
         exhaustLiveCalls();
-        return prerecordedResponse(sample.prerecorded, 0);
+        return prerecordedResponse(sample.prerecorded, 0, true);
       }
       return errorResponse(result.code, result.retryAfterSeconds);
     }
