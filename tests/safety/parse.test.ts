@@ -1,0 +1,67 @@
+import { describe, expect, it } from "vitest";
+import { parseRange, parseValue } from "@/lib/safety/parse";
+
+describe("parseValue", () => {
+  it.each([
+    ["decimal comma", "5,8", 5.8],
+    ["decimal point", "5.8", 5.8],
+    ["space grouping", "1 200", 1200],
+    ["non-breaking space grouping (U+00A0)", "1\u00A0200", 1200],
+    ["narrow non-breaking space grouping (U+202F)", "1\u202F200", 1200],
+    ["comma grouping with a decimal point", "1,200.0", 1200],
+    ["point grouping with a decimal comma", "1.200,0", 1200],
+    ["space grouping with a decimal comma", "1 200,5", 1200.5],
+  ])("reads %s (%j) as %s", (_label, raw, value) => {
+    expect(parseValue(raw)).toEqual({ kind: "numbers", values: [value] });
+  });
+
+  it.each([
+    ["ambiguous point", "1.200"],
+    ["ambiguous comma", "1,200"],
+  ])("reads %s (%j) as both a decimal and a grouped integer", (_label, raw) => {
+    const parsed = parseValue(raw);
+
+    expect(parsed).toEqual({ kind: "numbers", values: expect.arrayContaining([1.2, 1200]) });
+    expect(parsed).toHaveProperty("values.length", 2);
+  });
+
+  it.each([
+    ["< 20", "<", 20],
+    ["> 400", ">", 400],
+    ["≤ 5,8", "<=", 5.8],
+    ["≥ 6,5", ">=", 6.5],
+    ["<= 5.8", "<=", 5.8],
+    [">= 6.5", ">=", 6.5],
+  ])("reads %j as a %s bound at %s", (raw, op, value) => {
+    expect(parseValue(raw)).toEqual({ kind: "bound", op, values: [value] });
+  });
+
+  it.each([
+    ["positive text", "dương tính"],
+    ["plus sign", "+"],
+    ["empty input", ""],
+    ["repeated commas", "5,8,9"],
+    ["repeated points", "1..2"],
+    ["trailing letter", "12a"],
+    ["separated minus sign", "- 5"],
+  ])("treats %s (%j) as qualitative", (_label, raw) => {
+    expect(parseValue(raw)).toEqual({ kind: "qualitative" });
+  });
+});
+
+describe("parseRange", () => {
+  it.each([
+    ["hyphen interval", "3,5 - 5,1", { low: 3.5, high: 5.1 }],
+    ["en dash interval with a unit", "3,5–5,1 mmol/L", { low: 3.5, high: 5.1, unit: "mmol/L" }],
+    ["tilde interval", "3,5 ~ 5,1", { low: 3.5, high: 5.1 }],
+    ["strict upper bound", "< 5,2", { high: 5.2 }],
+    ["inclusive upper bound", "≤ 5,2", { high: 5.2 }],
+    ["strict lower bound", "> 6,5", { low: 6.5 }],
+    ["inclusive lower bound with a unit", "≥ 6,5 mmol/L", { low: 6.5, unit: "mmol/L" }],
+    ["ambiguous endpoints", "1.200 - 2.000", null],
+    ["unsupported syntax", "FAKE_RANGE", null],
+    ["missing input", null, null],
+  ])("reads %s (%j)", (_label, raw, expected) => {
+    expect(parseRange(raw)).toEqual(expected);
+  });
+});

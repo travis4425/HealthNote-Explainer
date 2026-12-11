@@ -74,4 +74,17 @@ export const es: Messages = {
   errTimeoutD: "No se pudo leer el informe. Tu foto se conserva. Inténtalo de nuevo.",
   errGenericT: "No se pudo leer el informe",
   errGenericD: "Algo salió mal al leer el informe. Tu foto se conserva. Inténtalo de nuevo.",
+  explainBtn: "Explicar",
+  explainBusy: "Comprobando…",
+  explainDone: "Comprobación terminada. La explicación estará en una versión posterior.",
+  dgH: "Contacte ya con un médico o con urgencias",
+  dgCall: "Llamar al 115",
+  // El número de emergencias cambia según el lugar; 115 es el de Vietnam y se mantiene en todos los idiomas.
+  dgOr: "o el número de emergencias del lugar donde está",
+  dgPrinted: "Rango impreso en la hoja",
+  dgStamp: "Peligro",
+  dgUnknown: "No se pudo comprobar el umbral de peligro. Pregunte a un médico.",
+  dgBring: "Lleve esta hoja a un médico.",
+  dgListen: "Escuchar el mensaje",
+  dgDisc: "Para entender la hoja, no es un diagnóstico. Pregunte a un médico.",
 };

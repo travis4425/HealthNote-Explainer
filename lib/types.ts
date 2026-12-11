@@ -140,3 +140,28 @@ export const ReadModelOutputSchema = z.object({
   conclusion: z.string().max(4000),
 });
 export type ReadModelOutput = z.infer<typeof ReadModelOutputSchema>;
+
+export const ExplainItemSchema = z.object({
+  id: z.string().min(1).max(200),
+  name: z.string().max(200),
+  value: z.string().max(200),
+  unit: z.string().max(200).nullable(),
+  refRange: z.string().max(200).nullable(),
+  flag: z.string().max(200).nullable(),
+  criticalRange: z.string().max(200).nullable(),
+  specimen: SpecimenSchema,
+});
+export type ExplainItem = z.infer<typeof ExplainItemSchema>;
+
+export const ExplainConclusionSchema = z.object({
+  pageId: z.string().min(1).max(200),
+  text: z.string().max(4000),
+});
+export type ExplainConclusion = z.infer<typeof ExplainConclusionSchema>;
+
+export const ExplainRequestSchema = z.object({
+  lang: LangSchema,
+  items: z.array(ExplainItemSchema).max(480),
+  conclusions: z.array(ExplainConclusionSchema).max(4).default([]),
+});
+export type ExplainRequest = z.infer<typeof ExplainRequestSchema>;

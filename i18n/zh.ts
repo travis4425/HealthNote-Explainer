@@ -74,4 +74,17 @@ export const zh: Messages = {
   errTimeoutD: "未能识别化验单。你的照片仍保留着。请重试。",
   errGenericT: "未能识别化验单",
   errGenericD: "识别化验单时出错。你的照片仍保留着。请重试。",
+  explainBtn: "解释",
+  explainBusy: "检查中…",
+  explainDone: "检查已完成。解释内容将在后续版本提供。",
+  dgH: "请立即联系医生或急救服务",
+  dgCall: "拨打 115",
+  // 急救号码因所在地而异；115 是越南的号码，各语言均保持不变。
+  dgOr: "或您所在地的急救电话",
+  dgPrinted: "化验单上印的范围",
+  dgStamp: "危险",
+  dgUnknown: "无法核对危险阈值，请咨询医生。",
+  dgBring: "请带这张化验单去看医生。",
+  dgListen: "收听信息",
+  dgDisc: "帮助您读懂化验单，不是诊断。请咨询医生。",
 };
