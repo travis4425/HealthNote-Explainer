@@ -26,6 +26,11 @@ jobs:
           node-version: "24"
           cache: npm
 
+      # Vercel cài bằng `npm install`, còn `npm ci` chấp nhận lock lệch peer. Dry-run này giải lại cây
+      # phụ thuộc như Vercel và đỏ khi có ERESOLVE, không ghi gì vào repo.
+      - name: Resolve dependencies like Vercel
+        run: npm install --dry-run
+
       - name: Install dependencies
         run: npm ci
 
