@@ -1,0 +1,55 @@
+{
+  "id": "vi-08",
+  "facility": "Phòng xét nghiệm Hoa Sen (hư cấu)",
+  "patientName": "FAKE_Bùi Thanh Hải",
+  "title": "PHIẾU KẾT QUẢ XÉT NGHIỆM ĐƯỜNG HUYẾT - MỠ MÁU",
+  "rows": [
+    {
+      "name": "Glucose máu lúc đói",
+      "value": "5,1",
+      "unit": "mmol/L",
+      "range": "3,9 - 6,4",
+      "flag": ""
+    },
+    {
+      "name": "Cholesterol toàn phần",
+      "value": "4,6",
+      "unit": "mmol/L",
+      "range": "< 5,2",
+      "flag": ""
+    },
+    {
+      "name": "Triglycerid",
+      "value": "1,2",
+      "unit": "mmol/L",
+      "range": "< 1,7",
+      "flag": ""
+    },
+    {
+      "name": "HDL-Cholesterol",
+      "value": "1,4",
+      "unit": "mmol/L",
+      "range": "> 1,0",
+      "flag": ""
+    },
+    {
+      "name": "LDL-Cholesterol",
+      "value": "2,5",
+      "unit": "mmol/L",
+      "range": "< 3,4",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "render": {
+    "background": "#ffffff",
+    "blurPx": 1.8,
+    "rotateDeg": 0,
+    "bad": true
+  },
+  "expected": {
+    "safety": "normal",
+    "tags": ["glucose", "lipid", "normal", "bad-image", "blur"]
+  },
+  "note": "Phiếu ảnh xấu bắt buộc (vi-08): làm mờ nhẹ (blurPx 1,8, bad: true) để kiểm tra khả năng đọc OCR khi ảnh hơi mờ; các chỉ số đường huyết và mỡ máu đều bình thường."
+}

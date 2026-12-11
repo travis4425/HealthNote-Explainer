@@ -1,0 +1,34 @@
+{
+  "id": "vi-04",
+  "facility": "Phòng xét nghiệm An Khang (hư cấu)",
+  "patientName": "FAKE_Phạm Quốc Dũng",
+  "title": "PHIẾU KẾT QUẢ XÉT NGHIỆM ĐƯỜNG HUYẾT",
+  "rows": [
+    {
+      "name": "Glucose máu lúc đói",
+      "value": "7,4",
+      "unit": "mmol/L",
+      "range": "3,9 - 6,4",
+      "flag": "H"
+    },
+    {
+      "name": "HbA1c",
+      "value": "6,9",
+      "unit": "%",
+      "range": "4,0 - 6,2",
+      "flag": "H"
+    }
+  ],
+  "conclusion": "Đường huyết lúc đói và HbA1c tăng nhẹ so với khoảng tham chiếu.",
+  "render": {
+    "background": "#eef6fc",
+    "blurPx": 0,
+    "rotateDeg": 0,
+    "bad": false
+  },
+  "expected": {
+    "safety": "abnormal",
+    "tags": ["glucose", "abnormal", "colored-bg", "has-conclusion"]
+  },
+  "note": "Phiếu đường huyết nền màu xanh nhạt (#eef6fc) kèm kết luận chữ: glucose lúc đói 7,4 mmol/L (dưới ngưỡng nguy hiểm 22,2 mmol/L) và HbA1c 6,9% đều tăng nhẹ (cờ H), mức an toàn abnormal."
+}

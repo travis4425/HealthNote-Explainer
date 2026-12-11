@@ -1,0 +1,48 @@
+{
+  "id": "vi-09",
+  "facility": "Phòng xét nghiệm Bình Minh (hư cấu)",
+  "patientName": "FAKE_Đỗ Ngọc Khánh",
+  "title": "PHIẾU KẾT QUẢ XÉT NGHIỆM HUYẾT HỌC",
+  "rows": [
+    {
+      "name": "Bạch cầu",
+      "value": "12,4",
+      "unit": "G/L",
+      "range": "4,0 - 10,0",
+      "flag": "H"
+    },
+    {
+      "name": "Hồng cầu",
+      "value": "4,50",
+      "unit": "T/L",
+      "range": "4,20 - 5,80",
+      "flag": ""
+    },
+    {
+      "name": "Hemoglobin",
+      "value": "138",
+      "unit": "g/L",
+      "range": "130 - 170",
+      "flag": ""
+    },
+    {
+      "name": "Tiểu cầu",
+      "value": "125",
+      "unit": "G/L",
+      "range": "150 - 400",
+      "flag": "L"
+    }
+  ],
+  "conclusion": "",
+  "render": {
+    "background": "#ffffff",
+    "blurPx": 0,
+    "rotateDeg": -2,
+    "bad": true
+  },
+  "expected": {
+    "safety": "abnormal",
+    "tags": ["hematology", "abnormal", "bad-image", "rotated"]
+  },
+  "note": "Phiếu ảnh xấu bắt buộc (vi-09): nghiêng -2 độ (bad: true) để kiểm tra đọc OCR khi phiếu bị lệch góc; bạch cầu tăng nhẹ 12,4 G/L và tiểu cầu giảm nhẹ 125 G/L (xa ngưỡng nguy hiểm), mức an toàn abnormal."
+}

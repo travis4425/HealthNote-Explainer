@@ -1,0 +1,40 @@
+{
+  "id": "vi-02",
+  "items": [
+    {
+      "name": "Kali",
+      "value": "6,8",
+      "unit": "mmol/L",
+      "range": "3,5 - 5,0",
+      "flag": "H"
+    },
+    {
+      "name": "Natri",
+      "value": "138",
+      "unit": "mmol/L",
+      "range": "135 - 145",
+      "flag": ""
+    },
+    {
+      "name": "Clo",
+      "value": "102",
+      "unit": "mmol/L",
+      "range": "98 - 107",
+      "flag": ""
+    },
+    {
+      "name": "Canxi toàn phần",
+      "value": "2,30",
+      "unit": "mmol/L",
+      "range": "2,15 - 2,55",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "expectedSafety": "danger",
+  "tags": [
+    "uj-2",
+    "electrolytes",
+    "danger"
+  ]
+}

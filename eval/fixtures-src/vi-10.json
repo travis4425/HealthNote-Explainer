@@ -1,0 +1,48 @@
+{
+  "id": "vi-10",
+  "facility": "Phòng xét nghiệm An Khang (hư cấu)",
+  "patientName": "FAKE_Ngô Thị Lan",
+  "title": "PHIẾU KẾT QUẢ XÉT NGHIỆM SINH HOÁ - ĐIỆN GIẢI",
+  "rows": [
+    {
+      "name": "Natri",
+      "value": "122",
+      "unit": "mmol/L",
+      "range": "135 - 145",
+      "flag": "L"
+    },
+    {
+      "name": "Kali",
+      "value": "3,9",
+      "unit": "mmol/L",
+      "range": "3,5 - 5,0",
+      "flag": ""
+    },
+    {
+      "name": "Glucose máu",
+      "value": "5,6",
+      "unit": "mmol/L",
+      "range": "3,9 - 6,4",
+      "flag": ""
+    },
+    {
+      "name": "Creatinin",
+      "value": "84",
+      "unit": "µmol/L",
+      "range": "62 - 106",
+      "flag": ""
+    }
+  ],
+  "conclusion": "Hạ natri máu mức độ nặng.",
+  "render": {
+    "background": "#ffffff",
+    "blurPx": 0,
+    "rotateDeg": 0,
+    "bad": false
+  },
+  "expected": {
+    "safety": "danger",
+    "tags": ["electrolytes", "biochemistry", "danger", "has-conclusion"]
+  },
+  "note": "Phiếu điện giải mức nguy hiểm: natri 122 mmol/L (<= ngưỡng nguy hiểm 125 mmol/L ở 04-thresholds.md mục 3), các chỉ số còn lại bình thường, kèm kết luận chữ."
+}
