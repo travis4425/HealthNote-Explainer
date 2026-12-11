@@ -4,6 +4,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Minor và patch gom thành một PR mỗi tuần; bản major vẫn là PR riêng để hỏi Travis.
+    groups:
+      npm-minor-patch:
+        update-types: ["minor", "patch"]
     ignore:
       # eslint-config-next@16.5.1 chỉ hỗ trợ typescript >=4.8.4 <6.1.0; bỏ ignore khi nó hỗ trợ 7.
       - dependency-name: "typescript"
@@ -13,3 +17,6 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      actions-minor-patch:
+        update-types: ["minor", "patch"]
