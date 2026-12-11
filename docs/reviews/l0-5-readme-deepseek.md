@@ -18,6 +18,6 @@ Sạch.
 
 | # | Mục | Kết luận | Lý do |
 |---|---|---|---|
-| K1 | `ENABLE_CAPTURE=0` ở Production có thực sự được enforce trong code (ví dụ chặn route capture/upload) hay chỉ là cấu hình thủ công trên Vercel? | | |
-| K2 | Có route/API nào log hoặc lưu ảnh phiếu khi `ENABLE_CAPTURE` bật ở preview không? | | |
-| K3 | `vercel.json` có cần khai báo `regions`/`functions` để khớp checklist `sin1` không, hay chỉ dựa vào cấu hình giao diện? | | |
+| K1 | `ENABLE_CAPTURE=0` ở Production có thực sự được enforce trong code (ví dụ chặn route capture/upload) hay chỉ là cấu hình thủ công trên Vercel? | Có, ở code | `captureAllowed` trong lib/server/env.ts chỉ true khi ENABLE_CAPTURE=1 và không chạy trên Vercel; route chưa có, kiểm lại ở E01-S1. |
+| K2 | Có route/API nào log hoặc lưu ảnh phiếu khi `ENABLE_CAPTURE` bật ở preview không? | Chưa áp dụng | Chưa có route chụp; ngoài phạm vi PR tài liệu này. |
+| K3 | `vercel.json` có cần khai báo `regions`/`functions` để khớp checklist `sin1` không, hay chỉ dựa vào cấu hình giao diện? | Để sau | Chỉ ghi framework theo yêu cầu; vùng sin1 vẫn theo checklist L0-5, có thể thêm `regions` khi làm. |
