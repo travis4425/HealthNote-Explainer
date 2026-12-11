@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { analyzeConclusion } from "@/lib/safety/conclusion";
+import { loadCues, loadKeywords } from "@/lib/safety/conclusion-data";
 
 type Span = { start: number; end: number };
 type Cause = Span & { keywordId: string };
@@ -260,5 +261,83 @@ describe("analyzeConclusion ngắt dòng Unicode", () => {
 describe("analyzeConclusion dấu chấm rồi dấu ngoặc hoặc nháy mở", () => {
   it.each(['"', "“", "'", "「", "(", "["])("No evidence of edema.%s Pneumothorax", (open) => {
     expect(analyzeConclusion(`No evidence of edema.${open}Pneumothorax`).causes).toHaveLength(1);
+  });
+});
+
+describe("analyzeConclusion cụm không đổi không phủ định từ khoá nặng", () => {
+  it.each([
+    ["vi", "Không thay đổi tràn khí màng phổi"],
+    ["vi", "Không có thay đổi đáng kể, tràn khí màng phổi"],
+    ["vi", "Không đổi ghi nhận ác tính"],
+    ["en", "No significant change in pneumothorax"],
+    ["en", "No interval change in pneumothorax"],
+    ["en", "No significant interval change in malignancy"],
+    ["en", "No change in pneumothorax"],
+    ["en", "No evidence of significant interval change in pneumothorax"],
+    ["en", "Without significant interval change in pneumothorax"],
+    ["en", "There is no significant change in pneumothorax"],
+    ["en", "There is no interval change in pneumothorax"],
+    ["en", "Pneumothorax without significant change"],
+    ["en", "No evidence of interval change in pneumothorax"],
+    ["en", "Pneumothorax unchanged"],
+    ["zh", "气胸无明显变化"],
+    ["zh", "无变化，气胸"],
+    ["zh", "没有明显变化的恶性肿瘤"],
+    ["ja", "気胸は変化なし"],
+    ["ja", "気胸に著変なし"],
+    ["ja", "悪性は変わらず"],
+    ["es", "Sin cambios significativos en neumotórax"],
+    ["es", "No hay cambios en malignidad"],
+    ["es", "Neumotórax inalterado"],
+  ])("%s: %s vẫn nâng mức", (_lang, text) => {
+    expect(analyzeConclusion(text).causes.length).toBeGreaterThan(0);
+  });
+
+  it("phủ định thật bên cạnh vẫn không nâng", () => {
+    expect(analyzeConclusion("No change. No evidence of pneumothorax").causes).toHaveLength(0);
+    expect(analyzeConclusion("No evidence of pneumothorax, no significant change").causes).toHaveLength(0);
+  });
+});
+
+describe("analyzeConclusion tối đa 2 trạng từ chen giữa Cụm chưa loại trừ", () => {
+  it.each([
+    ["en", "Malignancy cannot be reliably excluded"],
+    ["en", "Malignancy cannot be completely excluded"],
+    ["en", "Malignancy cannot reliably be excluded"],
+    ["en", "Malignancy not yet excluded"],
+    ["en", "Malignancy cannot be 100% excluded"],
+    ["en", "Malignancy cannot be 99.9% excluded"],
+    ["en", "Malignancy cannot be near-completely excluded"],
+    ["vi", "Không hoàn toàn loại trừ ác tính"],
+    ["vi", "Không thể hoàn toàn loại trừ ác tính"],
+    ["vi", "Chưa thể nào loại trừ ác tính"],
+    ["zh", "不能完全排除恶性"],
+    ["zh", "不能完全排除恶性肿瘤"],
+    ["ja", "悪性の可能性は完全には否定できない"],
+    ["ja", "悪性を完全には否定できない"],
+    ["es", "No se puede descartar totalmente malignidad"],
+    ["es", "No se descarta completamente malignidad"],
+  ])("%s: %s nâng mức", (_lang, text) => {
+    expect(analyzeConclusion(text).causes.length).toBeGreaterThan(0);
+  });
+
+  it("ba trạng từ chen giữa thì không còn là cụm chưa loại trừ", () => {
+    expect(analyzeConclusion("Malignancy cannot be one two three excluded").causes).toHaveLength(0);
+  });
+
+  it("không đổi hành vi câu phủ định thường", () => {
+    expect(analyzeConclusion("Malignancy has been excluded").causes).toHaveLength(0);
+    expect(analyzeConclusion("Không thấy tế bào ác tính.").causes).toHaveLength(0);
+  });
+});
+
+describe("analyzeConclusion cụm nhiều khoảng trắng liền nhau", () => {
+  it("không backtrack nặng", () => {
+    const rows = loadCues();
+    const cues = rows.map((r) => (r.lang === "en" ? { ...r, unresolvedDouble: ["cannot     be     excluded"] } : r));
+    const text = "cannot " + " ".repeat(3000) + "be x";
+    const t0 = Date.now();
+    analyzeConclusion(text, { keywords: loadKeywords(), cues });
+    expect(Date.now() - t0).toBeLessThan(500);
   });
 });
