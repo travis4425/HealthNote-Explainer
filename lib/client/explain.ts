@@ -60,6 +60,21 @@ export function dangerRows(items: Item[], causes: Cause[]): Item[] {
   return items.filter((it) => ids.has(it.id));
 }
 
+// Mệnh đề nặng của Kết luận chữ, cắt nguyên văn từ chữ đang giữ (start, end theo UTF-16).
+export function clauseQuotes(conclusions: Conclusion[], causes: Cause[]): string[] {
+  const seen = new Set<string>();
+  const quotes: string[] = [];
+  for (const cause of causes) {
+    if (cause.type !== "clause") continue;
+    const text = conclusions.find((c) => c.pageId === cause.pageId)?.text.slice(cause.start, cause.end).trim();
+    if (text && !seen.has(text)) {
+      seen.add(text);
+      quotes.push(text);
+    }
+  }
+  return quotes;
+}
+
 // Mục có mức "unknown" trong response, kèm chữ phiếu từ bảng đã dò.
 export function unknownRows(items: Item[], levels: ExplainLevelItem[]): Item[] {
   const ids = new Set(levels.filter((l) => l.level === "unknown").map((l) => l.id));

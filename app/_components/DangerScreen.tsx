@@ -2,30 +2,31 @@ import { useEffect, useSyncExternalStore } from "react";
 import type { Messages } from "@/i18n/types";
 import type { Item, Lang } from "@/lib/types";
 
-type Props = { t: Messages; lang: Lang; rows: Item[]; unknown: Item[] };
+type Props = { t: Messages; lang: Lang; rows: Item[]; unknown: Item[]; quotes: string[] };
 
 const noopSubscribe = () => () => {};
 
 // Chữ đọc to đúng bằng chữ đang hiện; Web Speech API của trình duyệt, không dịch vụ ngoài.
-function spokenText(t: Messages, rows: Item[], unknown: Item[]): string {
+function spokenText(t: Messages, rows: Item[], unknown: Item[], quotes: string[]): string {
   const line = (it: Item) => [it.name, it.value, it.unit, it.refRange && `${t.dgPrinted}: ${it.refRange}`].filter(Boolean).join(", ");
   return [
     t.dgH,
     `115 ${t.dgOr}`,
     ...rows.map((it) => `${line(it)}. ${t.dgStamp}`),
     ...unknown.map((it) => `${it.name}. ${t.dgUnknown}`),
+    ...quotes.map((q) => `${t.dgConcl}: ${q}`),
     t.dgBring,
     t.dgDisc,
   ].join(". ");
 }
 
-export function DangerScreen({ t, lang, rows, unknown }: Props) {
+export function DangerScreen({ t, lang, rows, unknown, quotes }: Props) {
   const canSpeak = useSyncExternalStore(noopSubscribe, () => "speechSynthesis" in window, () => false);
   useEffect(() => () => window.speechSynthesis?.cancel(), []);
 
   function listen() {
     const synth = window.speechSynthesis;
-    const u = new SpeechSynthesisUtterance(spokenText(t, rows, unknown));
+    const u = new SpeechSynthesisUtterance(spokenText(t, rows, unknown, quotes));
     u.lang = lang;
     synth.cancel();
     synth.speak(u);
@@ -56,6 +57,15 @@ export function DangerScreen({ t, lang, rows, unknown }: Props) {
                   {t.dgPrinted}: {it.refRange}
                 </span>
               )}
+            </div>
+            <span className="stamp danger">{t.dgStamp}</span>
+          </li>
+        ))}
+        {quotes.map((q) => (
+          <li key={q}>
+            <div>
+              <span className="label">{t.dgConcl}</span>
+              <blockquote className="quote">{q}</blockquote>
             </div>
             <span className="stamp danger">{t.dgStamp}</span>
           </li>

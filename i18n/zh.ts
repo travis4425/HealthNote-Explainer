@@ -84,6 +84,7 @@ export const zh: Messages = {
   dgPrinted: "化验单上印的范围",
   dgStamp: "危险",
   dgUnknown: "无法核对危险阈值，请咨询医生。",
+  dgConcl: "报告上的文字结论",
   dgBring: "请带这张化验单去看医生。",
   dgListen: "收听信息",
   dgDisc: "帮助您读懂化验单，不是诊断。请咨询医生。",

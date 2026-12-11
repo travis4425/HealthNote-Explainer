@@ -84,6 +84,7 @@ export const en: Messages = {
   dgPrinted: "Range printed on the sheet",
   dgStamp: "Danger",
   dgUnknown: "The danger threshold could not be checked. Ask a doctor.",
+  dgConcl: "Written conclusion on the report",
   dgBring: "Take this sheet to a doctor.",
   dgListen: "Listen to the message",
   dgDisc: "To help you understand the sheet, not a diagnosis. Ask a doctor.",

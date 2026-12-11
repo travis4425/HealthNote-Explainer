@@ -84,6 +84,7 @@ export const ja: Messages = {
   dgPrinted: "用紙に印刷された範囲",
   dgStamp: "危険",
   dgUnknown: "危険な値かどうか確認できませんでした。医師に相談してください。",
+  dgConcl: "報告書の文章による結論",
   dgBring: "この用紙を医師に持って行ってください。",
   dgListen: "メッセージを聞く",
   dgDisc: "用紙を理解するためのもので、診断ではありません。医師に相談してください。",

@@ -259,4 +259,31 @@ describe("POST /api/v1/explain", () => {
     expect(body.sessionLevel).toBe("abnormal");
     expect(body.items).toHaveLength(480);
   });
+
+  it("Kết luận chữ có Từ khoá nặng làm Phiên nguy hiểm dù bảng bình thường (không có Mục)", async () => {
+    const text = "Không thấy hạch. Nghi ngờ ác tính.";
+    const res = await POST(
+      makeRequest({ lang: "vi", items: [], conclusions: [{ pageId: "FAKE_PAGE_2", text }] }, { "x-forwarded-for": "FAKE_IP_C1" }),
+    );
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.sessionLevel).toBe("critical");
+    expect(body.causes).toEqual([
+      { type: "clause", pageId: "FAKE_PAGE_2", keywordId: "K01", start: 17, end: 33 },
+    ]);
+    expect(text.slice(body.causes[0].start, body.causes[0].end)).toBe("Nghi ngờ ác tính");
+    expect(body).not.toHaveProperty("explanations");
+  });
+
+  it("câu phủ định không nâng mức", async () => {
+    const res = await POST(
+      makeRequest(
+        { lang: "vi", items: [], conclusions: [{ pageId: "FAKE_PAGE_1", text: "Không thấy tế bào ác tính." }] },
+        { "x-forwarded-for": "FAKE_IP_C2" },
+      ),
+    );
+    const body = await res.json();
+    expect(body.sessionLevel).toBe("normal");
+    expect(body).not.toHaveProperty("causes");
+  });
 });

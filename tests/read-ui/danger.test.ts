@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LANGS, MESSAGES } from "@/i18n";
-import { buildExplainBody, dangerRows, parseExplainResponse, submitExplain, unknownRows } from "@/lib/client/explain";
+import { buildExplainBody, clauseQuotes, dangerRows, parseExplainResponse, submitExplain, unknownRows } from "@/lib/client/explain";
 import type { Item } from "@/lib/types";
 
 const item = (id: string, over: Partial<Item> = {}): Item => ({
@@ -73,5 +73,14 @@ describe("submitExplain lỗi", () => {
     const fetchImpl = ((_u: string, init: RequestInit) =>
       new Promise((_r, reject) => init.signal?.addEventListener("abort", () => reject(new Error("abort"))))) as unknown as typeof fetch;
     expect(await submitExplain({ ...input, fetchImpl, timeoutMs: 5 })).toEqual({ ok: false, kind: "TIMEOUT" });
+  });
+});
+
+describe("clauseQuotes", () => {
+  it("cắt đúng mệnh đề theo start, end và bỏ trùng", () => {
+    const text = "Không thấy hạch. Nghi ngờ ác tính.";
+    const cause = { type: "clause" as const, pageId: "p1", start: 17, end: 33, keywordId: "K01" };
+    expect(clauseQuotes([{ pageId: "p1", text }], [cause, cause])).toEqual(["Nghi ngờ ác tính"]);
+    expect(clauseQuotes([{ pageId: "FAKE_OTHER", text }], [cause])).toEqual([]);
   });
 });

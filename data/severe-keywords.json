@@ -1,0 +1,602 @@
+[
+  {
+    "id": "K01",
+    "concept": "Ác tính, ung thư",
+    "lang": "vi",
+    "terms": ["ác tính", "ung thư", "ung thư biểu mô", "carcinoma", "sarcoma", "u lympho", "lymphoma", "bệnh bạch cầu", "lơ xê mi"],
+    "exceptions": ["tầm soát ung thư", "sàng lọc ung thư", "chất chỉ điểm ung thư"],
+    "source": "WSAC 2019"
+  },
+  {
+    "id": "K01",
+    "concept": "Ác tính, ung thư",
+    "lang": "en",
+    "terms": ["malignant", "malignancy", "cancer", "carcinoma", "sarcoma", "lymphoma", "leukemia", "leukaemia"],
+    "exceptions": ["cancer screening", "cancer antigen"],
+    "source": "WSAC 2019"
+  },
+  {
+    "id": "K01",
+    "concept": "Ác tính, ung thư",
+    "lang": "zh",
+    "terms": ["恶性", "癌", "肉瘤", "淋巴瘤", "白血病"],
+    "exceptions": ["癌胚抗原", "癌抗原"],
+    "source": "WSAC 2019"
+  },
+  {
+    "id": "K01",
+    "concept": "Ác tính, ung thư",
+    "lang": "ja",
+    "terms": ["悪性", "癌", "がん", "ガン", "肉腫", "リンパ腫", "白血病"],
+    "exceptions": ["がん検診", "がん抗原", "がんば"],
+    "source": "WSAC 2019"
+  },
+  {
+    "id": "K01",
+    "concept": "Ác tính, ung thư",
+    "lang": "es",
+    "terms": ["maligno", "maligna", "malignidad", "cáncer", "carcinoma", "sarcoma", "linfoma", "leucemia"],
+    "exceptions": ["detección de cáncer", "cribado de cáncer", "antígeno del cáncer"],
+    "source": "WSAC 2019"
+  },
+  {
+    "id": "K02",
+    "concept": "Di căn",
+    "lang": "vi",
+    "terms": ["di căn"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K02",
+    "concept": "Di căn",
+    "lang": "en",
+    "terms": ["metastasis", "metastases", "metastatic"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K02",
+    "concept": "Di căn",
+    "lang": "zh",
+    "terms": ["转移"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K02",
+    "concept": "Di căn",
+    "lang": "ja",
+    "terms": ["転移"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K02",
+    "concept": "Di căn",
+    "lang": "es",
+    "terms": ["metástasis", "metastásico", "metastásica"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K03",
+    "concept": "Chảy máu trong sọ",
+    "lang": "vi",
+    "terms": ["xuất huyết não", "xuất huyết nội sọ", "chảy máu não", "xuất huyết dưới nhện", "tụ máu dưới màng cứng", "tụ máu ngoài màng cứng"],
+    "exceptions": [],
+    "source": "WSAC 2019 (tụ máu ngoài màng cứng), các dạng khác chưa đối chiếu"
+  },
+  {
+    "id": "K03",
+    "concept": "Chảy máu trong sọ",
+    "lang": "en",
+    "terms": ["intracranial hemorrhage", "intracranial haemorrhage", "brain hemorrhage", "subarachnoid hemorrhage", "subarachnoid haemorrhage", "subdural hematoma", "subdural haematoma", "epidural hematoma", "epidural haematoma"],
+    "exceptions": [],
+    "source": "WSAC 2019 (tụ máu ngoài màng cứng), các dạng khác chưa đối chiếu"
+  },
+  {
+    "id": "K03",
+    "concept": "Chảy máu trong sọ",
+    "lang": "zh",
+    "terms": ["颅内出血", "脑出血", "蛛网膜下腔出血", "硬膜下血肿", "硬膜外血肿"],
+    "exceptions": [],
+    "source": "WSAC 2019 (tụ máu ngoài màng cứng), các dạng khác chưa đối chiếu"
+  },
+  {
+    "id": "K03",
+    "concept": "Chảy máu trong sọ",
+    "lang": "ja",
+    "terms": ["頭蓋内出血", "脳出血", "くも膜下出血", "硬膜下血腫", "硬膜外血腫"],
+    "exceptions": [],
+    "source": "WSAC 2019 (tụ máu ngoài màng cứng), các dạng khác chưa đối chiếu"
+  },
+  {
+    "id": "K03",
+    "concept": "Chảy máu trong sọ",
+    "lang": "es",
+    "terms": ["hemorragia intracraneal", "hemorragia cerebral", "hemorragia subaracnoidea", "hematoma subdural", "hematoma epidural"],
+    "exceptions": [],
+    "source": "WSAC 2019 (tụ máu ngoài màng cứng), các dạng khác chưa đối chiếu"
+  },
+  {
+    "id": "K04",
+    "concept": "Tràn khí màng phổi",
+    "lang": "vi",
+    "terms": ["tràn khí màng phổi"],
+    "exceptions": [],
+    "source": "ACR 2025, WSAC 2019"
+  },
+  {
+    "id": "K04",
+    "concept": "Tràn khí màng phổi",
+    "lang": "en",
+    "terms": ["pneumothorax"],
+    "exceptions": [],
+    "source": "ACR 2025, WSAC 2019"
+  },
+  {
+    "id": "K04",
+    "concept": "Tràn khí màng phổi",
+    "lang": "zh",
+    "terms": ["气胸"],
+    "exceptions": [],
+    "source": "ACR 2025, WSAC 2019"
+  },
+  {
+    "id": "K04",
+    "concept": "Tràn khí màng phổi",
+    "lang": "ja",
+    "terms": ["気胸"],
+    "exceptions": [],
+    "source": "ACR 2025, WSAC 2019"
+  },
+  {
+    "id": "K04",
+    "concept": "Tràn khí màng phổi",
+    "lang": "es",
+    "terms": ["neumotórax"],
+    "exceptions": [],
+    "source": "ACR 2025, WSAC 2019"
+  },
+  {
+    "id": "K05",
+    "concept": "Bóc tách động mạch chủ",
+    "lang": "vi",
+    "terms": ["bóc tách động mạch chủ", "phình tách động mạch chủ"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K05",
+    "concept": "Bóc tách động mạch chủ",
+    "lang": "en",
+    "terms": ["aortic dissection"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K05",
+    "concept": "Bóc tách động mạch chủ",
+    "lang": "zh",
+    "terms": ["主动脉夹层"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K05",
+    "concept": "Bóc tách động mạch chủ",
+    "lang": "ja",
+    "terms": ["大動脈解離"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K05",
+    "concept": "Bóc tách động mạch chủ",
+    "lang": "es",
+    "terms": ["disección aórtica", "disección de aorta"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K06",
+    "concept": "Thuyên tắc phổi",
+    "lang": "vi",
+    "terms": ["thuyên tắc phổi", "tắc mạch phổi", "nhồi máu phổi"],
+    "exceptions": [],
+    "source": "WSAC 2019"
+  },
+  {
+    "id": "K06",
+    "concept": "Thuyên tắc phổi",
+    "lang": "en",
+    "terms": ["pulmonary embolism", "pulmonary embolus"],
+    "exceptions": [],
+    "source": "WSAC 2019"
+  },
+  {
+    "id": "K06",
+    "concept": "Thuyên tắc phổi",
+    "lang": "zh",
+    "terms": ["肺栓塞"],
+    "exceptions": [],
+    "source": "WSAC 2019"
+  },
+  {
+    "id": "K06",
+    "concept": "Thuyên tắc phổi",
+    "lang": "ja",
+    "terms": ["肺塞栓", "肺血栓塞栓"],
+    "exceptions": [],
+    "source": "WSAC 2019"
+  },
+  {
+    "id": "K06",
+    "concept": "Thuyên tắc phổi",
+    "lang": "es",
+    "terms": ["embolia pulmonar", "tromboembolismo pulmonar"],
+    "exceptions": [],
+    "source": "WSAC 2019"
+  },
+  {
+    "id": "K07",
+    "concept": "Thai ngoài tử cung",
+    "lang": "vi",
+    "terms": ["thai ngoài tử cung", "chửa ngoài tử cung"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K07",
+    "concept": "Thai ngoài tử cung",
+    "lang": "en",
+    "terms": ["ectopic pregnancy"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K07",
+    "concept": "Thai ngoài tử cung",
+    "lang": "zh",
+    "terms": ["异位妊娠", "宫外孕"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K07",
+    "concept": "Thai ngoài tử cung",
+    "lang": "ja",
+    "terms": ["異所性妊娠", "子宮外妊娠"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K07",
+    "concept": "Thai ngoài tử cung",
+    "lang": "es",
+    "terms": ["embarazo ectópico"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K08",
+    "concept": "Xoắn tinh hoàn, buồng trứng",
+    "lang": "vi",
+    "terms": ["xoắn tinh hoàn", "xoắn buồng trứng", "xoắn phần phụ"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K08",
+    "concept": "Xoắn tinh hoàn, buồng trứng",
+    "lang": "en",
+    "terms": ["testicular torsion", "ovarian torsion", "adnexal torsion"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K08",
+    "concept": "Xoắn tinh hoàn, buồng trứng",
+    "lang": "zh",
+    "terms": ["睾丸扭转", "卵巢扭转"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K08",
+    "concept": "Xoắn tinh hoàn, buồng trứng",
+    "lang": "ja",
+    "terms": ["精巣捻転", "卵巣捻転"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K08",
+    "concept": "Xoắn tinh hoàn, buồng trứng",
+    "lang": "es",
+    "terms": ["torsión testicular", "torsión ovárica"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K09",
+    "concept": "Hơi tự do, thủng tạng",
+    "lang": "vi",
+    "terms": ["hơi tự do", "liềm hơi", "thủng tạng rỗng"],
+    "exceptions": [],
+    "source": "ACR 2025 (pneumoperitoneum), thủng tạng chưa đối chiếu"
+  },
+  {
+    "id": "K09",
+    "concept": "Hơi tự do, thủng tạng",
+    "lang": "en",
+    "terms": ["free air", "pneumoperitoneum", "perforation"],
+    "exceptions": [],
+    "source": "ACR 2025 (pneumoperitoneum), thủng tạng chưa đối chiếu"
+  },
+  {
+    "id": "K09",
+    "concept": "Hơi tự do, thủng tạng",
+    "lang": "zh",
+    "terms": ["游离气体", "气腹", "穿孔"],
+    "exceptions": [],
+    "source": "ACR 2025 (pneumoperitoneum), thủng tạng chưa đối chiếu"
+  },
+  {
+    "id": "K09",
+    "concept": "Hơi tự do, thủng tạng",
+    "lang": "ja",
+    "terms": ["遊離ガス", "気腹", "穿孔"],
+    "exceptions": [],
+    "source": "ACR 2025 (pneumoperitoneum), thủng tạng chưa đối chiếu"
+  },
+  {
+    "id": "K09",
+    "concept": "Hơi tự do, thủng tạng",
+    "lang": "es",
+    "terms": ["aire libre", "neumoperitoneo", "perforación"],
+    "exceptions": [],
+    "source": "ACR 2025 (pneumoperitoneum), thủng tạng chưa đối chiếu"
+  },
+  {
+    "id": "K10",
+    "concept": "Tắc ruột",
+    "lang": "vi",
+    "terms": ["tắc ruột"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K10",
+    "concept": "Tắc ruột",
+    "lang": "en",
+    "terms": ["bowel obstruction", "intestinal obstruction"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K10",
+    "concept": "Tắc ruột",
+    "lang": "zh",
+    "terms": ["肠梗阻"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K10",
+    "concept": "Tắc ruột",
+    "lang": "ja",
+    "terms": ["腸閉塞", "イレウス"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K10",
+    "concept": "Tắc ruột",
+    "lang": "es",
+    "terms": ["obstrucción intestinal"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K11",
+    "concept": "Vỡ phình động mạch",
+    "lang": "vi",
+    "terms": ["vỡ phình động mạch", "phình động mạch vỡ"],
+    "exceptions": [],
+    "source": "WSAC 2019 (leaking aortic aneurysm)"
+  },
+  {
+    "id": "K11",
+    "concept": "Vỡ phình động mạch",
+    "lang": "en",
+    "terms": ["ruptured aneurysm"],
+    "exceptions": [],
+    "source": "WSAC 2019 (leaking aortic aneurysm)"
+  },
+  {
+    "id": "K11",
+    "concept": "Vỡ phình động mạch",
+    "lang": "zh",
+    "terms": ["动脉瘤破裂"],
+    "exceptions": [],
+    "source": "WSAC 2019 (leaking aortic aneurysm)"
+  },
+  {
+    "id": "K11",
+    "concept": "Vỡ phình động mạch",
+    "lang": "ja",
+    "terms": ["動脈瘤破裂"],
+    "exceptions": [],
+    "source": "WSAC 2019 (leaking aortic aneurysm)"
+  },
+  {
+    "id": "K11",
+    "concept": "Vỡ phình động mạch",
+    "lang": "es",
+    "terms": ["aneurisma roto"],
+    "exceptions": [],
+    "source": "WSAC 2019 (leaking aortic aneurysm)"
+  },
+  {
+    "id": "K12",
+    "concept": "Nhồi máu, đột quỵ",
+    "lang": "vi",
+    "terms": ["nhồi máu cơ tim", "nhồi máu não", "đột quỵ"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K12",
+    "concept": "Nhồi máu, đột quỵ",
+    "lang": "en",
+    "terms": ["myocardial infarction", "cerebral infarction", "stroke", "stemi"],
+    "exceptions": ["stroke volume"],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K12",
+    "concept": "Nhồi máu, đột quỵ",
+    "lang": "zh",
+    "terms": ["心肌梗死", "心梗", "脑梗死", "脑梗"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K12",
+    "concept": "Nhồi máu, đột quỵ",
+    "lang": "ja",
+    "terms": ["心筋梗塞", "脳梗塞"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K12",
+    "concept": "Nhồi máu, đột quỵ",
+    "lang": "es",
+    "terms": ["infarto", "ictus"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K13",
+    "concept": "Chèn ép tim",
+    "lang": "vi",
+    "terms": ["chèn ép tim"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K13",
+    "concept": "Chèn ép tim",
+    "lang": "en",
+    "terms": ["cardiac tamponade", "tamponade"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K13",
+    "concept": "Chèn ép tim",
+    "lang": "zh",
+    "terms": ["心包填塞", "心脏压塞"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K13",
+    "concept": "Chèn ép tim",
+    "lang": "ja",
+    "terms": ["心タンポナーデ"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K13",
+    "concept": "Chèn ép tim",
+    "lang": "es",
+    "terms": ["taponamiento cardíaco"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K14",
+    "concept": "Viêm ruột thừa",
+    "lang": "vi",
+    "terms": ["viêm ruột thừa"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K14",
+    "concept": "Viêm ruột thừa",
+    "lang": "en",
+    "terms": ["appendicitis"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K14",
+    "concept": "Viêm ruột thừa",
+    "lang": "zh",
+    "terms": ["阑尾炎"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K14",
+    "concept": "Viêm ruột thừa",
+    "lang": "ja",
+    "terms": ["虫垂炎"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K14",
+    "concept": "Viêm ruột thừa",
+    "lang": "es",
+    "terms": ["apendicitis"],
+    "exceptions": [],
+    "source": "ACR, chưa đối chiếu toàn văn"
+  },
+  {
+    "id": "K15",
+    "concept": "Phiếu tự báo giá trị nguy hiểm",
+    "lang": "vi",
+    "terms": ["giá trị nguy hiểm", "giá trị báo động", "giá trị tới hạn"],
+    "exceptions": [],
+    "source": "BRN, UIA (critical value)"
+  },
+  {
+    "id": "K15",
+    "concept": "Phiếu tự báo giá trị nguy hiểm",
+    "lang": "en",
+    "terms": ["critical value", "critical result", "panic value"],
+    "exceptions": [],
+    "source": "BRN, UIA (critical value)"
+  },
+  {
+    "id": "K15",
+    "concept": "Phiếu tự báo giá trị nguy hiểm",
+    "lang": "zh",
+    "terms": ["危急值"],
+    "exceptions": [],
+    "source": "BRN, UIA (critical value)"
+  },
+  {
+    "id": "K15",
+    "concept": "Phiếu tự báo giá trị nguy hiểm",
+    "lang": "ja",
+    "terms": ["パニック値", "緊急異常値"],
+    "exceptions": [],
+    "source": "BRN, UIA (critical value)"
+  },
+  {
+    "id": "K15",
+    "concept": "Phiếu tự báo giá trị nguy hiểm",
+    "lang": "es",
+    "terms": ["valor crítico", "valor de pánico"],
+    "exceptions": [],
+    "source": "BRN, UIA (critical value)"
+  }
+]
