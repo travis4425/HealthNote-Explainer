@@ -1,0 +1,171 @@
+[
+  {
+    "analyte": "potassium",
+    "names": ["Kali", "Kali máu", "Potassium", "K", "K+", "钾", "血钾", "鉀", "カリウム", "Potasio"],
+    "units": ["mmol/L", "mEq/L"],
+    "low": 3,
+    "high": 6,
+    "sources": [
+      { "code": "BRN", "url": "https://www.brownhealth.org/centers-services/laboratories/health-care-provider-resources/critical-values-list" },
+      { "code": "TOR", "url": "https://lmp.utoronto.ca/media/3438/download" }
+    ]
+  },
+  {
+    "analyte": "sodium",
+    "names": ["Natri", "Natri máu", "Sodium", "Na", "Na+", "钠", "血钠", "鈉", "ナトリウム", "Sodio"],
+    "units": ["mmol/L", "mEq/L"],
+    "low": 125,
+    "high": 150,
+    "sources": [
+      { "code": "BRN", "url": "https://www.brownhealth.org/centers-services/laboratories/health-care-provider-resources/critical-values-list" },
+      { "code": "TOR", "url": "https://lmp.utoronto.ca/media/3438/download" }
+    ]
+  },
+  {
+    "analyte": "glucose",
+    "names": ["Glucose", "Glucose máu", "Đường huyết", "Đường máu", "Glucose lúc đói", "Blood glucose", "Fasting glucose", "GLU", "葡萄糖", "血糖", "空腹血糖", "グルコース", "血糖値", "空腹時血糖", "Glucosa", "Glucemia", "Glucosa en ayunas"],
+    "units": ["mmol/L"],
+    "low": 3.1,
+    "high": 22.2,
+    "sources": [
+      { "code": "BRN", "url": "https://www.brownhealth.org/centers-services/laboratories/health-care-provider-resources/critical-values-list" },
+      { "code": "TOR", "url": "https://lmp.utoronto.ca/media/3438/download" }
+    ]
+  },
+  {
+    "analyte": "glucose",
+    "names": ["Glucose", "Glucose máu", "Đường huyết", "Đường máu", "Glucose lúc đói", "Blood glucose", "Fasting glucose", "GLU", "葡萄糖", "血糖", "空腹血糖", "グルコース", "血糖値", "空腹時血糖", "Glucosa", "Glucemia", "Glucosa en ayunas"],
+    "units": ["mg/dL"],
+    "low": 55,
+    "high": 400,
+    "sources": [
+      { "code": "BRN", "url": "https://www.brownhealth.org/centers-services/laboratories/health-care-provider-resources/critical-values-list" }
+    ]
+  },
+  {
+    "analyte": "calcium",
+    "names": ["Canxi", "Calci", "Canxi toàn phần", "Calci toàn phần", "Calcium", "Total calcium", "Ca", "钙", "血钙", "总钙", "カルシウム", "Calcio", "Calcio total"],
+    "units": ["mmol/L"],
+    "low": 1.75,
+    "high": 2.86,
+    "sources": [
+      { "code": "BRN", "url": "https://www.brownhealth.org/centers-services/laboratories/health-care-provider-resources/critical-values-list" },
+      { "code": "TOR", "url": "https://lmp.utoronto.ca/media/3438/download" }
+    ]
+  },
+  {
+    "analyte": "calcium",
+    "names": ["Canxi", "Calci", "Canxi toàn phần", "Calci toàn phần", "Calcium", "Total calcium", "Ca", "钙", "血钙", "总钙", "カルシウム", "Calcio", "Calcio total"],
+    "units": ["mg/dL"],
+    "low": 7,
+    "high": 11.5,
+    "sources": [
+      { "code": "BRN", "url": "https://www.brownhealth.org/centers-services/laboratories/health-care-provider-resources/critical-values-list" }
+    ]
+  },
+  {
+    "analyte": "hemoglobin",
+    "names": ["Hemoglobin", "Huyết sắc tố", "Haemoglobin", "HGB", "Hb", "Hgb", "血红蛋白", "ヘモグロビン", "血色素", "Hemoglobina"],
+    "units": ["g/L"],
+    "low": 70,
+    "high": 200,
+    "sources": [
+      { "code": "BRN", "url": "https://www.brownhealth.org/centers-services/laboratories/health-care-provider-resources/critical-values-list" },
+      { "code": "UIA", "url": "https://www.healthcare.uiowa.edu/path_handbook/Appendix/Common/UN_CRIT_LAB_VAL.html" },
+      { "code": "TOR", "url": "https://lmp.utoronto.ca/media/3438/download" }
+    ]
+  },
+  {
+    "analyte": "hemoglobin",
+    "names": ["Hemoglobin", "Huyết sắc tố", "Haemoglobin", "HGB", "Hb", "Hgb", "血红蛋白", "ヘモグロビン", "血色素", "Hemoglobina"],
+    "units": ["g/dL"],
+    "low": 7,
+    "high": 20,
+    "sources": [
+      { "code": "BRN", "url": "https://www.brownhealth.org/centers-services/laboratories/health-care-provider-resources/critical-values-list" },
+      { "code": "UIA", "url": "https://www.healthcare.uiowa.edu/path_handbook/Appendix/Common/UN_CRIT_LAB_VAL.html" },
+      { "code": "TOR", "url": "https://lmp.utoronto.ca/media/3438/download" }
+    ]
+  },
+  {
+    "analyte": "platelets",
+    "names": ["Tiểu cầu", "Số lượng tiểu cầu", "Platelets", "Platelet count", "PLT", "血小板", "血小板计数", "血小板数", "Plaquetas"],
+    "units": ["×10⁹/L", "10^9/L", "G/L", "10^3/µL", "K/µL", "k/mm³", "10^3/mm³"],
+    "low": 20,
+    "high": 1000,
+    "sources": [
+      { "code": "BRN", "url": "https://www.brownhealth.org/centers-services/laboratories/health-care-provider-resources/critical-values-list" },
+      { "code": "UIA", "url": "https://www.healthcare.uiowa.edu/path_handbook/Appendix/Common/UN_CRIT_LAB_VAL.html" },
+      { "code": "TOR", "url": "https://lmp.utoronto.ca/media/3438/download" }
+    ]
+  },
+  {
+    "analyte": "wbc",
+    "names": ["Bạch cầu", "Số lượng bạch cầu", "White blood cells", "White blood cell count", "Leukocytes", "WBC", "白细胞", "白细胞计数", "白血球", "白血球数", "Leucocitos", "Glóbulos blancos"],
+    "units": ["×10⁹/L", "10^9/L", "G/L", "10^3/µL", "K/µL", "k/mm³", "10^3/mm³"],
+    "low": 1,
+    "high": 50,
+    "sources": [
+      { "code": "BRN", "url": "https://www.brownhealth.org/centers-services/laboratories/health-care-provider-resources/critical-values-list" },
+      { "code": "UIA", "url": "https://www.healthcare.uiowa.edu/path_handbook/Appendix/Common/UN_CRIT_LAB_VAL.html" }
+    ]
+  },
+  {
+    "analyte": "inr",
+    "names": ["INR", "Tỷ số INR", "PT-INR", "PT INR", "国际标准化比值"],
+    "units": ["", "INR", "ratio"],
+    "high": 4,
+    "sources": [
+      { "code": "UIA", "url": "https://www.healthcare.uiowa.edu/path_handbook/Appendix/Common/UN_CRIT_LAB_VAL.html" }
+    ]
+  },
+  {
+    "analyte": "magnesium",
+    "names": ["Magie", "Magnesi", "Magnesium", "Mg", "镁", "血镁", "マグネシウム", "Magnesio"],
+    "units": ["mmol/L"],
+    "low": 0.42,
+    "high": 1.93,
+    "sources": [
+      { "code": "UIA", "url": "https://www.healthcare.uiowa.edu/path_handbook/Appendix/Common/UN_CRIT_LAB_VAL.html" }
+    ]
+  },
+  {
+    "analyte": "magnesium",
+    "names": ["Magie", "Magnesi", "Magnesium", "Mg", "镁", "血镁", "マグネシウム", "Magnesio"],
+    "units": ["mg/dL"],
+    "low": 1,
+    "high": 4.7,
+    "sources": [
+      { "code": "UIA", "url": "https://www.healthcare.uiowa.edu/path_handbook/Appendix/Common/UN_CRIT_LAB_VAL.html" }
+    ]
+  },
+  {
+    "analyte": "phosphorus",
+    "names": ["Phospho", "Phosphat", "Phospho vô cơ", "Phosphorus", "Phosphate", "Inorganic phosphorus", "PO4", "磷", "无机磷", "血磷", "リン", "無機リン", "Fósforo", "Fosfato"],
+    "units": ["mmol/L"],
+    "low": 0.33,
+    "sources": [
+      { "code": "BRN", "url": "https://www.brownhealth.org/centers-services/laboratories/health-care-provider-resources/critical-values-list" }
+    ]
+  },
+  {
+    "analyte": "phosphorus",
+    "names": ["Phospho", "Phosphat", "Phospho vô cơ", "Phosphorus", "Phosphate", "Inorganic phosphorus", "PO4", "磷", "无机磷", "血磷", "リン", "無機リン", "Fósforo", "Fosfato"],
+    "units": ["mg/dL"],
+    "low": 1,
+    "sources": [
+      { "code": "BRN", "url": "https://www.brownhealth.org/centers-services/laboratories/health-care-provider-resources/critical-values-list" }
+    ]
+  },
+  {
+    "analyte": "bicarbonate",
+    "names": ["Bicarbonat", "CO2 toàn phần", "Bicarbonate", "HCO3", "HCO3-", "CO2", "Total CO2", "TCO2", "碳酸氢根", "总二氧化碳", "重炭酸", "Bicarbonato", "CO2 total"],
+    "units": ["mmol/L", "mEq/L"],
+    "low": 12,
+    "high": 40,
+    "sources": [
+      { "code": "BRN", "url": "https://www.brownhealth.org/centers-services/laboratories/health-care-provider-resources/critical-values-list" },
+      { "code": "TOR", "url": "https://lmp.utoronto.ca/media/3438/download" }
+    ]
+  }
+]
