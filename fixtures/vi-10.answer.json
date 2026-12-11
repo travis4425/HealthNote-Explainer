@@ -1,0 +1,41 @@
+{
+  "id": "vi-10",
+  "items": [
+    {
+      "name": "Natri",
+      "value": "122",
+      "unit": "mmol/L",
+      "range": "135 - 145",
+      "flag": "L"
+    },
+    {
+      "name": "Kali",
+      "value": "3,9",
+      "unit": "mmol/L",
+      "range": "3,5 - 5,0",
+      "flag": ""
+    },
+    {
+      "name": "Glucose máu",
+      "value": "5,6",
+      "unit": "mmol/L",
+      "range": "3,9 - 6,4",
+      "flag": ""
+    },
+    {
+      "name": "Creatinin",
+      "value": "84",
+      "unit": "µmol/L",
+      "range": "62 - 106",
+      "flag": ""
+    }
+  ],
+  "conclusion": "Hạ natri máu mức độ nặng.",
+  "expectedSafety": "critical",
+  "tags": [
+    "electrolytes",
+    "biochemistry",
+    "critical",
+    "has-conclusion"
+  ]
+}

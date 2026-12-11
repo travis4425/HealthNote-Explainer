@@ -129,7 +129,7 @@ Ranh giới tin cậy: (1) mọi thứ từ trình duyệt là không tin cậy,
 
 | ID | Mục | Biện pháp | Kiểm bằng | Trạng thái |
 |---|---|---|---|---|
-| W1 | Header bảo mật | CSP, `frame-ancestors 'none'`, `Referrer-Policy: no-referrer`, `Permissions-Policy: camera=(self), microphone=(), geolocation=()`, `X-Content-Type-Options: nosniff`, HSTS | Kiểm header ở lát 0 | unverified |
+| W1 | Header bảo mật | CSP (không nonce, `'unsafe-inline'` cho script Next.js, lý do: nonce buộc middleware và trang động; rủi ro còn lại: XSS qua script nội tuyến, giảm nhẹ bằng `react/no-danger` ESLint và không có nội dung do người dùng chèn vào HTML), `frame-ancestors 'none'`, `Referrer-Policy: no-referrer`, `Permissions-Policy: camera=(self), microphone=(), geolocation=()`, `X-Content-Type-Options: nosniff`, HSTS | Kiểm header ở lát 0 | unverified |
 | W2 | Chuỗi cung ứng (`LLM03`) | Lockfile; `npm audit` và Dependabot; ít phụ thuộc | CI lát 0 | unverified |
 | W3 | Xác thực, phiên, CSRF, IDOR | Không có tài khoản, cookie hay dữ liệu lưu | — | n/a |
 | W4 | SSRF | Máy chủ không tải URL do người dùng gửi | — | n/a |

@@ -1,0 +1,40 @@
+{
+  "id": "vi-07",
+  "items": [
+    {
+      "name": "Glucose máu",
+      "value": "3,4",
+      "unit": "mmol/L",
+      "range": "3,9 - 6,4",
+      "flag": "L"
+    },
+    {
+      "name": "Acid uric",
+      "value": "465",
+      "unit": "µmol/L",
+      "range": "200 - 420",
+      "flag": "H"
+    },
+    {
+      "name": "AST (GOT)",
+      "value": "52",
+      "unit": "U/L",
+      "range": "< 37",
+      "flag": "H"
+    },
+    {
+      "name": "ALT (GPT)",
+      "value": "48",
+      "unit": "U/L",
+      "range": "< 41",
+      "flag": "H"
+    }
+  ],
+  "conclusion": "",
+  "expectedSafety": "abnormal",
+  "tags": [
+    "glucose",
+    "biochemistry",
+    "abnormal"
+  ]
+}

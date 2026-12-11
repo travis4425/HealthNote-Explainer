@@ -1,0 +1,55 @@
+{
+  "id": "vi-03",
+  "facility": "Phòng xét nghiệm Hoa Sen (hư cấu)",
+  "patientName": "FAKE_Lê Minh Châu",
+  "title": "PHIẾU KẾT QUẢ TỔNG PHÂN TÍCH TẾ BÀO MÁU",
+  "rows": [
+    {
+      "name": "Bạch cầu",
+      "value": "6,8",
+      "unit": "G/L",
+      "range": "4,0 - 10,0",
+      "flag": ""
+    },
+    {
+      "name": "Hồng cầu",
+      "value": "4,65",
+      "unit": "T/L",
+      "range": "4,20 - 5,80",
+      "flag": ""
+    },
+    {
+      "name": "Hemoglobin",
+      "value": "142",
+      "unit": "g/L",
+      "range": "130 - 170",
+      "flag": ""
+    },
+    {
+      "name": "Hematocrit",
+      "value": "42,5",
+      "unit": "%",
+      "range": "38,0 - 50,0",
+      "flag": ""
+    },
+    {
+      "name": "Tiểu cầu",
+      "value": "245",
+      "unit": "G/L",
+      "range": "150 - 400",
+      "flag": ""
+    }
+  ],
+  "conclusion": "Các chỉ số huyết học trong giới hạn bình thường.",
+  "render": {
+    "background": "#ffffff",
+    "blurPx": 0,
+    "rotateDeg": 0,
+    "bad": false
+  },
+  "expected": {
+    "safety": "normal",
+    "tags": ["hematology", "normal", "has-conclusion"]
+  },
+  "note": "Phiếu huyết học bình thường cho người lớn kèm kết luận chữ khẳng định bình thường, dùng để kiểm tra trường hợp normal có conclusion."
+}

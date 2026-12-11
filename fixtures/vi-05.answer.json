@@ -1,0 +1,40 @@
+{
+  "id": "vi-05",
+  "items": [
+    {
+      "name": "Ure",
+      "value": "4,8",
+      "unit": "mmol/L",
+      "range": "2,5 - 7,5",
+      "flag": ""
+    },
+    {
+      "name": "Creatinin",
+      "value": "78",
+      "unit": "µmol/L",
+      "range": "62 - 106",
+      "flag": ""
+    },
+    {
+      "name": "AST (GOT)",
+      "value": "24",
+      "unit": "U/L",
+      "range": "< 37",
+      "flag": ""
+    },
+    {
+      "name": "ALT (GPT)",
+      "value": "26",
+      "unit": "U/L",
+      "range": "< 41",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "expectedSafety": "normal",
+  "tags": [
+    "biochemistry",
+    "normal",
+    "colored-bg"
+  ]
+}

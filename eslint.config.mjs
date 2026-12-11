@@ -25,6 +25,24 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  {
+    files: ["app/api/**", "lib/server/**"],
+    rules: {
+      "no-console": "error",
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: ["fs", "node:fs", "fs/promises", "node:fs/promises"],
+        },
+      ],
+    },
+  },
+  {
+    files: ["lib/server/log.ts"],
+    rules: {
+      "no-console": "off",
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

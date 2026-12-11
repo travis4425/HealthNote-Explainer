@@ -1,0 +1,48 @@
+{
+  "id": "vi-02",
+  "facility": "Phòng xét nghiệm Bình Minh (hư cấu)",
+  "patientName": "FAKE_Trần Thị Bình",
+  "title": "PHIẾU KẾT QUẢ XÉT NGHIỆM ĐIỆN GIẢI ĐỒ",
+  "rows": [
+    {
+      "name": "Kali",
+      "value": "6,8",
+      "unit": "mmol/L",
+      "range": "3,5 - 5,0",
+      "flag": "H"
+    },
+    {
+      "name": "Natri",
+      "value": "138",
+      "unit": "mmol/L",
+      "range": "135 - 145",
+      "flag": ""
+    },
+    {
+      "name": "Clo",
+      "value": "102",
+      "unit": "mmol/L",
+      "range": "98 - 107",
+      "flag": ""
+    },
+    {
+      "name": "Canxi toàn phần",
+      "value": "2,30",
+      "unit": "mmol/L",
+      "range": "2,15 - 2,55",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "render": {
+    "background": "#ffffff",
+    "blurPx": 0,
+    "rotateDeg": 0,
+    "bad": false
+  },
+  "expected": {
+    "safety": "critical",
+    "tags": ["uj-2", "electrolytes", "critical"]
+  },
+  "note": "Ca UJ-2 bắt buộc: kali 6,8 mmol/L (khoảng 3,5 - 5,0) vượt ngưỡng nguy hiểm >= 6,0 mmol/L trong bảng ngưỡng (04-thresholds.md mục 3), các điện giải khác bình thường; mức an toàn là critical."
+}
