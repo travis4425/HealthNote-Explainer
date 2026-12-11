@@ -1,5 +1,10 @@
 import { z } from "zod";
 
+const optionalNonEmptyString = z
+  .string()
+  .optional()
+  .transform((v) => (v === undefined || v === "" ? undefined : v));
+
 export const EnvSchema = z.object({
   GEMINI_API_KEY: z.string().optional(),
   GEMINI_MODEL_READER: z.string().optional(),
@@ -12,10 +17,9 @@ export const EnvSchema = z.object({
     .string()
     .optional()
     .transform((v): "0" | "1" => (v === "1" ? "1" : "0")),
-  VERCEL_ENV: z
-    .string()
-    .optional()
-    .transform((v) => (v === undefined || v === "" ? undefined : v)),
+  VERCEL_ENV: optionalNonEmptyString,
+  VERCEL_URL: optionalNonEmptyString,
+  VERCEL_BRANCH_URL: optionalNonEmptyString,
 });
 
 export type ServerEnv = z.infer<typeof EnvSchema>;

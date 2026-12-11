@@ -53,6 +53,19 @@ describe("parseEnv and captureAllowed", () => {
       captureAllowed(parseEnv({ ENABLE_CAPTURE: "0" })),
     ).toBe(false);
   });
+
+  it("normalizes empty VERCEL_URL and VERCEL_BRANCH_URL to undefined", () => {
+    const empty = parseEnv({ VERCEL_URL: "", VERCEL_BRANCH_URL: "" });
+    expect(empty.VERCEL_URL).toBeUndefined();
+    expect(empty.VERCEL_BRANCH_URL).toBeUndefined();
+
+    const set = parseEnv({
+      VERCEL_URL: "FAKE_app-123.vercel.app",
+      VERCEL_BRANCH_URL: "FAKE_app-git-main.vercel.app",
+    });
+    expect(set.VERCEL_URL).toBe("FAKE_app-123.vercel.app");
+    expect(set.VERCEL_BRANCH_URL).toBe("FAKE_app-git-main.vercel.app");
+  });
 });
 
 describe("consumeLiveCall", () => {
