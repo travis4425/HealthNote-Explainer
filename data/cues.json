@@ -37,7 +37,7 @@
     "negationAfter": ["ruled out", "excluded", "not seen", "not identified", "not demonstrated", "absent", "negative"],
     "unresolvedDouble": ["cannot exclude", "cannot be excluded", "cannot rule out", "cannot be ruled out", "not excluded", "not ruled out", "rule out", "r/o"],
     "unresolvedSuspicion": ["suspicious for", "suspicious of", "suspicion of", "suspected", "possible", "probable", "likely", "concerning for", "worrisome for"],
-    "unchanged": ["no change", "no significant change", "no interval change", "no significant interval change", "unchanged"],
+    "unchanged": ["no change", "no significant change", "no interval change", "no significant interval change", "unchanged", "there is no change", "there is no significant change", "there is no interval change", "there is no significant interval change", "without change", "without significant change", "without interval change", "no evidence of change", "no evidence of significant change", "no evidence of interval change"],
     "affirmative": ["present", "seen", "noted", "identified", "with", "there is", "there are", "shows", "demonstrates"],
     "openers": ["findings of", "suggests", "consistent with"],
     "terminators": ["but", "however", "although"]

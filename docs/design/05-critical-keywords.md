@@ -131,7 +131,7 @@ Ví dụ ngoài đời: "Pulmonary embolism present, pneumothorax absent" thì "
 | Ngôn ngữ | Cụm không đổi |
 |---|---|
 | vi | không thay đổi, không đổi, không thay đổi đáng kể, không có thay đổi, chưa thay đổi |
-| en | no change, no significant change, no interval change, no significant interval change, unchanged |
+| en | no change, no significant change, no interval change, no significant interval change, unchanged, there is no (significant/interval) change, without (significant/interval) change, no evidence of (significant/interval) change |
 | zh | 无变化, 无明显变化, 没有变化, 没有明显变化, 未见变化, 未见明显变化, 无改变, 无明显改变 |
 | ja | 変化なし, 変化はない, 変化を認めない, 著変なし, 変わらず, 変わらない, 不変 |
 | es | sin cambios, sin cambio, sin cambios significativos, sin cambio significativo, no hay cambios, no hay cambio, no se observan cambios, no se observa cambio, no ha cambiado, inalterado, inalterada |
