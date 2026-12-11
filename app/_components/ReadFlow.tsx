@@ -1,0 +1,168 @@
+"use client";
+
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { MESSAGES } from "@/i18n";
+import { detectLang, errorKeys, submitRead } from "@/lib/client/read";
+import type { ErrorKind, ReadResult, ReadSource } from "@/lib/client/read";
+import { resizeToJpegBase64 } from "@/lib/client/image";
+import type { Lang } from "@/lib/types";
+import { SAMPLE_IMAGES } from "./samples";
+import { ReviewScreen } from "./ReviewScreen";
+import { ShootScreen } from "./ShootScreen";
+import { StartScreen } from "./StartScreen";
+
+type Step = "start" | "shoot" | "review";
+type Photo = { url: string; base64: string };
+
+const CAPTURE_ENABLED = process.env.NEXT_PUBLIC_ENABLE_CAPTURE === "1";
+const noopSubscribe = () => () => {};
+
+export function ReadFlow() {
+  // Ngôn ngữ chỉ giữ trong bộ nhớ trang; không lưu gì xuống máy.
+  const detected = useSyncExternalStore(noopSubscribe, () => detectLang(navigator.language), () => "vi" as Lang);
+  const [chosen, setChosen] = useState<Lang | null>(null);
+  const lang = chosen ?? detected;
+  const t = MESSAGES[lang];
+
+  const [step, setStep] = useState<Step>("start");
+  const [ageOk, setAgeOk] = useState(false);
+  const [freeConsent, setFreeConsent] = useState(false);
+  const [sampleId, setSampleId] = useState<string | null>(null);
+  const [photo, setPhoto] = useState<Photo | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<ErrorKind | null>(null);
+  const [result, setResult] = useState<ReadResult | null>(null);
+  const [quotaHit, setQuotaHit] = useState(false);
+
+  const photoUrl = useRef<string | null>(null);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+  useEffect(
+    () => () => {
+      if (photoUrl.current) URL.revokeObjectURL(photoUrl.current);
+    },
+    [],
+  );
+
+  function dropPhoto() {
+    if (photoUrl.current) URL.revokeObjectURL(photoUrl.current);
+    photoUrl.current = null;
+    setPhoto(null);
+  }
+
+  async function pickPhoto(blob: Blob) {
+    setError(null);
+    try {
+      const base64 = await resizeToJpegBase64(blob);
+      dropPhoto();
+      photoUrl.current = URL.createObjectURL(blob);
+      setPhoto({ url: photoUrl.current, base64 });
+      setSampleId(null);
+    } catch {
+      setError("IMAGE_TYPE");
+    }
+  }
+
+  const source: ReadSource | null = photo
+    ? { kind: "image", mime: "image/jpeg", base64: photo.base64 }
+    : sampleId
+      ? { kind: "sample", sampleId }
+      : null;
+
+  async function run(live: boolean) {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    const outcome = await submitRead({ lang, source, live, ageOk, freeConsent, busy: false, pageId: "page-1" });
+    setBusy(false);
+    if ("blocked" in outcome) return;
+    if (outcome.ok) {
+      setResult(outcome.result);
+      setStep("review");
+      return;
+    }
+    if (outcome.kind === "QUOTA_EXHAUSTED") setQuotaHit(true);
+    setError(outcome.kind);
+  }
+
+  const quotaOffer = error === "QUOTA_EXHAUSTED" && source?.kind === "sample";
+  const notice = error && (
+    <div className="notice warn" role="alert">
+      <strong>{t[errorKeys(error).title]}</strong>
+      <p>{t[errorKeys(error).desc]}</p>
+      {quotaOffer ? (
+        <button type="button" className="btn secondary" disabled={busy} onClick={() => run(false)}>
+          {t.errQuotaOffer}
+        </button>
+      ) : (
+        error !== "QUOTA_EXHAUSTED" && (
+          <button type="button" className="btn secondary" disabled={busy} onClick={() => run(step === "review")}>
+            {t.retry}
+          </button>
+        )
+      )}
+    </div>
+  );
+
+  const tabs: [Step, string][] = [
+    ["start", t.tabStart],
+    ["shoot", t.tabShoot],
+    ["review", t.tabReview],
+  ];
+  const order = tabs.map(([s]) => s);
+
+  return (
+    <div className={step === "review" ? "app wide" : "app"}>
+      <ol className="tabs">
+        {tabs.map(([s, label]) => (
+          <li key={s} aria-current={s === step ? "step" : undefined} className={order.indexOf(s) < order.indexOf(step) ? "done" : undefined}>
+            {label}
+          </li>
+        ))}
+      </ol>
+      {step === "start" && (
+        <StartScreen t={t} lang={lang} ageOk={ageOk} onLang={setChosen} onAge={setAgeOk} onStart={() => setStep("shoot")} />
+      )}
+      {step === "shoot" && (
+        <ShootScreen
+          t={t}
+          captureEnabled={CAPTURE_ENABLED}
+          sampleId={sampleId}
+          photoUrl={photo?.url ?? null}
+          freeConsent={freeConsent}
+          busy={busy}
+          block={!ageOk ? "age" : !source ? "sample" : source.kind === "image" && !freeConsent ? "consent" : null}
+          notice={notice}
+          onSample={(id) => {
+            dropPhoto();
+            setSampleId(id);
+            setError(null);
+          }}
+          onPhoto={pickPhoto}
+          onRemovePhoto={dropPhoto}
+          onConsent={setFreeConsent}
+          onRead={() => run(false)}
+          onBack={() => setStep("start")}
+        />
+      )}
+      {step === "review" && result && (
+        <ReviewScreen
+          t={t}
+          lang={lang}
+          result={result}
+          imageUrl={photo?.url ?? (sampleId ? SAMPLE_IMAGES[sampleId] : null) ?? null}
+          isSample={source?.kind === "sample"}
+          quotaHit={quotaHit}
+          busy={busy}
+          notice={notice}
+          onLive={() => run(true)}
+          onRetake={() => {
+            setError(null);
+            setStep("shoot");
+          }}
+        />
+      )}
+    </div>
+  );
+}
