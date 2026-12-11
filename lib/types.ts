@@ -64,3 +64,79 @@ export const ErrorBodySchema = z.object({
   }),
 });
 export type ErrorBody = z.infer<typeof ErrorBodySchema>;
+
+export const SAMPLE_IDS = [
+  "vi-01",
+  "vi-02",
+  "vi-03",
+  "vi-04",
+  "vi-05",
+  "vi-06",
+  "vi-07",
+  "vi-08",
+  "vi-09",
+  "vi-10",
+] as const;
+export const SampleIdSchema = z.enum(SAMPLE_IDS);
+export type SampleId = z.infer<typeof SampleIdSchema>;
+
+export const ImageMimeSchema = z.enum(["image/jpeg", "image/png"]);
+export type ImageMime = z.infer<typeof ImageMimeSchema>;
+
+export const MAX_IMAGE_BASE64_CHARS = 3_000_000;
+
+export const ReadSampleRequestSchema = z
+  .object({
+    lang: LangSchema,
+    sampleId: SampleIdSchema,
+    live: z.boolean().optional(),
+  })
+  .strict();
+
+export const ReadImageRequestSchema = z
+  .object({
+    lang: LangSchema,
+    image: z
+      .object({
+        mime: ImageMimeSchema,
+        base64: z.string().min(1).max(MAX_IMAGE_BASE64_CHARS),
+      })
+      .strict(),
+  })
+  .strict();
+
+export const ReadRequestSchema = z.union([
+  ReadSampleRequestSchema,
+  ReadImageRequestSchema,
+]);
+export type ReadRequest = z.infer<typeof ReadRequestSchema>;
+
+export const ReadItemSchema = z.object({
+  name: z.string().max(200),
+  value: z.string().max(200),
+  unit: z.string().max(200).nullable(),
+  refRange: z.string().max(200).nullable(),
+  flag: z.string().max(200).nullable(),
+  criticalRange: z.string().max(200).nullable(),
+  specimen: SpecimenSchema,
+  confidence: z.number().min(0).max(1),
+  box: z
+    .tuple([
+      z.number().min(0).max(1),
+      z.number().min(0).max(1),
+      z.number().min(0).max(1),
+      z.number().min(0).max(1),
+    ])
+    .optional(),
+});
+export type ReadItem = z.infer<typeof ReadItemSchema>;
+
+export const ReadKindSchema = z.enum(["report", "not_report", "unreadable"]);
+export type ReadKind = z.infer<typeof ReadKindSchema>;
+
+export const ReadModelOutputSchema = z.object({
+  kind: ReadKindSchema,
+  items: z.array(ReadItemSchema).max(120),
+  conclusion: z.string().max(4000),
+});
+export type ReadModelOutput = z.infer<typeof ReadModelOutputSchema>;

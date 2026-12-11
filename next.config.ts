@@ -33,6 +33,9 @@ export function getSecurityHeaders(isProduction = process.env.NODE_ENV === "prod
 export const securityHeaders = getSecurityHeaders();
 
 const nextConfig: NextConfig = {
+  outputFileTracingIncludes: {
+    "/api/v1/read": ["./fixtures/**"],
+  },
   async headers() {
     return [
       {
