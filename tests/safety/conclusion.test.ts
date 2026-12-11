@@ -306,6 +306,7 @@ describe("analyzeConclusion tối đa 2 trạng từ chen giữa Cụm chưa lo�
     ["en", "Malignancy cannot reliably be excluded"],
     ["en", "Malignancy not yet excluded"],
     ["en", "Malignancy cannot be 100% excluded"],
+    ["en", "Malignancy cannot be 99.9% excluded"],
     ["en", "Malignancy cannot be near-completely excluded"],
     ["vi", "Không hoàn toàn loại trừ ác tính"],
     ["vi", "Không thể hoàn toàn loại trừ ác tính"],

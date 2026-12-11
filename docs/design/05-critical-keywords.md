@@ -190,6 +190,7 @@ Thêm: câu có Cụm phủ định không bao giờ tới lời gọi Gemini (A
 - Danh sách zh, ja, es (từ khoá, cụm phủ định, cụm không đổi) chưa có người bản ngữ rà; thêm bớt vẫn cần test và `deepseek-review --deep` (NFR-7).
 - Trạng từ chen giữa chỉ cho phép ở Cụm chưa loại trừ; "reliably" chen giữa Cụm phủ định (vd "not reliably seen") vẫn không được coi là phủ định, nghĩa là rơi về "nguy hiểm" (an toàn).
 - Danh sách cụm không đổi tiếng Anh liệt kê từng biến thể (significant, interval, ...); biến thể chưa liệt kê (vd "without appreciable change") vẫn bị phủ định; thêm bằng test khi gặp.
+- Cụm không đổi che mọi Cụm phủ định chồng lên nó, kể cả phủ định liệt kê ("without significant interval change or pneumothorax" ra "nguy hiểm" dù pneumothorax bị phủ định): lỗi theo hướng thừa cảnh báo, chấp nhận.
 - Từ chen giữa là chuỗi bất kỳ không chứa khoảng trắng hay dấu câu (có thể là "100%", "near-completely").
 - Cho phép chen tối đa 2 từ ở mỗi khe giữa hai từ của cụm, nên cụm ba từ có thể nhận tới 4 từ chen tổng cộng.
 - Dấu kết hợp (U+0301) ngay sau dấu ngắt làm `start` của mệnh đề kế tiếp lùi về dấu ngắt: chỉ lệch vị trí cắt, không làm sót.
