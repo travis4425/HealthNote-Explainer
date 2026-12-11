@@ -250,3 +250,9 @@ describe("analyzeConclusion dấu chấm thiếu khoảng trắng", () => {
     expect(analyzeConclusion("Không thấy ác tính, kích thước 5.8 cm.").causes).toHaveLength(0);
   });
 });
+
+describe("analyzeConclusion ngắt dòng Unicode", () => {
+  it.each(["\u0085", "\u000b", "\u000c", "\u2028"])("ngắt mệnh đề ở U+%#", (sep) => {
+    expect(analyzeConclusion(`No evidence of edema${sep}Pneumothorax`).causes).toHaveLength(1);
+  });
+});
