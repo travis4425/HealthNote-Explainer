@@ -41,6 +41,7 @@ export const ja: Messages = {
   readingD: "アプリが検査票を読み取っています。通常は30秒以内です。",
   prerecorded: "記録済みの結果（{model}、{date} に実行）",
   prerecordedNoMeta: "記録済みの結果",
+  liveOverloaded: "AI が混み合っているため、記録済みの結果を表示しています。後でもう一度お試しください。",
   liveBtn: "AI でライブ再読み取り",
   liveLeft: "本日あと {n} 回（目安）",
   liveOff: "本日のライブ読み取りの回数は終了しました。",

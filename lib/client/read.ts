@@ -94,6 +94,7 @@ const ReadResponseSchema = z.object({
   conclusion: z.string().optional(),
   recorded: z.object({ model: z.string(), date: z.string() }).optional(),
   liveRemaining: z.number().int().min(0).optional(),
+  liveUnavailable: z.boolean().optional(),
 });
 
 export type ReadResult = {
@@ -103,6 +104,7 @@ export type ReadResult = {
   recordedAt: string | null;
   liveRemaining: number | null;
   conclusion: string;
+  liveUnavailable: boolean;
 };
 
 // Giữ nguyên chữ phiếu (value, unit, refRange); chỉ gắn id, pageId, edited.
@@ -121,6 +123,7 @@ export function toReadResult(
     recordedAt: d.recorded?.date ?? null,
     liveRemaining: d.liveRemaining ?? null,
     conclusion: d.conclusion ?? "",
+    liveUnavailable: d.liveUnavailable === true,
   };
 }
 
