@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LANGS, MESSAGES } from "@/i18n";
-import { buildExplainBody, dangerRows, parseExplainResponse, unknownRows } from "@/lib/client/explain";
+import { buildExplainBody, dangerRows, parseExplainResponse, submitExplain, unknownRows } from "@/lib/client/explain";
 import type { Item } from "@/lib/types";
 
 const item = (id: string, over: Partial<Item> = {}): Item => ({
@@ -52,5 +52,26 @@ describe("explain client", () => {
       }
       expect(MESSAGES[lang].dgCall).toContain("115");
     }
+  });
+});
+
+describe("submitExplain lỗi", () => {
+  const input = { lang: "vi" as const, items: [], conclusions: [] };
+  const json = (body: unknown, status: number) => Promise.resolve(new Response(JSON.stringify(body), { status }));
+
+  it.each([
+    [() => json({ error: { code: "RATE_LIMITED", retryable: true } }, 429), "RATE_LIMITED"],
+    [() => json("FAKE_NOT_JSON_SHAPE", 500), "INTERNAL"],
+    [() => json({ sessionLevel: "critical", items: [] }, 200), "UPSTREAM_BAD_OUTPUT"],
+    [() => Promise.reject(new Error("FAKE_NET")), "NETWORK"],
+  ])("trả kind %#", async (fetchImpl, kind) => {
+    const out = await submitExplain({ ...input, fetchImpl: fetchImpl as unknown as typeof fetch });
+    expect(out).toEqual({ ok: false, kind });
+  });
+
+  it("quá hạn là TIMEOUT", async () => {
+    const fetchImpl = ((_u: string, init: RequestInit) =>
+      new Promise((_r, reject) => init.signal?.addEventListener("abort", () => reject(new Error("abort"))))) as unknown as typeof fetch;
+    expect(await submitExplain({ ...input, fetchImpl, timeoutMs: 5 })).toEqual({ ok: false, kind: "TIMEOUT" });
   });
 });

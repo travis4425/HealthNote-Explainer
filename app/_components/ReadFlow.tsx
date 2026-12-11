@@ -101,6 +101,7 @@ export function ReadFlow() {
     setBusy(true);
     setError(null);
     setExplainFailed(false);
+    setExplained(null);
     const outcome = await submitExplain({ lang, items: result.items, conclusions: [] });
     setBusy(false);
     if (outcome.ok) {
