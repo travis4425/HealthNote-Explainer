@@ -240,3 +240,13 @@ it("analyzes four 4000-character conclusions in under 500 ms", () => {
   }
   expect(elapsed).toBeLessThan(500);
 });
+
+describe("analyzeConclusion dấu chấm thiếu khoảng trắng", () => {
+  it("Không thấy u.Ác tính vẫn nâng mức (phủ định không lan sang câu sau)", () => {
+    expect(analyzeConclusion("Không thấy hạch.Ác tính").causes).toHaveLength(1);
+  });
+
+  it("số thập phân 5.8 không bị cắt", () => {
+    expect(analyzeConclusion("Không thấy ác tính, kích thước 5.8 cm.").causes).toHaveLength(0);
+  });
+});

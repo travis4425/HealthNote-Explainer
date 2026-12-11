@@ -22,7 +22,7 @@ Trả lời OQ-3 của PRD. Bộ kiểm an toàn dùng ba danh sách này trên 
 
 1. **Chuẩn hoá để so khớp:** NFKC, chữ thường, bỏ dấu thanh và dấu phụ của chữ Latin (`ác tính` → `ac tinh`, `metástasis` → `metastasis`, `đ` → `d`), giữ bảng ánh xạ vị trí về văn bản gốc. Danh sách cũng được chuẩn hoá như vậy.
 2. **Áp cả 5 ngôn ngữ cùng lúc.** Kết luận chữ mang ngôn ngữ của phiếu, không phải ngôn ngữ giao diện, nên mọi danh sách đều chạy trên mọi phiếu.
-3. **Tách mệnh đề:** tại `.` (chỉ khi theo sau là khoảng trắng hoặc hết chuỗi, để không cắt "5.8"), `;`, `!`, `?`, `。`, `；`, `！`, `？`, xuống dòng, và các từ ngắt ở mục 4.4. **Không** tách ở dấu phẩy và `、`, vì liệt kê sau một Cụm phủ định ("không thấy xuất huyết, tràn khí") là chuyện thường.
+3. **Tách mệnh đề:** tại `.` (chỉ khi theo sau là khoảng trắng, một chữ cái hoặc hết chuỗi; không cắt "5.8". Chữ cái ngay sau dấu chấm cũng cắt vì phiếu in hay thiếu khoảng trắng và phủ định không được lan sang câu sau; thêm 11/12/2026 sau soát DeepSeek), `;`, `!`, `?`, `。`, `；`, `！`, `？`, xuống dòng, và các từ ngắt ở mục 4.4. **Không** tách ở dấu phẩy và `、`, vì liệt kê sau một Cụm phủ định ("không thấy xuất huyết, tràn khí") là chuyện thường.
 4. **So khớp:** cụm có chữ Hán hoặc kana khớp chuỗi con; cụm chữ Latin khớp trọn từ (ranh giới là ký tự không phải chữ hoặc số), nên "nghi" không khớp "nghiệm", "rule out" không khớp "ruled out".
 5. **Ngoại lệ:** lần khớp Từ khoá nặng nằm trọn trong một cụm ngoại lệ của từ khoá đó (ví dụ "tầm soát ung thư") thì bỏ qua.
 6. **Mỗi lần khớp Từ khoá nặng trong một mệnh đề:**

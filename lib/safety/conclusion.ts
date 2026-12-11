@@ -81,7 +81,7 @@ const cuePatterns = cached((table?: readonly CueRow[]) => {
     }
   }
   const terminators = rows.flatMap((row) => row.terminators).sort((a, b) => b.length - a.length);
-  const separators = ["\\.(?=\\s|$)|[;!?。\\r\\n\\u2028\\u2029]", ...terminators.map(phraseSource), "$"];
+  const separators = ["\\.(?=[\\s\\p{L}]|$)|[;!?。\\r\\n\\u2028\\u2029]", ...terminators.map(phraseSource), "$"];
   return { cues, blockers, separators: new RegExp(separators.join("|"), "gu") };
 });
 
