@@ -256,3 +256,9 @@ describe("analyzeConclusion ngắt dòng Unicode", () => {
     expect(analyzeConclusion(`No evidence of edema${sep}Pneumothorax`).causes).toHaveLength(1);
   });
 });
+
+describe("analyzeConclusion dấu chấm rồi dấu ngoặc hoặc nháy mở", () => {
+  it.each(['"', "“", "'", "「", "(", "["])("No evidence of edema.%s Pneumothorax", (open) => {
+    expect(analyzeConclusion(`No evidence of edema.${open}Pneumothorax`).causes).toHaveLength(1);
+  });
+});
