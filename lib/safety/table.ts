@@ -12,6 +12,14 @@ export const ThresholdRowSchema = z
     sources: z.array(z.object({ code: z.string().trim().min(1), url: z.url() })).min(1),
     note: z.string().optional(),
   })
+  .refine(({ low, high }) => low !== undefined || high !== undefined, {
+    path: ["low"],
+    message: "A row needs at least one threshold",
+  })
+  .refine(({ analyte, units }) => analyte === "inr" || units.every((unit) => normalizeUnit(unit) !== ""), {
+    path: ["units"],
+    message: "Only INR may have an empty unit",
+  })
   .refine(({ low, high }) => low === undefined || high === undefined || low < high, {
     path: ["high"],
     message: "High threshold must exceed the low threshold",
@@ -19,7 +27,7 @@ export const ThresholdRowSchema = z
 
 export type ThresholdRow = z.infer<typeof ThresholdRowSchema>;
 
-const ThresholdTableSchema = z.array(ThresholdRowSchema).superRefine((rows, ctx) => {
+const ThresholdTableSchema = z.array(ThresholdRowSchema).min(1).superRefine((rows, ctx) => {
   const seenUnits = new Map<string, Set<string>>();
   const nameOwners = new Map<string, string>();
 

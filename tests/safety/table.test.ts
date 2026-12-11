@@ -100,6 +100,19 @@ describe("loadThresholds with supplied data", () => {
     ).toThrow();
   });
 
+  it("rejects an empty table", () => {
+    expect(() => loadThresholds([])).toThrow();
+  });
+
+  it("rejects a row with no threshold", () => {
+    expect(() => loadThresholds([{ ...row, low: undefined, high: undefined }])).toThrow();
+  });
+
+  it("rejects an empty unit for anything but INR", () => {
+    expect(() => loadThresholds([{ ...row, units: ["mmol/L", ""] }])).toThrow();
+    expect(() => loadThresholds([{ ...row, units: [" "] }])).toThrow();
+  });
+
   it("rejects a name shared by two analytes", () => {
     expect(() =>
       loadThresholds([row, { ...sodiumRow, names: row.names }]),

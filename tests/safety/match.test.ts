@@ -92,6 +92,10 @@ describe("lookupThreshold", () => {
     });
   });
 
+  it.each(["k/mm³", "10^3/mm³", "K/µL", "G/L"])("matches platelets with unit %s", (unit) => {
+    expect(lookupThreshold("Platelets", unit).kind).toBe("found");
+  });
+
   it.each(["10^9/L", "10⁹/L", "×10⁹/L", "x10^9/L"])("matches platelets and wbc with unit %s", (unit) => {
     expect(lookupThreshold("Platelets", unit).kind).toBe("found");
     expect(lookupThreshold("WBC", unit).kind).toBe("found");
