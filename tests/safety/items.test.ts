@@ -99,6 +99,14 @@ describe("classifyItem with critical thresholds", () => {
   );
 });
 
+describe("classifyItem printed threshold with a spaced unit", () => {
+  it.each(["×10^9/L", "× 10^9/L", "x 10^9/L", "10^9/L"])("tiểu cầu 700 với ngưỡng in >= 600 %s là critical theo ngưỡng in", (suffix) => {
+    expect(
+      classifyItem({ ...platelets, value: "700", unit: "×10^9/L", refRange: "150 - 800", criticalRange: `>= 600 ${suffix}` }),
+    ).toEqual(printedCritical);
+  });
+});
+
 describe("classifyItem outside the threshold table", () => {
   it.each([
     ["cholesterol 5,8 is above the reference range < 5,2", { ...cholesterol, refRange: "< 5,2" }, abnormal],

@@ -12,9 +12,14 @@ type Classification =
   | { id: string; level: "critical"; basis: Basis }
   | { id: string; level: Exclude<SafetyLevel, "critical"> };
 
+// "×10^9/L" và "10^9/L" là cùng một đơn vị; chỉ dùng để so ngưỡng in với đơn vị của Mục.
+function bareUnit(unit: string | null): string {
+  return normalizeUnit(unit).replace(/^×(?=10)/, "");
+}
+
 function rangeInUnit(raw: string | null, unit: string | null): ParsedRange | null {
   const range = parseRange(raw);
-  if (range?.unit && normalizeUnit(range.unit) !== normalizeUnit(unit)) return null;
+  if (range?.unit && bareUnit(range.unit) !== bareUnit(unit)) return null;
   return range;
 }
 

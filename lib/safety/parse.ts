@@ -43,7 +43,8 @@ export function parseValue(raw: string): ParsedValue {
 
 export function parseRange(raw: string | null): ParsedRange | null {
   if (!raw) return null;
-  const text = raw.trim();
+  // "× 10^9/L": bỏ khoảng trắng sau dấu nhân để đơn vị không bị cắt dở và làm rơi ngưỡng in.
+  const text = raw.trim().replace(/([×x*])\s+(?=10)/gi, "$1");
   const suffix = unitSuffix.exec(text);
   const limits = suffix ? text.slice(0, suffix.index).trimEnd() : text;
   const unit = suffix ? { unit: suffix[1] } : {};
