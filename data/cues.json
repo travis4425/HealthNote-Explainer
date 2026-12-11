@@ -1,0 +1,94 @@
+[
+  {
+    "lang": "vi",
+    "negationBefore": [
+      { "text": "không thấy" },
+      { "text": "không có" },
+      { "text": "không phát hiện" },
+      { "text": "không ghi nhận" },
+      { "text": "chưa thấy" },
+      { "text": "chưa phát hiện" },
+      { "text": "không thấy dấu hiệu" },
+      { "text": "không thấy hình ảnh" },
+      { "text": "đã loại trừ" },
+      { "text": "không", "maxGap": 3 }
+    ],
+    "negationAfter": ["âm tính", "đã được loại trừ"],
+    "unresolvedDouble": ["không loại trừ", "chưa loại trừ", "không thể loại trừ", "chưa thể loại trừ", "cần loại trừ", "đề nghị loại trừ", "loại trừ"],
+    "unresolvedSuspicion": ["nghi ngờ", "nghi", "theo dõi", "td", "gợi ý", "hướng tới", "có thể", "khả năng"],
+    "affirmative": ["có", "kèm"],
+    "openers": ["ghi nhận", "phát hiện", "thấy", "hình ảnh", "nghi"],
+    "terminators": ["nhưng", "tuy nhiên"]
+  },
+  {
+    "lang": "en",
+    "negationBefore": [
+      { "text": "no evidence of" },
+      { "text": "no sign of" },
+      { "text": "no signs of" },
+      { "text": "negative for" },
+      { "text": "without" },
+      { "text": "absence of" },
+      { "text": "free of" },
+      { "text": "there is no" },
+      { "text": "no", "maxGap": 3 }
+    ],
+    "negationAfter": ["ruled out", "excluded", "not seen", "not identified", "not demonstrated", "absent", "negative"],
+    "unresolvedDouble": ["cannot exclude", "cannot be excluded", "cannot rule out", "cannot be ruled out", "not excluded", "not ruled out", "rule out", "r/o"],
+    "unresolvedSuspicion": ["suspicious for", "suspicious of", "suspicion of", "suspected", "possible", "probable", "likely", "concerning for", "worrisome for"],
+    "affirmative": ["present", "seen", "noted", "identified", "with", "there is", "there are", "shows", "demonstrates"],
+    "openers": ["findings of", "suggests", "consistent with"],
+    "terminators": ["but", "however", "although"]
+  },
+  {
+    "lang": "zh",
+    "negationBefore": [
+      { "text": "未见" },
+      { "text": "未发现" },
+      { "text": "未见明显" },
+      { "text": "没有" },
+      { "text": "排除" },
+      { "text": "无", "maxGap": 3 },
+      { "text": "非", "maxGap": 3 }
+    ],
+    "negationAfter": ["阴性", "已排除"],
+    "unresolvedDouble": ["不能排除", "不除外", "不排除", "待排除", "待排"],
+    "unresolvedSuspicion": ["可疑", "疑似", "怀疑", "考虑", "可能"],
+    "affirmative": ["有", "可见", "见", "提示", "伴"],
+    "openers": ["考虑", "发现"],
+    "terminators": ["但", "但是", "然而"]
+  },
+  {
+    "lang": "ja",
+    "negationBefore": [
+      { "text": "非", "maxGap": 3 }
+    ],
+    "negationAfter": ["なし", "無し", "認めない", "認めず", "認められない", "みられない", "見られない", "指摘できない", "否定的", "陰性"],
+    "unresolvedDouble": ["否定できない", "否定出来ない", "否定し得ない", "否定しえない", "除外できない"],
+    "unresolvedSuspicion": ["疑い", "疑う", "疑われる", "可能性", "示唆"],
+    "affirmative": ["あり", "有り", "認める", "認められる", "見られる", "みられる"],
+    "openers": ["所見として"],
+    "terminators": ["しかし", "ただし"]
+  },
+  {
+    "lang": "es",
+    "negationBefore": [
+      { "text": "no se observa" },
+      { "text": "no se observan" },
+      { "text": "no se evidencia" },
+      { "text": "no se identifica" },
+      { "text": "no hay" },
+      { "text": "ausencia de" },
+      { "text": "negativo para" },
+      { "text": "libre de" },
+      { "text": "sin" },
+      { "text": "no", "maxGap": 3 }
+    ],
+    "negationAfter": ["descartado", "descartada", "negativo", "negativa", "ausente"],
+    "unresolvedDouble": ["no se descarta", "no se puede descartar", "no descartado", "a descartar", "descartar"],
+    "unresolvedSuspicion": ["sospechoso", "sospechosa", "sospecha de", "posible", "probable", "sugestivo de"],
+    "affirmative": ["presenta", "se observa", "se observan", "hay", "con", "existe"],
+    "openers": ["se aprecia", "compatible con"],
+    "terminators": ["pero", "sin embargo", "aunque"]
+  }
+]

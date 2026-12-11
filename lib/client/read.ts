@@ -102,6 +102,7 @@ export type ReadResult = {
   model: string | null;
   recordedAt: string | null;
   liveRemaining: number | null;
+  conclusion: string;
 };
 
 // Giữ nguyên chữ phiếu (value, unit, refRange); chỉ gắn id, pageId, edited.
@@ -119,6 +120,7 @@ export function toReadResult(
     model: d.recorded?.model ?? null,
     recordedAt: d.recorded?.date ?? null,
     liveRemaining: d.liveRemaining ?? null,
+    conclusion: d.conclusion ?? "",
   };
 }
 

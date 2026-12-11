@@ -81,6 +81,7 @@ export const MESSAGE_KEYS = [
   "dgPrinted",
   "dgStamp",
   "dgUnknown",
+  "dgConcl",
   "dgBring",
   "dgListen",
   "dgDisc",

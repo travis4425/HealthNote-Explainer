@@ -84,6 +84,7 @@ export const es: Messages = {
   dgPrinted: "Rango impreso en la hoja",
   dgStamp: "Peligro",
   dgUnknown: "No se pudo comprobar el umbral de peligro. Pregunte a un médico.",
+  dgConcl: "Conclusión escrita del informe",
   dgBring: "Lleve esta hoja a un médico.",
   dgListen: "Escuchar el mensaje",
   dgDisc: "Para entender la hoja, no es un diagnóstico. Pregunte a un médico.",

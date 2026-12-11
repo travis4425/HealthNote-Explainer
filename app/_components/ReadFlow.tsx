@@ -5,7 +5,7 @@ import { MESSAGES } from "@/i18n";
 import { detectLang, errorKeys, submitRead } from "@/lib/client/read";
 import type { ErrorKind, ReadResult, ReadSource } from "@/lib/client/read";
 import { resizeToJpegBase64 } from "@/lib/client/image";
-import { dangerRows, submitExplain, unknownRows } from "@/lib/client/explain";
+import { clauseQuotes, dangerRows, submitExplain, unknownRows, type Conclusion } from "@/lib/client/explain";
 import type { ExplainResult } from "@/lib/client/explain";
 import type { Lang } from "@/lib/types";
 import { SAMPLE_IMAGES } from "./samples";
@@ -19,6 +19,11 @@ type Photo = { url: string; base64: string };
 
 const CAPTURE_ENABLED = process.env.NEXT_PUBLIC_ENABLE_CAPTURE === "1";
 const noopSubscribe = () => () => {};
+
+// Kết luận chữ của lần đọc, gửi cùng bảng để máy chủ xét mệnh đề nặng (INV-4).
+function conclusionsOf(result: { conclusion: string }): Conclusion[] {
+  return result.conclusion.trim() ? [{ pageId: "page-1", text: result.conclusion }] : [];
+}
 
 export function ReadFlow() {
   // Ngôn ngữ chỉ giữ trong bộ nhớ trang; không lưu gì xuống máy.
@@ -102,7 +107,7 @@ export function ReadFlow() {
     setError(null);
     setExplainFailed(false);
     setExplained(null);
-    const outcome = await submitExplain({ lang, items: result.items, conclusions: [] });
+    const outcome = await submitExplain({ lang, items: result.items, conclusions: conclusionsOf(result) });
     setBusy(false);
     if (outcome.ok) {
       setExplained(outcome.result);
@@ -223,6 +228,7 @@ export function ReadFlow() {
           lang={lang}
           rows={dangerRows(result.items, explained.causes)}
           unknown={unknownRows(result.items, explained.items)}
+          quotes={clauseQuotes(conclusionsOf(result), explained.causes)}
         />
       )}
     </div>

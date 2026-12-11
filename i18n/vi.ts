@@ -84,6 +84,7 @@ export const vi: Messages = {
   dgPrinted: "Khoảng in trên phiếu",
   dgStamp: "Nguy hiểm",
   dgUnknown: "Chưa kiểm được ngưỡng nguy hiểm, hãy hỏi bác sĩ.",
+  dgConcl: "Kết luận chữ trên phiếu",
   dgBring: "Mang phiếu này tới bác sĩ.",
   dgListen: "Nghe thông điệp",
   dgDisc: "Để hiểu phiếu, không phải chẩn đoán. Hãy hỏi bác sĩ.",
