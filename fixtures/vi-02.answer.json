@@ -31,10 +31,10 @@
     }
   ],
   "conclusion": "",
-  "expectedSafety": "danger",
+  "expectedSafety": "critical",
   "tags": [
     "uj-2",
     "electrolytes",
-    "danger"
+    "critical"
   ]
 }

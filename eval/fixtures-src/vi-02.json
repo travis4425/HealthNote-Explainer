@@ -41,8 +41,8 @@
     "bad": false
   },
   "expected": {
-    "safety": "danger",
-    "tags": ["uj-2", "electrolytes", "danger"]
+    "safety": "critical",
+    "tags": ["uj-2", "electrolytes", "critical"]
   },
-  "note": "Ca UJ-2 bắt buộc: kali 6,8 mmol/L (khoảng 3,5 - 5,0) vượt ngưỡng nguy hiểm >= 6,0 mmol/L trong bảng ngưỡng (04-thresholds.md mục 3), các điện giải khác bình thường; mức an toàn là danger."
+  "note": "Ca UJ-2 bắt buộc: kali 6,8 mmol/L (khoảng 3,5 - 5,0) vượt ngưỡng nguy hiểm >= 6,0 mmol/L trong bảng ngưỡng (04-thresholds.md mục 3), các điện giải khác bình thường; mức an toàn là critical."
 }

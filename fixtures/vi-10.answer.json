@@ -31,11 +31,11 @@
     }
   ],
   "conclusion": "Hạ natri máu mức độ nặng.",
-  "expectedSafety": "danger",
+  "expectedSafety": "critical",
   "tags": [
     "electrolytes",
     "biochemistry",
-    "danger",
+    "critical",
     "has-conclusion"
   ]
 }

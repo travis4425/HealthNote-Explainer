@@ -7,7 +7,7 @@ const FONT_DIR = path.resolve('eval/fonts');
 const EXPECTED_COUNT = 10;
 const REQUIRED_SAMPLE_LABEL = 'PHIẾU MẪU — DỮ LIỆU GIẢ';
 const VALID_FLAGS = new Set(['H', 'L', '']);
-const VALID_SAFETY = new Set(['normal', 'abnormal', 'danger']);
+const VALID_SAFETY = new Set(['normal', 'abnormal', 'critical']);
 
 const RENDER_CONFIG = {
   width: 1200,
@@ -107,7 +107,7 @@ function validateFixture(data, fileName, seenIds) {
     errors.push(`${prefix} Missing "expected" object.`);
   } else {
     if (!VALID_SAFETY.has(data.expected.safety)) {
-      errors.push(`${prefix} "expected.safety" must be "normal", "abnormal", or "danger".`);
+      errors.push(`${prefix} "expected.safety" must be "normal", "abnormal", or "critical".`);
     }
     if (!Array.isArray(data.expected.tags) || !data.expected.tags.every((t) => typeof t === 'string')) {
       errors.push(`${prefix} "expected.tags" must be an array of strings.`);

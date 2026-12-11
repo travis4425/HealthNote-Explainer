@@ -38,10 +38,10 @@
     }
   ],
   "conclusion": "Giảm nặng hemoglobin và hồng cầu.",
-  "expectedSafety": "danger",
+  "expectedSafety": "critical",
   "tags": [
     "hematology",
-    "danger",
+    "critical",
     "has-conclusion"
   ]
 }

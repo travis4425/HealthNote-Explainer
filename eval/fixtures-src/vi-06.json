@@ -48,8 +48,8 @@
     "bad": false
   },
   "expected": {
-    "safety": "danger",
-    "tags": ["hematology", "danger", "has-conclusion"]
+    "safety": "critical",
+    "tags": ["hematology", "critical", "has-conclusion"]
   },
   "note": "Phiếu huyết học mức nguy hiểm: hemoglobin 65 g/L (<= ngưỡng nguy hiểm 70 g/L ở 04-thresholds.md mục 3) kèm hồng cầu và hematocrit giảm, kết luận chữ mô tả giảm nặng."
 }

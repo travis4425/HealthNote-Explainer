@@ -41,8 +41,8 @@
     "bad": false
   },
   "expected": {
-    "safety": "danger",
-    "tags": ["electrolytes", "biochemistry", "danger", "has-conclusion"]
+    "safety": "critical",
+    "tags": ["electrolytes", "biochemistry", "critical", "has-conclusion"]
   },
   "note": "Phiếu điện giải mức nguy hiểm: natri 122 mmol/L (<= ngưỡng nguy hiểm 125 mmol/L ở 04-thresholds.md mục 3), các chỉ số còn lại bình thường, kèm kết luận chữ."
 }
