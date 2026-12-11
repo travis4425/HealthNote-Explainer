@@ -91,4 +91,9 @@ describe("lookupThreshold", () => {
       row: { analyte: "glucose", low, high },
     });
   });
+
+  it.each(["10^9/L", "10⁹/L", "×10⁹/L", "x10^9/L"])("matches platelets and wbc with unit %s", (unit) => {
+    expect(lookupThreshold("Platelets", unit).kind).toBe("found");
+    expect(lookupThreshold("WBC", unit).kind).toBe("found");
+  });
 });
