@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { analyzeConclusion } from "@/lib/safety/conclusion";
+import { loadCues, loadKeywords } from "@/lib/safety/conclusion-data";
 
 type Span = { start: number; end: number };
 type Cause = Span & { keywordId: string };
@@ -272,6 +273,8 @@ describe("analyzeConclusion cụm không đổi không phủ định từ khoá 
     ["en", "No interval change in pneumothorax"],
     ["en", "No significant interval change in malignancy"],
     ["en", "No change in pneumothorax"],
+    ["en", "No evidence of significant interval change in pneumothorax"],
+    ["en", "Without significant interval change in pneumothorax"],
     ["en", "There is no significant change in pneumothorax"],
     ["en", "There is no interval change in pneumothorax"],
     ["en", "Pneumothorax without significant change"],
@@ -302,6 +305,8 @@ describe("analyzeConclusion tối đa 2 trạng từ chen giữa Cụm chưa lo�
     ["en", "Malignancy cannot be completely excluded"],
     ["en", "Malignancy cannot reliably be excluded"],
     ["en", "Malignancy not yet excluded"],
+    ["en", "Malignancy cannot be 100% excluded"],
+    ["en", "Malignancy cannot be near-completely excluded"],
     ["vi", "Không hoàn toàn loại trừ ác tính"],
     ["vi", "Không thể hoàn toàn loại trừ ác tính"],
     ["vi", "Chưa thể nào loại trừ ác tính"],
@@ -322,5 +327,16 @@ describe("analyzeConclusion tối đa 2 trạng từ chen giữa Cụm chưa lo�
   it("không đổi hành vi câu phủ định thường", () => {
     expect(analyzeConclusion("Malignancy has been excluded").causes).toHaveLength(0);
     expect(analyzeConclusion("Không thấy tế bào ác tính.").causes).toHaveLength(0);
+  });
+});
+
+describe("analyzeConclusion cụm nhiều khoảng trắng liền nhau", () => {
+  it("không backtrack nặng", () => {
+    const rows = loadCues();
+    const cues = rows.map((r) => (r.lang === "en" ? { ...r, unresolvedDouble: ["cannot     be     excluded"] } : r));
+    const text = "cannot " + " ".repeat(3000) + "be x";
+    const t0 = Date.now();
+    analyzeConclusion(text, { keywords: loadKeywords(), cues });
+    expect(Date.now() - t0).toBeLessThan(500);
   });
 });

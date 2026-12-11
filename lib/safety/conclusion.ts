@@ -45,7 +45,7 @@ function phraseSource(phrase: string, gap = false) {
   if (gap && isCjk) {
     literal = Array.from(text).map(escapeRegex).join("[\\p{L}\\p{N}]{0,2}");
   } else if (gap) {
-    literal = text.split(" ").map(escapeRegex).join("(?:" + blank + "[\\p{L}\\p{N}]+){0,2}" + blank);
+    literal = text.split(/ +/).map(escapeRegex).join("(?:" + blank + "[^\\s.,;!?。、，]+){0,2}" + blank);
   } else {
     literal = escapeRegex(text).replace(/ /g, blank);
   }
