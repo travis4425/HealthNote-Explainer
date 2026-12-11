@@ -1,0 +1,82 @@
+import {
+  captureAllowed,
+  consumeLiveCall,
+  exhaustLiveCalls,
+  getEnv,
+  liveCallsRemaining,
+} from "@/lib/server/env";
+import { errorResponse } from "@/lib/server/errors";
+import { withGuard } from "@/lib/server/guard";
+import { parseImageMeta } from "@/lib/server/image-meta";
+import { readReportImage } from "@/lib/server/reader";
+import { loadSample, type PrerecordedRead } from "@/lib/server/samples";
+import { ReadRequestSchema } from "@/lib/types";
+
+export const maxDuration = 60;
+
+function prerecordedResponse(
+  prerecorded: PrerecordedRead,
+  liveRemaining: number,
+): Response {
+  return Response.json({
+    ...prerecorded.data,
+    recorded: { model: prerecorded.model, date: prerecorded.recordedAt },
+    liveRemaining,
+  });
+}
+
+export const POST = withGuard(
+  { route: "read", usesExternal: true, schema: ReadRequestSchema },
+  async ({ data }) => {
+    const env = getEnv();
+
+    if ("image" in data) {
+      if (!captureAllowed(env)) {
+        return errorResponse("CAPTURE_DISABLED");
+      }
+
+      const meta = parseImageMeta(data.image.mime, data.image.base64);
+      if (!meta.ok) {
+        return errorResponse(meta.code);
+      }
+
+      const result = await readReportImage({
+        lang: data.lang,
+        mime: data.image.mime,
+        base64: data.image.base64,
+      });
+      if (!result.ok) {
+        return errorResponse(result.code, result.retryAfterSeconds);
+      }
+      return Response.json(result.data);
+    }
+
+    const sample = await loadSample(data.sampleId);
+    if (!data.live) {
+      return prerecordedResponse(sample.prerecorded, liveCallsRemaining());
+    }
+
+    if (!consumeLiveCall()) {
+      return prerecordedResponse(sample.prerecorded, 0);
+    }
+
+    const result = await readReportImage({
+      lang: data.lang,
+      mime: sample.mime,
+      base64: sample.pngBase64,
+    });
+
+    if (!result.ok) {
+      if (result.code === "QUOTA_EXHAUSTED") {
+        exhaustLiveCalls();
+        return prerecordedResponse(sample.prerecorded, 0);
+      }
+      return errorResponse(result.code, result.retryAfterSeconds);
+    }
+
+    return Response.json({
+      ...result.data,
+      liveRemaining: liveCallsRemaining(),
+    });
+  },
+);
