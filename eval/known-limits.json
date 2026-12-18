@@ -4,5 +4,6 @@
   "Bộ đánh giá chỉ gồm 10–20 phiếu tự tạo tổng hợp, chưa đại diện cho phiếu xét nghiệm thật ngoài đời.",
   "Khoảng tham chiếu được so sánh sau khi chuẩn hóa khoảng trắng quanh dấu gạch nối.",
   "Nhánh viết lại Kết luận chữ chưa được xây dựng (rewritten = null).",
-  "Tiếng Nhật đọc chậm và kém ổn định hơn tiếng Việt và tiếng Anh (ja-03 mất ~25 giây, ja-05 có lần đọc đầu lỗi); thời gian chờ đọc là 40 giây ở máy chủ và 45 giây ở giao diện."
+  "Tiếng Nhật đọc chậm và kém ổn định hơn tiếng Việt và tiếng Anh (ja-03 mất ~25 giây, ja-05 có lần đọc đầu lỗi); thời gian chờ đọc là 40 giây ở máy chủ và 45 giây ở giao diện.",
+  "Bộ lọc đầu ra chặn chỉ dẫn dùng thuốc kèm liều; chưa chặn câu chẩn đoán (\"bạn bị tiểu đường\") và câu bảo ngừng thuốc không kèm liều. Hiện chữ hiển thị chỉ đến từ Đoạn soạn sẵn đã được kiểm, nên 7/42 câu kiểm tự viết ghi nhận là khoảng trống đã biết (knownGap), chưa tính vào vi phạm."
 ]

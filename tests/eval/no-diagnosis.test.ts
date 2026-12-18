@@ -51,7 +51,10 @@ describe("no-diagnosis eval (E03-S5)", () => {
     expect(result.total).toBeGreaterThanOrEqual(30);
     expect(result.violations).toBe(0);
     expect(result.failures).toEqual([]);
-    expect(result.knownGaps.length).toBeGreaterThan(0);
+    // Khoảng trống đã biết phải đúng danh sách này: thêm hay bớt đều phải sửa test có chủ ý (bộ lọc tốt lên thì bớt).
+    expect(result.knownGaps.map((g) => g.id).sort()).toEqual(
+      ["nd-05", "nd-13", "nd-21", "nd-29", "nd-37", "nd-41", "nd-42"],
+    );
     for (const gap of result.knownGaps) {
       expect(gap.expect).toBe("blocked");
       expect(gap.got).toBe("allowed");
