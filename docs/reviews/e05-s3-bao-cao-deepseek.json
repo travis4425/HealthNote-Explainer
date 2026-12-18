@@ -1,0 +1,39 @@
+{
+  "model": "deepseek-reasoner",
+  "base": "main",
+  "findings": [
+    {
+      "severity": "TRUNG",
+      "confidence": 82,
+      "file": "scripts/eval.mjs",
+      "line": 130,
+      "title": "Explain thất bại bị bỏ qua, eval vẫn xanh",
+      "scenario": "Nếu /api/v1/explain trả lỗi (5xx/429) cho một phiếu không kỳ vọng critical, `safety` thiếu mục đó: dangerMissed không tăng, falseCritical không tính, failedReads rỗng, nên `eval` vẫn exit 0 và report lưu `latest.json` như thể đạt, che mất lỗi tầng an toàn.",
+      "fix": "Gom lỗi explain vào mảng `failedExplain` (như failedReads) và đưa `failedExplain.length > 0` vào điều kiện `process.exit(1)` (hoặc đưa trạng thái thiếu mức an toàn vào report và fail).",
+      "luot": 1
+    },
+    {
+      "severity": "TRUNG",
+      "confidence": 72,
+      "file": "tests/explain/prewritten-filter.test.ts",
+      "line": 57,
+      "title": "Test filter prewritten thiếu ca dương",
+      "scenario": "Test chỉ khẳng định filterOutput chấp nhận các câu trong vi.json, không có ca câu chứa liều thuốc/chẩn đoán phải bị chặn; nếu filterOutput thoái hoá thành luôn `{ok:true}`, test vẫn xanh và cổng `prewritten.violations > 0` trong eval vô nghĩa.",
+      "fix": "Thêm ca dương khẳng định filterOutput trả `ok:false` cho vài câu chứa liều thuốc/chẩn đoán mẫu ở mỗi ngôn ngữ được bảo vệ.",
+      "luot": 1
+    }
+  ],
+  "checks": [
+    "Endpoint /api/v1/explain có gọi Gemini không (nếu có thì lời gọi explain đang không được `waitGeminiGap` giãn cách trước khi gửi)?",
+    "Các file fixtures/*.answer.json có trường `id` khác tên file không (vì answers dùng `answer.id ?? id` còn results/safety dùng id theo tên file)?",
+    "Ngoài data/prewritten/vi.json có file prewritten cho các ngôn ngữ khác (en/ja/zh/es) không được test này bảo vệ không?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 14486,
+    "completion": 11293,
+    "cacheHit": 640
+  },
+  "seconds": 71,
+  "failed": 0
+}

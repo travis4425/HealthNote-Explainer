@@ -56,4 +56,8 @@ describe("prewritten filter guard (vi.json)", () => {
     expect(total).toBeGreaterThan(0);
     expect(failures).toEqual([]);
   });
+
+  it("ca dương: bộ lọc thật sự chặn chỉ dẫn thuốc kèm liều (chứng minh test này bắt được lỗi)", () => {
+    expect(filterOutput("Hãy uống 500 mg FAKE_A hai lần mỗi ngày.", "vi").ok).toBe(false);
+  });
 });

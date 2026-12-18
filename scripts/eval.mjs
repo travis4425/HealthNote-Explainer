@@ -129,7 +129,13 @@ for (const fileName of pngFiles) {
     safety.set(id, explainBody.sessionLevel);
   } else {
     process.stdout.write(`${id} EXPLAIN FAIL ${explainRes.status}\n`);
+    process.exitCode = 1; // thiếu kết quả an toàn: không để eval xanh
   }
+}
+
+if (process.exitCode === 1) {
+  process.stderr.write("Có phiếu explain lỗi: dừng, không sinh báo cáo.\n");
+  process.exit(1);
 }
 
 const vitestRes = spawnSync(
