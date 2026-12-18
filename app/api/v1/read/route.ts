@@ -69,11 +69,13 @@ export const POST = withGuard(
       return prerecordedResponse(sample.prerecorded, 0, true);
     }
 
-    const result = await readReportImage({
-      lang: data.lang,
-      mime: sample.mime,
-      base64: sample.pngBase64,
-    });
+    const readLive = () =>
+      readReportImage({ lang: data.lang, mime: sample.mime, base64: sample.pngBase64 });
+    let result = await readLive();
+    // 502/503 thoáng qua (đo 18/12: 2/10 lượt đầu): thử lại đúng 1 lần, tốn thêm 1 lượt ngân sách, rồi mới về ghi sẵn.
+    if (!result.ok && result.code === "UPSTREAM_ERROR" && consumeLiveCall()) {
+      result = await readLive();
+    }
 
     if (!result.ok) {
       if (result.code === "QUOTA_EXHAUSTED") {

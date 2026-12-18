@@ -567,6 +567,51 @@ describe("POST /api/v1/read", () => {
     expect(body.liveExhausted).toBeUndefined();
   });
 
+  it("live gặp 503 một lần thì thử lại 1 lần và trả kết quả live, tốn 2 lượt", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2027-03-01T20:00:00Z"));
+    const before = generateContentMock.mock.calls.length;
+    generateContentMock
+      .mockImplementationOnce((() => Promise.reject(Object.assign(new Error("FAKE_503"), { status: 503 }))) as never)
+      .mockResolvedValueOnce({ text: JSON.stringify(VALID_GEMINI_REPORT) });
+    const res = await POST(
+      makeRequest({ lang: "vi", sampleId: "vi-01", live: true }, { "x-forwarded-for": "FAKE_IP_RETRY_OK" }),
+    );
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.liveUnavailable).toBeUndefined();
+    expect(body.recorded).toBeUndefined();
+    expect(body.liveRemaining).toBe(DAILY_LIVE_CALL_BUDGET - 2);
+    expect(generateContentMock.mock.calls.length - before).toBe(2);
+  });
+
+  it("live gặp 503 hai lần thì chỉ gọi 2 lần rồi về ghi sẵn kèm liveUnavailable", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2027-03-02T20:00:00Z"));
+    const before = generateContentMock.mock.calls.length;
+    const fail = (() => Promise.reject(Object.assign(new Error("FAKE_503"), { status: 503 }))) as never;
+    generateContentMock.mockImplementationOnce(fail).mockImplementationOnce(fail);
+    const res = await POST(
+      makeRequest({ lang: "vi", sampleId: "vi-01", live: true }, { "x-forwarded-for": "FAKE_IP_RETRY_FAIL" }),
+    );
+    expect(res.status).toBe(200);
+    expect((await res.json()).liveUnavailable).toBe(true);
+    expect(generateContentMock.mock.calls.length - before).toBe(2);
+  });
+
+  it("lỗi không phải 502/503 (quá hạn) thì không thử lại", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2027-03-03T20:00:00Z"));
+    const before = generateContentMock.mock.calls.length;
+    generateContentMock.mockImplementationOnce(
+      (async () => {
+        throw Object.assign(new Error("FAKE_ABORT"), { name: "AbortError" });
+      }) as never,
+    );
+    await POST(makeRequest({ lang: "vi", sampleId: "vi-01", live: true }, { "x-forwarded-for": "FAKE_IP_NORETRY" }));
+    expect(generateContentMock.mock.calls.length - before).toBe(1);
+  });
+
   it("live quá thời gian chờ thì trả kết quả ghi sẵn kèm liveUnavailable", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2027-02-03T20:00:00Z"));

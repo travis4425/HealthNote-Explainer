@@ -1,0 +1,39 @@
+{
+  "model": "deepseek-chat",
+  "base": "main",
+  "findings": [
+    {
+      "severity": "TRUNG",
+      "confidence": 80,
+      "file": "scripts/run-live.mjs",
+      "line": 9,
+      "title": "Ghi nhãn model từ env, không phải model server thực dùng",
+      "scenario": "Nếu GEMINI_MODEL_READER không được nạp (thiếu trong .env.local) hoặc khác giá trị server dùng, script vẫn ghi model mặc định/env vào fixtures/<id>.read.json, làm nhãn 'chạy bằng <mô hình>' và dấu vân tay bộ đo sai lệch so với lần đọc thật.",
+      "fix": "Lấy tên model từ phản hồi server (hoặc bỏ trường model do script tự điền) thay vì đọc env phía client.",
+      "luot": 1
+    },
+    {
+      "severity": "TRUNG",
+      "confidence": 75,
+      "file": "scripts/run-live.mjs",
+      "line": 25,
+      "title": "Phiếu FAIL vẫn thoát 0 và giữ file cũ",
+      "scenario": "Khi một phiếu thất bại sau 3 lần thử (502/504), script chỉ log FAIL rồi continue và kết thúc với mã 0; nếu fixtures/<id>.read.json cũ tồn tại từ phiên bản model trước, file cũ còn lại trong khi các phiếu khác đã ghi lại, trộn kết quả khác phiên bản.",
+      "fix": "Đặt process.exitCode khác 0 khi có phiếu thất bại và xoá/không giữ file .read.json cũ của phiếu đó.",
+      "luot": 1
+    }
+  ],
+  "checks": [
+    "Nhánh viết lại Kết luận chữ của /api/v1/explain có tồn tại và có trừ ngân sách DAILY_LIVE_CALL_BUDGET không?",
+    "Trên Vercel prod và .env.example, GEMINI_MODEL_READER có còn đặt gemini-3.8-flash không?",
+    "Có test/UI nào khác còn hard-code ngân sách 16 lượt hoặc tên gemini-3.8-flash không?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 47566,
+    "completion": 487,
+    "cacheHit": 640
+  },
+  "seconds": 3,
+  "failed": 0
+}
