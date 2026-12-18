@@ -1,0 +1,59 @@
+{
+  "model": "deepseek-reasoner",
+  "base": "main",
+  "findings": [
+    {
+      "severity": "CAO",
+      "confidence": 78,
+      "file": "lib/filter/index.ts",
+      "line": 35,
+      "title": "Số viết bằng chữ lọt bộ lọc liều",
+      "scenario": "LLM viết \"Take two tablets of X daily\" hoặc \"uống hai viên\" — LATIN_DOSE đòi \\d+ nên không khớp, filter trả ok:true và lời khuyên liều được hiển thị/TTS.",
+      "fix": "Thêm nhánh số bằng chữ (one..ten, một..mười, dos/tres...) vào điều kiện nhận diện liều cho en/es/vi.",
+      "luot": 1
+    },
+    {
+      "severity": "TRUNG",
+      "confidence": 76,
+      "file": "lib/filter/index.ts",
+      "line": 35,
+      "title": "Thiếu đơn vị 'units' nên liều insulin lọt",
+      "scenario": "\"Take 10 units of insulin\" khớp verb 'take' nhưng 'units' không có trong danh sách đơn vị (chỉ có u/iu và lookahead chặn 'u' vì sau là 'n'), nên filter cho qua.",
+      "fix": "Thêm units?/unit (và caps, puffs, sprays) vào LATIN_DOSE.",
+      "luot": 1
+    },
+    {
+      "severity": "TRUNG",
+      "confidence": 72,
+      "file": "lib/filter/index.ts",
+      "line": 35,
+      "title": "Chặn nhầm mL/min, mg/mmol, g/24h",
+      "scenario": "\"Use the eGFR value 60 mL/min...\" hoặc \"使用 eGFR 60毫升/分钟\" khớp cả verb lẫn đơn vị vì exclusion chỉ loại /L, /dL; giải thích hợp lệ bị thay bằng câu an toàn.",
+      "fix": "Mở rộng negative lookahead loại trừ /min, /mmol, /g, /24h, /1.73m2 cho cả LATIN_DOSE và CJK_DOSE.",
+      "luot": 1
+    },
+    {
+      "severity": "TRUNG",
+      "confidence": 72,
+      "file": "lib/filter/index.ts",
+      "line": 45,
+      "title": "Tách câu né lọc: verb và liều khác clause",
+      "scenario": "\"Uống FAKE_A mỗi ngày. Liều 500 mg.\" — verb ở clause 1, đơn vị ở clause 2, vì filter đòi cả hai trong cùng clause nên trả ok:true.",
+      "fix": "Kiểm tra thêm cặp verb+liều giữa các clause liền kề (hoặc toàn văn với danh sách loại trừ ngữ cảnh mẫu).",
+      "luot": 1
+    }
+  ],
+  "checks": [
+    "filterOutput/safeSentence có được gọi trên toàn bộ output LLM (trước khi hiển thị/TTS) trong pipeline không?",
+    "Giá trị `lang` truyền vào filterOutput có được validate runtime theo đúng 5 ngôn ngữ không (nếu không, rules rỗng và filter luôn ok:true)?",
+    "Output LLM có được đảm bảo luôn cùng ngôn ngữ `lang` không, vì filter chỉ áp rule của đúng lang đó?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 6096,
+    "completion": 29509,
+    "cacheHit": 640
+  },
+  "seconds": 127,
+  "failed": 0
+}
