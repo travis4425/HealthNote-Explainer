@@ -128,9 +128,10 @@ describe("POST /api/v1/explain", () => {
     expect(res.status).toBe(200);
     expect(res.headers.get("Cache-Control")).toBe("no-store");
     const body = await res.json();
-    expect(body).toEqual({
+    // E03-S1: nhánh không nguy hiểm nay kèm explanation (02-api 3.2); mức và id vẫn phải đúng.
+    expect(body).toMatchObject({
       sessionLevel: "abnormal",
-      items: [{ id: "FAKE_CHOL_1", level: "abnormal" }],
+      items: [{ id: "FAKE_CHOL_1", level: "abnormal", explanation: { direction: "high" } }],
     });
     expect(body).not.toHaveProperty("causes");
   });
