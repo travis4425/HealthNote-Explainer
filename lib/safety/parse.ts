@@ -77,17 +77,17 @@ export function parseCriticalRange(raw: string | null): ParsedRange | null {
   // Nhãn đầu dòng ("Critical:", "Nguy hiểm:") không chứa số hay dấu so sánh thì bỏ.
   const text = raw.trim().replace(/^[^\d<>≤≥=]*[:：]\s*/u, "");
   const parts = text.split(pairSeparator);
-  if (parts.length !== 2) return parseRange(raw);
+  if (parts.length !== 2) return parseRange(text);
   const [a, b] = parts.map(boundPart);
-  if (!a || !b) return parseRange(raw);
+  if (!a || !b) return parseRange(text);
   // Vế "≤ x" đọc thành { high: x } (cận dưới nguy hiểm); vế "≥ y" đọc thành { low: y } (cận trên nguy hiểm).
   const lowSide = [a, b].find((p) => p.high !== undefined && p.low === undefined);
   const highSide = [a, b].find((p) => p.low !== undefined && p.high === undefined);
-  if (!lowSide || !highSide || lowSide === highSide) return parseRange(raw);
+  if (!lowSide || !highSide || lowSide === highSide) return parseRange(text);
   const low = lowSide.high as number;
   const high = highSide.low as number;
-  if (!(low < high)) return parseRange(raw);
-  if (a.unit && b.unit && a.unit !== b.unit) return parseRange(raw);
+  if (!(low < high)) return parseRange(text);
+  if (a.unit && b.unit && a.unit !== b.unit) return parseRange(text);
   const unit = a.unit ?? b.unit;
   return { low, high, ...(unit ? { unit } : {}) };
 }

@@ -77,6 +77,7 @@ describe("parseCriticalRange", () => {
     ["label before the limits", "Critical: <2.5 or >6.5 mEq/L", { low: 2.5, high: 6.5, unit: "mEq/L" }],
     ["Japanese 以下 / 以上", "2.5以下 / 6.5以上", { low: 2.5, high: 6.5 }],
     ["Japanese with または and a unit", "2.5未満 または 6.5超 mmol/L", { low: 2.5, high: 6.5, unit: "mmol/L" }],
+    ["label before a one-sided limit", "Critical: ≥ 6,5 mmol/L", { low: 6.5, unit: "mmol/L" }],
     ["one-sided stays as parseRange", "≥ 6,5 mmol/L", { low: 6.5, unit: "mmol/L" }],
     ["interval stays as parseRange", "2,5 - 6,5", { low: 2.5, high: 6.5 }],
     ["both sides high", "> 5 / > 6", null],
