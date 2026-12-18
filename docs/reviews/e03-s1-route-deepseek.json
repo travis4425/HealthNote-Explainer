@@ -1,0 +1,29 @@
+{
+  "model": "deepseek-reasoner",
+  "base": "main",
+  "findings": [
+    {
+      "severity": "TRUNG",
+      "confidence": 78,
+      "file": "tests/explain/route.test.ts",
+      "line": 132,
+      "title": "Nới assertion toEqual thành toMatchObject che field lạ trong response",
+      "scenario": "Nếu route lỡ trả thêm field nhạy cảm (tên/giá trị chỉ số) trong item, test vẫn xanh vì toMatchObject bỏ qua key thừa, còn ExplainResponseSchema.parse cũng strip key lạ.",
+      "fix": "Giữ toEqual với đầy đủ shape explanation kỳ vọng hoặc assert chính xác Object.keys của item.",
+      "luot": 1
+    }
+  ],
+  "checks": [
+    "analyzeSession có giữ nguyên thứ tự và độ dài 1:1 với data.items không, vì route dùng data.items[index] để build explanation?",
+    "next.config có outputFileTracingIncludes cho data/sources.json và data/prewritten/vi.json không, vì load.ts đọc bằng readFileSync(process.cwd())?",
+    "buildExplanation có gọi textOk để lọc cả trường questions và whatIs trước khi trả explanation không?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 15813,
+    "completion": 31969,
+    "cacheHit": 15616
+  },
+  "seconds": 209,
+  "failed": 0
+}
