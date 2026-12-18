@@ -18,7 +18,8 @@ export type PrewrittenEntry = {
   phonetic: string;
 };
 
-export type ExplainReason = "unknown_level" | "no_source" | "no_direction" | "filtered";
+export type ExplainReason =
+  "unknown_level" | "no_source" | "no_direction" | "filtered";
 
 export type Explanation = {
   direction: Direction;
@@ -33,16 +34,20 @@ export type Explanation = {
 };
 
 export type BuildExplanationResult =
-  | { explanation: Explanation }
-  | { explanation: null; reason: ExplainReason };
+  { explanation: Explanation } | { explanation: null; reason: ExplainReason };
 
-function findUniqueSource(name: string, sources: readonly SourceEntry[]): SourceEntry | null {
+function findUniqueSource(
+  name: string,
+  sources: readonly SourceEntry[],
+): SourceEntry | null {
   const candidates = normalizeName(name);
   if (candidates.length === 0) return null;
 
   const matches = sources.filter((source) =>
     source.names.some((alias) =>
-      normalizeName(alias).some((normalizedAlias) => candidates.includes(normalizedAlias)),
+      normalizeName(alias).some((normalizedAlias) =>
+        candidates.includes(normalizedAlias),
+      ),
     ),
   );
   return matches.length === 1 ? matches[0] : null;

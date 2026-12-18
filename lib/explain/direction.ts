@@ -19,6 +19,14 @@ function directionFromReading(
   range: ParsedRange,
   strictReference: boolean,
 ): Direction | null {
+  // "<= 5,2" against a strict "< 5,2" could be at or under the limit: do not guess, ask the doctor.
+  if (
+    strictReference &&
+    ((op === "<=" && reading === range.high) ||
+      (op === ">=" && reading === range.low))
+  ) {
+    return null;
+  }
   const min = op === "<" || op === "<=" ? -Infinity : reading;
   const max = op === ">" || op === ">=" ? Infinity : reading;
 

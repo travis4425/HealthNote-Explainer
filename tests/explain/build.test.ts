@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { buildExplanation, type PrewrittenEntry, type SourceEntry } from "@/lib/explain/build";
+import {
+  buildExplanation,
+  type PrewrittenEntry,
+  type SourceEntry,
+} from "@/lib/explain/build";
 import type { ExplainItem } from "@/lib/types";
 
 const SOURCES: SourceEntry[] = [
@@ -8,7 +12,8 @@ const SOURCES: SourceEntry[] = [
     analyte: "cholesterol",
     names: ["cholesterol", "total cholesterol", "cholesterol toàn phần"],
     url: "https://medlineplus.gov/lab-tests/cholesterol-levels/",
-    attribution: "Courtesy of MedlinePlus from the National Library of Medicine",
+    attribution:
+      "Courtesy of MedlinePlus from the National Library of Medicine",
   },
   {
     sourceId: "fake-duplicate-a",
@@ -61,7 +66,13 @@ const allowAll = () => true;
 
 describe("buildExplanation", () => {
   it("builds explanation when level, source, direction, and filter succeed", () => {
-    const result = buildExplanation(makeItem(), "abnormal", SOURCES, PREWRITTEN, allowAll);
+    const result = buildExplanation(
+      makeItem(),
+      "abnormal",
+      SOURCES,
+      PREWRITTEN,
+      allowAll,
+    );
 
     expect(result).toEqual({
       explanation: {
@@ -72,7 +83,8 @@ describe("buildExplanation", () => {
         source: {
           id: "medlineplus-cholesterol",
           url: "https://medlineplus.gov/lab-tests/cholesterol-levels/",
-          attribution: "Courtesy of MedlinePlus from the National Library of Medicine",
+          attribution:
+            "Courtesy of MedlinePlus from the National Library of Medicine",
         },
       },
     });

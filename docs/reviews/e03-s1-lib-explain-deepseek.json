@@ -1,0 +1,29 @@
+{
+  "model": "deepseek-reasoner",
+  "base": "main",
+  "findings": [
+    {
+      "severity": "TRUNG",
+      "confidence": 78,
+      "file": "lib/explain/direction.ts",
+      "line": 27,
+      "title": "Giá trị bound '≤'/'≥' tại ngưỡng strict bị trả in_range",
+      "scenario": "refRange '< 5,2' (strict) với value '≤ 5,2' (op '<='): min=-Inf nên check strict theo min không kích hoạt, max<=high nên trả 'in_range' dù giá trị có thể bằng 5,2 (vượt ngưỡng → high). Tương tự refRange '> 1,0' với value '≥ 1,0' trả in_range thay vì low.",
+      "fix": "Thêm điều kiện strict cho max===range.high (khi op khác '<') và min===range.low (khi op khác '>') trong directionFromReading, kèm test bound tại biên strict.",
+      "luot": 1
+    }
+  ],
+  "checks": [
+    "normalizeUnit có xử lý an toàn khi nhận null (item.unit=null nhưng refRange.unit có giá trị) không?",
+    "parseRange có thể trả về range với cả low và high đều undefined (khiến directionFromReading trả 'in_range' cho mọi giá trị số) không?",
+    "parseValue với '≤ 5,2'/'≥ 1,0' có trả kind='bound' với op '<='/'≥' (hoặc input nào tạo op '<=') không?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 9421,
+    "completion": 18666,
+    "cacheHit": 640
+  },
+  "seconds": 73,
+  "failed": 0
+}

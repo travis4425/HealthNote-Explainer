@@ -83,22 +83,73 @@ describe("computeDirection", () => {
     ["Low", "low"],
     ["↓", "low"],
     ["thấp", "low"],
-  ] as const)("recognizes flag %j as %s when refRange is absent", (flag, expected) => {
-    expect(computeDirection({ value: "?", unit: null, refRange: null, flag })).toBe(expected);
-  });
+  ] as const)(
+    "recognizes flag %j as %s when refRange is absent",
+    (flag, expected) => {
+      expect(
+        computeDirection({ value: "?", unit: null, refRange: null, flag }),
+      ).toBe(expected);
+    },
+  );
 
   it("never converts units (INV-7): ignores refRange in a different unit", () => {
     expect(
-      computeDirection({ value: "100", unit: "mg/dL", refRange: "3,5 - 5,5 mmol/L", flag: null }),
+      computeDirection({
+        value: "100",
+        unit: "mg/dL",
+        refRange: "3,5 - 5,5 mmol/L",
+        flag: null,
+      }),
     ).toBeNull();
     expect(
-      computeDirection({ value: "100", unit: "mg/dL", refRange: "3,5 - 5,5 mmol/L", flag: "L" }),
+      computeDirection({
+        value: "100",
+        unit: "mg/dL",
+        refRange: "3,5 - 5,5 mmol/L",
+        flag: "L",
+      }),
     ).toBe("low");
   });
 
   it("accepts matching normalized units in refRange", () => {
     expect(
-      computeDirection({ value: "6,0", unit: "×10^9/L", refRange: "4,0 - 10,0 10^9/L", flag: null }),
+      computeDirection({
+        value: "6,0",
+        unit: "×10^9/L",
+        refRange: "4,0 - 10,0 10^9/L",
+        flag: null,
+      }),
+    ).toBe("in_range");
+  });
+});
+
+describe("computeDirection ambiguity at a strict limit (review)", () => {
+  it("returns null for '<= 5,2' against '< 5,2' and '>= 1,0' against '> 1,0'", () => {
+    expect(
+      computeDirection({
+        value: "<= 5,2",
+        unit: "mmol/L",
+        refRange: "< 5,2",
+        flag: null,
+      }),
+    ).toBeNull();
+    expect(
+      computeDirection({
+        value: ">= 1,0",
+        unit: "mmol/L",
+        refRange: "> 1,0",
+        flag: null,
+      }),
+    ).toBeNull();
+  });
+  it("still decides when the limit is not strict", () => {
+    expect(
+      computeDirection({
+        value: "<= 5,2",
+        unit: "mmol/L",
+        refRange: "<= 5,2",
+        flag: null,
+      }),
     ).toBe("in_range");
   });
 });
