@@ -11,7 +11,7 @@ updated: 2026-12-11
 ## Status
 accepted (Travis, 11/12/2026, sau 2 vòng `codex-review:plan` và `deepseek-review --deep`). Travis quyết: không trả tiền Gemini, không dùng Cloud TTS (không đăng ký được free trial, nên bỏ cả Cloud TTS lẫn Vertex AI); nút chụp tắt trên prod. Hạn mức thật đã có (RPM 5, RPD 20, TPM 250K) nên bản này thêm kết quả ghi sẵn làm mặc định và tách dự án theo môi trường.
 
-- **Thay một phần ADR 0002:** điều kiện "bậc trả phí" và phần chi phí. Chọn mô hình `gemini-3.8-flash` giữ nguyên.
+- **Thay một phần ADR 0002:** điều kiện "bậc trả phí" và phần chi phí. Mô hình đọc ảnh đổi sang `gemini-3.5-flash-lite` ngày 18/12 (ADR 0002).
 - **Thay toàn phần ADR 0003:** không còn Google Cloud TTS; giọng đọc chỉ là giọng của trình duyệt.
 - Sửa luật 3 của AI-RULES §9 và INV-10.
 
