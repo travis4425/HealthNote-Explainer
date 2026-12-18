@@ -1,0 +1,18 @@
+{
+  "model": "deepseek-chat",
+  "base": "main",
+  "findings": [],
+  "checks": [
+    "SpeakButton có tự ẩn khi trình duyệt không hỗ trợ speechSynthesis (như logic canSpeak cũ) và có cancel() khi unmount không?",
+    "DangerScreen giờ luôn render SpeakButton kể cả khi rows/unknown/quotes rỗng — có nơi nào gọi DangerScreen với dữ liệu rỗng không?",
+    "DANGER_SPOKEN[lang] có an toàn khi lang ngoài 5 giá trị LANGS (ví dụ từ URL/localStorage) không?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 4735,
+    "completion": 133,
+    "cacheHit": 640
+  },
+  "seconds": 2,
+  "failed": 0
+}
