@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { MESSAGES } from "@/i18n";
+import { EXPLAIN_MESSAGES } from "@/i18n/explain";
 import { detectLang, errorKeys, submitRead } from "@/lib/client/read";
 import type { ErrorKind, ReadResult, ReadSource } from "@/lib/client/read";
 import { resizeToJpegBase64 } from "@/lib/client/image";
@@ -10,11 +11,12 @@ import type { ExplainResult } from "@/lib/client/explain";
 import type { Item, Lang } from "@/lib/types";
 import { SAMPLE_IMAGES } from "./samples";
 import { DangerScreen } from "./DangerScreen";
+import { ExplainScreen } from "./ExplainScreen";
 import { ReviewScreen } from "./ReviewScreen";
 import { ShootScreen } from "./ShootScreen";
 import { StartScreen } from "./StartScreen";
 
-type Step = "start" | "shoot" | "review" | "danger";
+type Step = "start" | "shoot" | "review" | "danger" | "explain";
 type Photo = { url: string; base64: string };
 
 const CAPTURE_ENABLED = process.env.NEXT_PUBLIC_ENABLE_CAPTURE === "1";
@@ -116,11 +118,12 @@ export function ReadFlow() {
     setBusy(false);
     if (outcome.ok) {
       setExplained(outcome.result);
-      if (outcome.result.level === "critical") setStep("danger");
+      setStep(outcome.result.level === "critical" ? "danger" : "explain");
       return;
     }
     setExplainFailed(true);
     setError(outcome.kind);
+    setStep("explain");
   }
 
   const quotaOffer = !explainFailed && error === "QUOTA_EXHAUSTED" && source?.kind === "sample";
@@ -146,6 +149,7 @@ export function ReadFlow() {
     ["start", t.tabStart],
     ["shoot", t.tabShoot],
     ["review", t.tabReview],
+    ["explain", EXPLAIN_MESSAGES[lang].tab],
   ];
   const order = tabs.map(([s]) => s);
 
@@ -228,6 +232,17 @@ export function ReadFlow() {
             setError(null);
             setStep("shoot");
           }}
+        />
+      )}
+      {step === "explain" && result && (
+        <ExplainScreen
+          lang={lang}
+          items={checked ?? result.items}
+          result={explained && explained.level !== "critical" ? explained : null}
+          conclusions={conclusionsOf(result)}
+          error={error && explainFailed ? { title: t[errorKeys(error).title], desc: t[errorKeys(error).desc] } : null}
+          busy={busy}
+          onRetry={() => explain(checked)}
         />
       )}
       {step === "danger" && explained?.level === "critical" && result && (
