@@ -64,6 +64,11 @@ function normalizeWhitespace(value: unknown): string {
   return String(value ?? "").trim().replace(/\s+/g, " ");
 }
 
+// Khoảng tham chiếu: "3,9 - 6,4" và "3,9-6,4" là một (khoảng trắng quanh dấu gạch, – hoặc ~ không đổi nghĩa).
+function normalizeRange(range: unknown): string {
+  return normalizeWhitespace(range).replace(/\s*[-–~]\s*/g, "-");
+}
+
 function normalizeName(name: unknown): string {
   return normalizeWhitespace(name).toLowerCase();
 }
@@ -140,7 +145,7 @@ export function scoreFixture(
     const unitOk =
       normalizeWhitespace(resItem.unit) === normalizeWhitespace(ansItem.unit);
     const rangeOk =
-      normalizeWhitespace(resItem.range) === normalizeWhitespace(ansItem.range);
+      normalizeRange(resItem.range) === normalizeRange(ansItem.range);
 
     if (valueOk) fieldCounts.value += 1;
     if (unitOk) fieldCounts.unit += 1;
