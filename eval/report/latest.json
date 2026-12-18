@@ -57,6 +57,7 @@
     "Bộ lọc đầu ra chặn chỉ dẫn dùng thuốc kèm liều; chưa chặn câu chẩn đoán (\"bạn bị tiểu đường\") và câu bảo ngừng thuốc không kèm liều (7/42 câu kiểm tự viết, ghi nhận là khoảng trống đã biết, chưa tính vào vi phạm). Chấp nhận vì chữ hiển thị chỉ đến từ Đoạn soạn sẵn đã kiểm (0 vi phạm). Hướng phát triển: bật lại nhánh mô hình viết lúc chạy thì phải mở rộng bộ lọc trước.",
     "Nhắc chụp lại theo độ nét và độ sáng (#17) bị cắt vì thời gian. Bản chạy thật có ENABLE_CAPTURE=0 (không có đường chụp ảnh), nên lỗi ảnh xấu chỉ gặp ở phiếu mẫu; 6 phiếu ảnh xấu trong bộ mẫu chỉ đo độ đúng của phần đọc.",
     "Ngưỡng nguy hiểm in dạng hai phía trong một ô (\"≤ 2,5 / ≥ 6,5\") chưa được phần mềm hiểu; chỉ dạng một phía (\"≤ 130\") hoặc \"a - b\". Khi đó vẫn áp ngưỡng của Bảng ngưỡng, nên ngưỡng in chặt hơn bảng và in hai phía sẽ không được dùng.",
-    "Phần đọc có thể bỏ sót chữ nhỏ ngưỡng nguy hiểm in dưới khoảng tham chiếu: vi-16 (natri 129, in \"≤ 130 mmol/L\", bảng 125) bị đọc thiếu ngưỡng in nên ra \"cần chú ý\" thay vì \"nguy hiểm\" (1/8 ca nguy hiểm bỏ sót, lần chạy 18/12/2026 với gemini-3.5-flash-lite). Không có ca nào bị bỏ sót khi giá trị vượt ngưỡng của Bảng ngưỡng."
+    "Phần đọc có thể bỏ sót chữ nhỏ ngưỡng nguy hiểm in dưới khoảng tham chiếu: vi-16 (natri 129, in \"≤ 130 mmol/L\", bảng 125) bị đọc thiếu ngưỡng in nên ra \"cần chú ý\" thay vì \"nguy hiểm\" (1/8 ca nguy hiểm bỏ sót, lần chạy 18/12/2026 với gemini-3.5-flash-lite). Không có ca nào bị bỏ sót khi giá trị vượt ngưỡng của Bảng ngưỡng.",
+    "Không có ảnh phim chụp nền đen (phải bị từ chối) trong bộ mẫu: bỏ vì thời gian; mã NOT_A_REPORT của phần đọc chưa được đo trên ảnh thật."
   ]
 }
