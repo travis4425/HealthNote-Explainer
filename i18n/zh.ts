@@ -38,7 +38,7 @@ export const zh: Messages = {
   reasonNoImage: "请先拍摄或选择一张照片",
   reasonNoConsent: "请先勾选上面的同意选项",
   readingT: "正在识别化验单",
-  readingD: "应用正在识别化验单，通常不到 30 秒。",
+  readingD: "应用正在识别化验单，通常不到 40 秒。",
   prerecorded: "预先录制的结果，由 {model} 于 {date} 运行",
   prerecordedNoMeta: "预先录制的结果",
   liveOverloaded: "AI 目前负载过高，这里显示的是预先录制的结果。请稍后再试。",

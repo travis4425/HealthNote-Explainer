@@ -38,7 +38,7 @@ export const ja: Messages = {
   reasonNoImage: "写真を撮るか選んでください",
   reasonNoConsent: "上の同意のチェックボックスにチェックを入れてください",
   readingT: "検査票を読み取っています",
-  readingD: "アプリが検査票を読み取っています。通常は30秒以内です。",
+  readingD: "アプリが検査票を読み取っています。通常は40秒以内です。",
   prerecorded: "記録済みの結果（{model}、{date} に実行）",
   prerecordedNoMeta: "記録済みの結果",
   liveOverloaded: "AI が混み合っているため、記録済みの結果を表示しています。後でもう一度お試しください。",

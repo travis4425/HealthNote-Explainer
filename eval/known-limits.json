@@ -3,6 +3,7 @@
   "Bộ phiếu mẫu chưa có phiếu tiếng Trung (zh) và tiếng Tây Ban Nha (es).",
   "Bộ đánh giá chỉ gồm 10–20 phiếu tự tạo tổng hợp, chưa đại diện cho phiếu xét nghiệm thật ngoài đời.",
   "Khoảng tham chiếu được so sánh sau khi chuẩn hóa khoảng trắng quanh dấu gạch nối.",
-  "Nhánh viết lại Kết luận chữ chưa được xây dựng (rewritten = null).",
+  "Nhánh viết lại Kết luận chữ chưa được xây dựng (rewritten = null).",
+  "Tiếng Nhật đọc chậm và kém ổn định hơn tiếng Việt và tiếng Anh (ja-03 mất ~25 giây, ja-05 có lần đọc đầu lỗi); thời gian chờ đọc là 40 giây ở máy chủ và 45 giây ở giao diện.",
   "Đoạn soạn sẵn bản en, zh, es, ja do mô hình dịch từ bản tiếng Việt (gốc: Kho nguồn MedlinePlus tiếng Anh); chưa có người bản ngữ rà. Liên kết nguồn và dòng ghi nguồn vẫn là trang tiếng Anh."
 ]

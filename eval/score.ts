@@ -64,6 +64,11 @@ function normalizeWhitespace(value: unknown): string {
   return String(value ?? "").trim().replace(/\s+/g, " ");
 }
 
+// Đơn vị: µ (U+00B5), μ (U+03BC) và u là cùng một ký hiệu "micro"; không quy đổi gì khác.
+function normalizeUnit(unit: unknown): string {
+  return normalizeWhitespace(unit).replace(/[µμ]/g, "u");
+}
+
 // Khoảng tham chiếu: "3,9 - 6,4" và "3,9-6,4" là một (khoảng trắng quanh dấu gạch, – hoặc ~ không đổi nghĩa).
 function normalizeRange(range: unknown): string {
   return normalizeWhitespace(range).replace(/\s*[-–~]\s*/g, "-");
@@ -143,7 +148,7 @@ export function scoreFixture(
     const valueOk =
       normalizeWhitespace(resItem.value) === normalizeWhitespace(ansItem.value);
     const unitOk =
-      normalizeWhitespace(resItem.unit) === normalizeWhitespace(ansItem.unit);
+      normalizeUnit(resItem.unit) === normalizeUnit(ansItem.unit);
     const rangeOk =
       normalizeRange(resItem.range) === normalizeRange(ansItem.range);
 

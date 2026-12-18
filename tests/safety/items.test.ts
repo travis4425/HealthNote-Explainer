@@ -49,6 +49,11 @@ describe("classifyItem with critical thresholds", () => {
     ["platelets 1.200 are critical with an ambiguous separator", { ...platelets, value: "1.200" }, tableCritical],
     ["INR 1.200 is critical when read as a grouped integer", { ...potassium, name: "INR", unit: null, value: "1.200", refRange: "1,0 - 1,5" }, tableCritical],
     ["phosphorus 1.000 mg/dL is critical when read as a decimal", { ...potassium, name: "Phospho", unit: "mg/dL", value: "1.000" }, tableCritical],
+    ["platelets 15 10^3/uL (ASCII u) are critical low", { ...platelets, value: "15", unit: "10^3/uL" }, tableCritical],
+    ["platelets 15 10^3/µL (micro sign) are critical low", { ...platelets, value: "15", unit: "10^3/µL" }, tableCritical],
+    ["platelets 15 10^3/μL (Greek mu) are critical low", { ...platelets, value: "15", unit: "10^3/μL" }, tableCritical],
+    ["WBC 0,5 K/uL is critical low", { ...potassium, name: "WBC", value: "0,5", unit: "K/uL" }, tableCritical],
+    ["WBC 7 K/uL is normal-range data without a critical flag", { ...potassium, name: "WBC", value: "7", unit: "K/uL", refRange: "4 - 11" }, normal],
     ["glucose in mg% has no table row", { ...potassium, name: "Glucose", value: "401", unit: "mg%" }, unknown],
   ] as const)("%s", (_label, item, expected) => {
     expect(classifyItem(item)).toStrictEqual(expected);
