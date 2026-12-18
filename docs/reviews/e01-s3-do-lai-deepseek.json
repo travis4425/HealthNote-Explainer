@@ -1,0 +1,59 @@
+{
+  "model": "deepseek-chat",
+  "base": "main",
+  "findings": [
+    {
+      "severity": "CAO",
+      "confidence": 85,
+      "file": "app/_components/ReadFlow.tsx",
+      "line": 214,
+      "title": "Nút giải thích bị xoá, chỉ còn confirm",
+      "scenario": "Người dùng không sửa gì nhưng muốn xem giải thích; trước đây có nút explain, giờ chỉ còn nút 'Tôi đã dò lại' trong ReviewScreen. Nếu người dùng không bấm confirm thì không có cách nào gọi explain, và luồng bị chặn khi items rỗng.",
+      "fix": "Giữ nút explain riêng hoặc cho phép confirm không cần sửa; đảm bảo explain vẫn gọi được với result.items khi chưa confirm.",
+      "luot": 1
+    },
+    {
+      "severity": "TRUNG",
+      "confidence": 80,
+      "file": "app/_components/ReadFlow.tsx",
+      "line": 214,
+      "title": "onEdit xoá explained khi mọi thao tác sửa",
+      "scenario": "Mỗi lần gõ vào ô, dispatch gọi onEdit() xoá explained/checked/error. Nếu người dùng đã xem giải thích rồi sửa một ký tự, kết quả giải thích biến mất và phải confirm lại; nếu đang ở danger screen thì không có đường quay lại review.",
+      "fix": "Chỉ reset explained khi thực sự rời khỏi trạng thái đã giải thích, hoặc giữ explained và đánh dấu stale thay vì xoá ngay.",
+      "luot": 1
+    },
+    {
+      "severity": "TRUNG",
+      "confidence": 75,
+      "file": "lib/client/session.ts",
+      "line": 44,
+      "title": "addItem tạo dòng rỗng vẫn confirm được",
+      "scenario": "Người dùng bấm 'Thêm dòng' rồi confirm ngay; item có name/value rỗng vẫn được gửi lên submitExplain, có thể làm sai bảng ngưỡng hoặc gây lỗi API.",
+      "fix": "Chặn confirm khi có item name/value rỗng, hoặc lọc bỏ dòng rỗng trước khi gửi.",
+      "luot": 1
+    },
+    {
+      "severity": "TRUNG",
+      "confidence": 75,
+      "file": "app/_components/ReviewScreen.tsx",
+      "line": 125,
+      "title": "confirm dùng items cũ trước khi reducer chạy",
+      "scenario": "onClick gọi rawDispatch({type:'confirm'}) rồi onConfirm(items) với items từ render trước; nếu có thay đổi chưa render (ví dụ vừa edit), bảng gửi đi có thể lệch với state mới nhất.",
+      "fix": "Tính items mới từ reducer hoặc gọi onConfirm sau khi state đã cập nhật (useEffect/ref).",
+      "luot": 1
+    }
+  ],
+  "checks": [
+    "submitExplain có validate item name/value rỗng không?",
+    "DangerScreen có nút quay lại review không?",
+    "unknownRows/dangerRows có xử lý item name rỗng không?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 16068,
+    "completion": 684,
+    "cacheHit": 640
+  },
+  "seconds": 5,
+  "failed": 0
+}

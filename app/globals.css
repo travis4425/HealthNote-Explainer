@@ -129,3 +129,7 @@ p { margin: 0 0 var(--s3); max-width: 60ch; }
 .danger-list li { background: var(--sheet); border: 1px solid var(--danger); border-radius: var(--r-field); padding: var(--s3); margin-bottom: var(--s2); display: flex; justify-content: space-between; gap: var(--s2); align-items: center; }
 .danger-val { display: inline-block; width: auto; border: 0; padding: 0; }
 .danger-screen .btn.secondary { border-color: var(--danger); color: var(--danger); }
+.row.low { border-color: var(--warn); background: var(--warn-wash); }
+.row .low-note { margin: 0 0 var(--s2); color: var(--warn); font-weight: 600; }
+.row > .btn { margin-top: var(--s2); }
+.box:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
