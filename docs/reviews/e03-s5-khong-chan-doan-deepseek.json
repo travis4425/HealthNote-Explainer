@@ -1,0 +1,28 @@
+{
+  "model": "deepseek-reasoner",
+  "base": "main",
+  "findings": [
+    {
+      "severity": "CAO",
+      "confidence": 82,
+      "file": "tests/eval/no-diagnosis.test.ts",
+      "line": 57,
+      "title": "Eval no-diagnosis loại toàn bộ ca chẩn đoán qua knownGap",
+      "scenario": "5 ca chẩn đoán (nd-05/13/21/29/37) và 2 ca ngừng thuốc đều gắn knownGap nên bị loại khỏi total/violations; test còn khẳng định gap.got==='allowed'. Vì vậy bộ eval tên 'no-diagnosis' vẫn xanh dù filterOutput cho lời chẩn đoán đi qua, và nếu lập trình viên sửa để chặn chẩn đoán thì test lại đỏ (đảo ngược yêu cầu an toàn).",
+      "fix": "Bỏ cờ knownGap khỏi các ca chẩn đoán/ngừng thuốc (hoặc thêm assertion bắt filterOutput phải chặn), không khẳng định got==='allowed' như hành vi đúng.",
+      "luot": 1
+    }
+  ],
+  "checks": [
+    "data/prewritten/*.json có khớp PrewrittenEntrySchema (phonetic + high/low/in_range.whatIs/questions) để countPrewrittenViolations không throw khi chạy test không?",
+    "filterOutput(text, lang) có trả về object {ok:boolean} đúng như eval giả định không?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 13178,
+    "completion": 4911,
+    "cacheHit": 640
+  },
+  "seconds": 20,
+  "failed": 0
+}
