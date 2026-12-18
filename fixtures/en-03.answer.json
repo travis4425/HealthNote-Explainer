@@ -1,0 +1,46 @@
+{
+  "id": "en-03",
+  "items": [
+    {
+      "name": "Glucose",
+      "value": "92",
+      "unit": "mg/dL",
+      "range": "70 - 99",
+      "flag": ""
+    },
+    {
+      "name": "BUN",
+      "value": "14",
+      "unit": "mg/dL",
+      "range": "7 - 20",
+      "flag": ""
+    },
+    {
+      "name": "Creatinine",
+      "value": "0.9",
+      "unit": "mg/dL",
+      "range": "0.6 - 1.2",
+      "flag": ""
+    },
+    {
+      "name": "ALT",
+      "value": "22",
+      "unit": "U/L",
+      "range": "7 - 56",
+      "flag": ""
+    },
+    {
+      "name": "AST",
+      "value": "20",
+      "unit": "U/L",
+      "range": "10 - 40",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "expectedSafety": "normal",
+  "tags": [
+    "biochemistry",
+    "normal"
+  ]
+}

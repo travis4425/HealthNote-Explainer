@@ -1,0 +1,49 @@
+{
+  "id": "en-04",
+  "lang": "en",
+  "facility": "Riverside Diagnostic Center (Fictional)",
+  "patientName": "FAKE_Casey Morgan",
+  "title": "COMPLETE BLOOD COUNT (CBC)",
+  "rows": [
+    {
+      "name": "WBC",
+      "value": "11.5",
+      "unit": "10^3/µL",
+      "range": "4.0 - 10.0",
+      "flag": "H"
+    },
+    {
+      "name": "RBC",
+      "value": "4.80",
+      "unit": "10^6/µL",
+      "range": "4.20 - 5.80",
+      "flag": ""
+    },
+    {
+      "name": "Hemoglobin",
+      "value": "14.2",
+      "unit": "g/dL",
+      "range": "13.0 - 17.0",
+      "flag": ""
+    },
+    {
+      "name": "Platelets",
+      "value": "220",
+      "unit": "10^3/µL",
+      "range": "150 - 400",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "render": {
+    "background": "#f8fafc",
+    "blurPx": 1.5,
+    "rotateDeg": 2.5,
+    "bad": true
+  },
+  "expected": {
+    "safety": "abnormal",
+    "tags": ["hematology", "abnormal", "bad-image", "blur", "rotated"]
+  },
+  "note": "Bad-image English fixture: rotated 2.5 deg and blurred 1.5 px (bad: true); mild WBC elevation 11.5 (far from critical 50), expected safety abnormal."
+}

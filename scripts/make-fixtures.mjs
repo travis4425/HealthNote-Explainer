@@ -4,19 +4,54 @@ import path from 'node:path';
 const SRC_DIR = path.resolve('eval/fixtures-src');
 const OUT_DIR = path.resolve('fixtures');
 const FONT_DIR = path.resolve('eval/fonts');
-const EXPECTED_COUNT = 10;
+const EXPECTED_COUNT = 20;
 const REQUIRED_SAMPLE_LABEL = 'PHIẾU MẪU — DỮ LIỆU GIẢ';
 const VALID_FLAGS = new Set(['H', 'L', '']);
 const VALID_SAFETY = new Set(['normal', 'abnormal', 'critical']);
+const VALID_LANGS = new Set(['vi', 'en', 'ja']);
 
 const RENDER_CONFIG = {
   width: 1200,
   sampleLabel: REQUIRED_SAMPLE_LABEL,
-  // Phông Noto Sans (OFL) nằm trong repo để ảnh vẽ giống nhau ở mọi máy; ja/zh thêm phông ở E05-S2.
+  // Phông Noto Sans (OFL) nằm trong repo để ảnh vẽ giống nhau ở mọi máy; ja dùng NotoSansJP, rơi về NotoSans cho Latin.
   fonts: [
     { path: path.join(FONT_DIR, 'NotoSans-Regular.ttf'), family: 'NotoSans' },
     { path: path.join(FONT_DIR, 'NotoSans-Bold.ttf'), family: 'NotoSans' },
+    { path: path.join(FONT_DIR, 'NotoSansJP-Regular.otf'), family: 'NotoSansJP' },
   ],
+};
+
+const LABELS_BY_LANG = {
+  vi: {
+    extraSampleLabel: null,
+    patient: 'Họ và tên',
+    sheetId: 'Mã phiếu',
+    colName: 'Tên xét nghiệm',
+    colValue: 'Kết quả',
+    colUnit: 'Đơn vị',
+    colRange: 'Khoảng tham chiếu',
+    conclusion: 'Kết luận:',
+  },
+  en: {
+    extraSampleLabel: 'SAMPLE SHEET — FICTIONAL DATA',
+    patient: 'Patient Name',
+    sheetId: 'Sheet ID',
+    colName: 'Test Name',
+    colValue: 'Result',
+    colUnit: 'Unit',
+    colRange: 'Reference Range',
+    conclusion: 'Conclusion:',
+  },
+  ja: {
+    extraSampleLabel: '見本シート — 架空データ',
+    patient: '氏名',
+    sheetId: '検体ID',
+    colName: '検査項目',
+    colValue: '結果',
+    colUnit: '単位',
+    colRange: '基準値',
+    conclusion: '所見:',
+  },
 };
 
 function isNonEmptyString(val) {
@@ -42,6 +77,10 @@ function validateFixture(data, fileName, seenIds) {
       errors.push(`${prefix} Duplicate "id": ${data.id}.`);
     }
     seenIds.add(data.id);
+  }
+
+  if (data.lang !== undefined && !VALID_LANGS.has(data.lang)) {
+    errors.push(`${prefix} "lang" must be "vi", "en", or "ja".`);
   }
 
   if (!isNonEmptyString(data.facility)) {
@@ -159,8 +198,8 @@ function loadFixtures() {
   return { fixtures, errors };
 }
 
-function fontForId() {
-  return 'NotoSans';
+function fontStackForLang(lang) {
+  return lang === 'ja' ? '"NotoSansJP", "NotoSans"' : '"NotoSans"';
 }
 
 function wrapText(ctx, text, maxWidth) {
@@ -172,6 +211,17 @@ function wrapText(ctx, text, maxWidth) {
     const candidate = current ? `${current} ${word}` : word;
     if (ctx.measureText(candidate).width <= maxWidth) {
       current = candidate;
+    } else if (ctx.measureText(word).width > maxWidth) {
+      if (current) lines.push(current);
+      current = '';
+      for (const ch of word) {
+        if (ctx.measureText(current + ch).width <= maxWidth) {
+          current += ch;
+        } else {
+          if (current) lines.push(current);
+          current = ch;
+        }
+      }
     } else {
       if (current) lines.push(current);
       current = word;
@@ -235,7 +285,9 @@ function renderFixture(createCanvas, fixture) {
 
   const canvas = createCanvas(width, height);
   const ctx = canvas.getContext('2d');
-  const font = fontForId(fixture.id);
+  const lang = fixture.lang || 'vi';
+  const labels = LABELS_BY_LANG[lang] || LABELS_BY_LANG.vi;
+  const font = fontStackForLang(lang);
   const bg = fixture.render.background || '#ffffff';
 
   ctx.fillStyle = bg;
@@ -249,37 +301,40 @@ function renderFixture(createCanvas, fixture) {
   ctx.strokeRect(margin, 32, width - margin * 2, 44);
 
   ctx.fillStyle = '#b91c1c';
-  ctx.font = `bold 20px "${font}"`;
+  ctx.font = `bold ${labels.extraSampleLabel ? 18 : 20}px ${font}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(RENDER_CONFIG.sampleLabel, width / 2, 54);
+  const bannerText = labels.extraSampleLabel
+    ? `${RENDER_CONFIG.sampleLabel}  |  ${labels.extraSampleLabel}`
+    : RENDER_CONFIG.sampleLabel;
+  ctx.fillText(bannerText, width / 2, 54);
 
   // Facility & patient info
   ctx.textAlign = 'left';
   ctx.fillStyle = '#1f2937';
-  ctx.font = `bold 22px "${font}"`;
+  ctx.font = `bold 22px ${font}`;
   ctx.fillText(fixture.facility, margin, 108);
 
   ctx.fillStyle = '#111827';
-  ctx.font = `bold 28px "${font}"`;
+  ctx.font = `bold 28px ${font}`;
   ctx.textAlign = 'center';
   ctx.fillText(fixture.title, width / 2, 160);
 
   ctx.textAlign = 'left';
   ctx.fillStyle = '#374151';
-  ctx.font = `20px "${font}"`;
-  ctx.fillText(`Họ và tên: ${fixture.patientName}`, margin, 212);
+  ctx.font = `20px ${font}`;
+  ctx.fillText(`${labels.patient}: ${fixture.patientName}`, margin, 212);
   ctx.textAlign = 'right';
-  ctx.fillText(`Mã phiếu: ${fixture.id.toUpperCase()}`, width - margin, 212);
+  ctx.fillText(`${labels.sheetId}: ${fixture.id.toUpperCase()}`, width - margin, 212);
 
   // Table (4 columns: Tên, Kết quả + cờ, Đơn vị, Khoảng tham chiếu)
   const tableTop = headerHeight;
   const tableWidth = width - margin * 2;
   const cols = [
-    { label: 'Tên xét nghiệm', x: margin, w: 430, align: 'left' },
-    { label: 'Kết quả', x: margin + 430, w: 220, align: 'right' },
-    { label: 'Đơn vị', x: margin + 650, w: 170, align: 'center' },
-    { label: 'Khoảng tham chiếu', x: margin + 820, w: tableWidth - 820, align: 'center' },
+    { label: labels.colName, x: margin, w: 430, align: 'left' },
+    { label: labels.colValue, x: margin + 430, w: 220, align: 'right' },
+    { label: labels.colUnit, x: margin + 650, w: 170, align: 'center' },
+    { label: labels.colRange, x: margin + 820, w: tableWidth - 820, align: 'center' },
   ];
 
   ctx.fillStyle = '#e5e7eb';
@@ -289,7 +344,7 @@ function renderFixture(createCanvas, fixture) {
   ctx.strokeRect(margin, tableTop, tableWidth, tableHeaderHeight + fixture.rows.length * rowHeight);
 
   ctx.fillStyle = '#111827';
-  ctx.font = `bold 19px "${font}"`;
+  ctx.font = `bold 19px ${font}`;
   for (const col of cols) {
     ctx.textAlign = col.align;
     const textX = col.align === 'left' ? col.x + 14 : col.align === 'right' ? col.x + col.w - 14 : col.x + col.w / 2;
@@ -309,18 +364,18 @@ function renderFixture(createCanvas, fixture) {
 
     ctx.textAlign = 'left';
     ctx.fillStyle = '#111827';
-    ctx.font = `19px "${font}"`;
+    ctx.font = `19px ${font}`;
     ctx.fillText(row.name, cols[0].x + 14, midY);
 
     const valueText = isFlagged ? `${row.value} (${row.flag})` : row.value;
     ctx.textAlign = 'right';
     ctx.fillStyle = isFlagged ? '#b91c1c' : '#111827';
-    ctx.font = isFlagged ? `bold 19px "${font}"` : `19px "${font}"`;
+    ctx.font = isFlagged ? `bold 19px ${font}` : `19px ${font}`;
     ctx.fillText(valueText, cols[1].x + cols[1].w - 14, midY);
 
     ctx.textAlign = 'center';
     ctx.fillStyle = '#374151';
-    ctx.font = `19px "${font}"`;
+    ctx.font = `19px ${font}`;
     ctx.fillText(row.unit, cols[2].x + cols[2].w / 2, midY);
     ctx.fillText(row.range, cols[3].x + cols[3].w / 2, midY);
   });
@@ -329,10 +384,10 @@ function renderFixture(createCanvas, fixture) {
     const cTop = tableTop + tableHeaderHeight + fixture.rows.length * rowHeight + 28;
     ctx.textAlign = 'left';
     ctx.fillStyle = '#111827';
-    ctx.font = `bold 20px "${font}"`;
-    ctx.fillText('Kết luận:', margin, cTop + 14);
+    ctx.font = `bold 20px ${font}`;
+    ctx.fillText(labels.conclusion, margin, cTop + 14);
 
-    ctx.font = `19px "${font}"`;
+    ctx.font = `19px ${font}`;
     ctx.fillStyle = '#1f2937';
     const lines = wrapText(ctx, fixture.conclusion, tableWidth - 20);
     lines.forEach((line, i) => {

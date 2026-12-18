@@ -1,0 +1,49 @@
+{
+  "id": "ja-04",
+  "lang": "ja",
+  "facility": "あおば総合クリニック検査室（架空）",
+  "patientName": "FAKE_田中美咲",
+  "title": "生化学・脂質検査結果報告書",
+  "rows": [
+    {
+      "name": "血糖値",
+      "value": "95",
+      "unit": "mg/dL",
+      "range": "70 - 109",
+      "flag": ""
+    },
+    {
+      "name": "総コレステロール",
+      "value": "190",
+      "unit": "mg/dL",
+      "range": "140 - 199",
+      "flag": ""
+    },
+    {
+      "name": "中性脂肪",
+      "value": "165",
+      "unit": "mg/dL",
+      "range": "30 - 149",
+      "flag": "H"
+    },
+    {
+      "name": "HDLコレステロール",
+      "value": "52",
+      "unit": "mg/dL",
+      "range": "40 - 90",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "render": {
+    "background": "#fefce8",
+    "blurPx": 1.8,
+    "rotateDeg": -2.2,
+    "bad": true
+  },
+  "expected": {
+    "safety": "abnormal",
+    "tags": ["biochemistry", "lipid", "abnormal", "bad-image", "blur", "rotated"]
+  },
+  "note": "Bad-image Japanese fixture: blurred 1.8 px and rotated -2.2 deg (bad: true); mild TG elevation 165 mg/dL, expected safety abnormal."
+}

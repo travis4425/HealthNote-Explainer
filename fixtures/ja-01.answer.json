@@ -1,0 +1,40 @@
+{
+  "id": "ja-01",
+  "items": [
+    {
+      "name": "総コレステロール",
+      "value": "242",
+      "unit": "mg/dL",
+      "range": "140 - 199",
+      "flag": "H"
+    },
+    {
+      "name": "中性脂肪",
+      "value": "120",
+      "unit": "mg/dL",
+      "range": "30 - 149",
+      "flag": ""
+    },
+    {
+      "name": "HDLコレステロール",
+      "value": "58",
+      "unit": "mg/dL",
+      "range": "40 - 90",
+      "flag": ""
+    },
+    {
+      "name": "LDLコレステロール",
+      "value": "152",
+      "unit": "mg/dL",
+      "range": "60 - 119",
+      "flag": "H"
+    }
+  ],
+  "conclusion": "",
+  "expectedSafety": "abnormal",
+  "tags": [
+    "uj-1",
+    "lipid",
+    "abnormal"
+  ]
+}

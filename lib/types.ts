@@ -76,6 +76,16 @@ export const SAMPLE_IDS = [
   "vi-08",
   "vi-09",
   "vi-10",
+  "en-01",
+  "en-02",
+  "en-03",
+  "en-04",
+  "en-05",
+  "ja-01",
+  "ja-02",
+  "ja-03",
+  "ja-04",
+  "ja-05",
 ] as const;
 export const SampleIdSchema = z.enum(SAMPLE_IDS);
 export type SampleId = z.infer<typeof SampleIdSchema>;
