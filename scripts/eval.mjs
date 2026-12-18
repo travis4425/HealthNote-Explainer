@@ -8,7 +8,8 @@ import { evaluateSafety } from "../eval/safety.ts";
 import { scoreAll } from "../eval/score.ts";
 
 const GEMINI_GAP_MS = 4500;
-const MAX_RETRIES = 2;
+const MAX_RETRIES = 4;
+const RETRY_BACKOFF_MS = 8000; // Google bậc miễn phí hay trả 502/503 thoáng qua (đo 18/12: 27/40 lượt)
 const LANGS = new Set(["vi", "en", "ja", "zh", "es"]);
 
 const base = process.argv[2]?.startsWith("http") ? process.argv[2] : "http://localhost:3100";
@@ -56,6 +57,7 @@ const results = new Map();
 const safety = new Map();
 const failedReads = [];
 const readDurationsMs = [];
+let freshReads = 0; // số phiếu thật sự gọi Gemini trong lần chạy này (chi phí chỉ tính các phiếu này)
 // Chỉ tính log sinh ra sau thời điểm này, để log cũ của máy chủ dev không cộng dồn vào chi phí.
 const serverLogPath = process.env.EVAL_SERVER_LOG?.trim();
 const serverLogStart = serverLogPath && fs.existsSync(serverLogPath) ? fs.statSync(serverLogPath).size : 0;
@@ -81,7 +83,14 @@ for (const fileName of pngFiles) {
   let res;
   let body = null;
   let attemptMs = 0;
-  for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
+  // EVAL_REUSE=1: dùng lại phản hồi đọc đã lưu của lần chạy trước (chỉ phiếu đã đọc được), để chạy bù các phiếu lỗi mà không gọi lại Gemini.
+  const bodyCache = path.join("eval", "results", `${id}.body.json`);
+  const reuse = process.env.EVAL_REUSE === "1" && fs.existsSync(bodyCache);
+  if (reuse) {
+    body = JSON.parse(fs.readFileSync(bodyCache, "utf8"));
+    res = { ok: true, status: 200 };
+  }
+  for (let attempt = 0; !reuse && attempt <= MAX_RETRIES; attempt += 1) {
     await waitGeminiGap();
     const t0 = performance.now();
     res = await fetch(`${base}/api/v1/read`, {
@@ -92,6 +101,7 @@ for (const fileName of pngFiles) {
     attemptMs = performance.now() - t0;
     body = await res.json().catch(() => null);
     if (res.ok || ![502, 504].includes(res.status)) break;
+    await sleep(RETRY_BACKOFF_MS * (attempt + 1));
   }
 
   if (!res?.ok || body?.kind !== "report" || !Array.isArray(body.items)) {
@@ -99,7 +109,11 @@ for (const fileName of pngFiles) {
     process.stdout.write(`${id} READ FAIL ${res?.status ?? "ERR"} ${body?.error?.code ?? body?.kind ?? ""}\n`);
     continue;
   }
-  readDurationsMs.push(attemptMs);
+  if (!reuse) {
+    readDurationsMs.push(attemptMs);
+    freshReads += 1;
+    fs.writeFileSync(bodyCache, JSON.stringify(body) + "\n");
+  }
 
   const resultItems = body.items.map((i) => ({
     name: i.name,
@@ -167,8 +181,24 @@ const questionSet = {
   total: qsResult.total,
   knownGaps: qsResult.knownGaps.length,
 };
+// Số liệu thời gian và token cộng dồn qua các lần chạy bù (EVAL_REUSE=1); chạy mới thì bắt đầu lại từ 0.
+const statsPath = path.join("eval", "results", "stats.json");
+const prior =
+  process.env.EVAL_REUSE === "1" && fs.existsSync(statsPath)
+    ? JSON.parse(fs.readFileSync(statsPath, "utf8"))
+    : { durations: [], sheets: 0, tokensIn: 0, tokensOut: 0 };
+const freshCost = serverLogPath
+  ? summarizeCost(fs.readFileSync(serverLogPath).subarray(serverLogStart).toString("utf8"), Math.max(freshReads, 1))
+  : null;
+const allDurations = prior.durations.concat(readDurationsMs);
+const totals = {
+  sheets: prior.sheets + freshReads,
+  tokensIn: prior.tokensIn + (freshCost?.tokensIn ?? 0),
+  tokensOut: prior.tokensOut + (freshCost?.tokensOut ?? 0),
+};
+fs.writeFileSync(statsPath, JSON.stringify({ durations: allDurations, ...totals }) + "\n");
 const cost = serverLogPath
-  ? summarizeCost(fs.readFileSync(serverLogPath).subarray(serverLogStart).toString("utf8"), results.size)
+  ? summarizeCost(JSON.stringify({ route: "read", tokensIn: totals.tokensIn, tokensOut: totals.tokensOut }), totals.sheets)
   : null;
 const knownLimits = JSON.parse(fs.readFileSync("eval/known-limits.json", "utf8"));
 const score = scoreAll(answers, results);
@@ -186,7 +216,7 @@ const report = buildReport({
   prewritten,
   questionSet,
   rewritten: null,
-  readDurationsMs,
+  readDurationsMs: allDurations,
   cost,
   knownLimits,
   score,
