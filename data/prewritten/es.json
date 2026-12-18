@@ -1,0 +1,389 @@
+{
+  "medlineplus-potassium": {
+    "phonetic": "po-TA-sio",
+    "high": {
+      "whatIs": "Esta prueba mide la cantidad de potasio en la sangre, un electrolito que ayuda a regular los líquidos, los músculos y los nervios. Un resultado por encima del rango impreso en el informe puede deberse a muchas causas diferentes.",
+      "questions": [
+        "¿Por qué mi nivel de potasio está por encima del rango impreso en el informe?",
+        "¿Necesito repetir la prueba o hacer análisis adicionales de la función renal?"
+      ]
+    },
+    "low": {
+      "whatIs": "Esta prueba mide la cantidad de potasio en la sangre, una sustancia que ayuda a que el corazón, los músculos y los nervios funcionen de forma estable. Un resultado por debajo del rango impreso en el informe puede tener muchas causas.",
+      "questions": [
+        "¿Qué podría hacer que mi nivel de potasio esté por debajo del rango impreso en el informe?",
+        "¿Qué señales debo vigilar o qué pruebas de seguimiento necesito?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Esta prueba mide la cantidad de potasio en la sangre, un electrolito que apoya el funcionamiento del corazón, los músculos y los nervios. Un resultado dentro del rango impreso en el informe aún debe ser revisado por su médico junto con su historial de salud.",
+      "questions": [
+        "¿Qué significa este resultado de potasio cuando se observa junto con mis otros valores?",
+        "¿Con qué frecuencia debo volver a revisar mi nivel de potasio?"
+      ]
+    }
+  },
+  "medlineplus-sodium": {
+    "phonetic": "SO-dio",
+    "high": {
+      "whatIs": "Esta prueba mide la cantidad de sodio en la sangre, un electrolito que ayuda a equilibrar el agua, los ácidos y la actividad nerviosa. Un resultado por encima del rango impreso en el informe puede deberse a muchas causas.",
+      "questions": [
+        "¿Por qué mi nivel de sodio está por encima del rango impreso en el informe?",
+        "¿Este resultado se relaciona con la cantidad de líquidos en el cuerpo o con la función renal?"
+      ]
+    },
+    "low": {
+      "whatIs": "Esta prueba mide la cantidad de sodio en la sangre, un mineral que ayuda al cuerpo a mantener el equilibrio de líquidos y apoyar los músculos. Un resultado por debajo del rango impreso en el informe puede deberse a muchas causas diferentes.",
+      "questions": [
+        "¿Qué causas podrían hacer que mi sodio en sangre esté por debajo del rango impreso en el informe?",
+        "¿Necesito análisis adicionales para evaluar este resultado?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Esta prueba mide la cantidad de sodio en la sangre, un electrolito que ayuda a controlar el volumen de líquidos y la actividad nerviosa. Un resultado dentro del rango impreso en el informe debe ser comparado por su médico con su estado general.",
+      "questions": [
+        "¿Qué indica este nivel de sodio cuando se combina con mis otros análisis?",
+        "¿Hay algo que deba tener en cuenta al dar seguimiento a este nivel en el futuro?"
+      ]
+    }
+  },
+  "medlineplus-glucose": {
+    "phonetic": "glu-CO-sa",
+    "high": {
+      "whatIs": "Esta prueba mide la cantidad de glucosa en la sangre, la principal fuente de energía del cuerpo procedente de los alimentos. Un resultado por encima del rango impreso en el informe puede tener muchas causas diferentes.",
+      "questions": [
+        "¿Por qué mi glucosa en sangre está por encima del rango impreso en el informe?",
+        "¿Influyó en el resultado el haber comido o estado en ayunas antes de la extracción?",
+        "¿Necesito otra prueba de glucosa en sangre para revisarlo con mayor claridad?"
+      ]
+    },
+    "low": {
+      "whatIs": "Esta prueba mide la cantidad de glucosa en la sangre, la fuente de energía que ayuda a funcionar a las células. Un resultado por debajo del rango impreso en el informe puede ocurrir por muchas razones.",
+      "questions": [
+        "¿Qué podría hacer que mi glucosa en sangre esté por debajo del rango impreso en el informe?",
+        "¿A qué señales debo prestar atención y necesito volver a revisar este valor?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Esta prueba mide la cantidad de glucosa en la sangre, la principal fuente de energía para el cuerpo. Un resultado dentro del rango impreso en el informe aún debe ser considerado por su médico junto con el momento de la extracción.",
+      "questions": [
+        "¿Este resultado de glucosa coincide con mi estado de ayuno o después de comer?",
+        "¿Cuándo debo volver a revisar mi glucosa en sangre?"
+      ]
+    }
+  },
+  "medlineplus-calcium": {
+    "phonetic": "CAL-cio",
+    "high": {
+      "whatIs": "Esta prueba mide la cantidad de calcio en la sangre, un mineral necesario para los huesos, los dientes, el corazón y los nervios. Un resultado por encima del rango impreso en el informe puede relacionarse con muchas causas.",
+      "questions": [
+        "¿Por qué mi nivel de calcio está por encima del rango impreso en el informe?",
+        "¿Necesito revisar también la tiroides, las paratiroides o los riñones?"
+      ]
+    },
+    "low": {
+      "whatIs": "Esta prueba mide la cantidad de calcio en la sangre, un mineral que ayuda a que funcionen los nervios, los músculos y el corazón. Un resultado por debajo del rango impreso en el informe puede deberse a muchas causas diferentes.",
+      "questions": [
+        "¿Qué causas podrían hacer que mi calcio en sangre esté por debajo del rango impreso en el informe?",
+        "¿El médico recomienda algún otro análisis para obtener más información?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Esta prueba mide la cantidad de calcio en la sangre, un mineral importante para los huesos, el corazón, los músculos y los nervios. Un resultado dentro del rango impreso en el informe aún debe ser evaluado por su médico junto con otros valores.",
+      "questions": [
+        "¿Qué significa este resultado de calcio para la salud de mis huesos y mi cuerpo?",
+        "¿Necesito vigilar algún otro valor que acompañe al calcio?"
+      ]
+    }
+  },
+  "medlineplus-hemoglobin": {
+    "phonetic": "he-mo-glo-BI-na",
+    "high": {
+      "whatIs": "Esta prueba mide la cantidad de hemoglobina, una proteína rica en hierro en los glóbulos rojos que transporta oxígeno por todo el cuerpo. Un resultado por encima del rango impreso en el informe puede tener muchas causas.",
+      "questions": [
+        "¿Por qué mi nivel de hemoglobina está por encima del rango impreso en el informe?",
+        "¿Necesito algún análisis de sangre adicional para revisarlo con más detalle?"
+      ]
+    },
+    "low": {
+      "whatIs": "Esta prueba mide la cantidad de hemoglobina en los glóbulos rojos, la sustancia que lleva oxígeno desde los pulmones hasta las células. Un resultado por debajo del rango impreso en el informe puede deberse a muchas causas diferentes.",
+      "questions": [
+        "¿Qué podría hacer que mi hemoglobina esté por debajo del rango impreso en el informe?",
+        "¿Este resultado requiere seguimiento adicional o pruebas complementarias?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Esta prueba mide la cantidad de hemoglobina, una proteína de los glóbulos rojos que entrega oxígeno a las células. Un resultado dentro del rango impreso en el informe aún debe ser revisado por su médico con el hemograma completo.",
+      "questions": [
+        "¿Qué indica este nivel de hemoglobina cuando se observa junto con los demás índices de glóbulos rojos?",
+        "¿Necesito volver a revisar este valor de forma periódica?"
+      ]
+    }
+  },
+  "medlineplus-platelets": {
+    "phonetic": "pla-QUE-tas",
+    "high": {
+      "whatIs": "Esta prueba cuenta la cantidad de plaquetas, pequeñas células en la sangre que ayudan a formar coágulos para detener el sangrado. Un resultado por encima del rango impreso en el informe puede deberse a muchas causas.",
+      "questions": [
+        "¿Por qué mi recuento de plaquetas está por encima del rango impreso en el informe?",
+        "¿Necesito pruebas adicionales de coagulación o seguimiento periódico?"
+      ]
+    },
+    "low": {
+      "whatIs": "Esta prueba cuenta la cantidad de plaquetas en la sangre, el componente que ayuda al cuerpo a detener el sangrado tras una lesión. Un resultado por debajo del rango impreso en el informe puede tener muchas causas.",
+      "questions": [
+        "¿Qué causas podrían hacer que mi recuento de plaquetas esté por debajo del rango impreso en el informe?",
+        "¿Qué señales de sangrado o moretones debo vigilar y cuándo debo volver a consulta?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Esta prueba cuenta la cantidad de plaquetas, células sanguíneas que cumplen un papel importante en la coagulación. Un resultado dentro del rango impreso en el informe debe ser revisado por su médico junto con otros valores sanguíneos.",
+      "questions": [
+        "¿Este resultado de plaquetas coincide con mi estado de salud actual?",
+        "¿Necesito una prueba adicional de función plaquetaria?"
+      ]
+    }
+  },
+  "medlineplus-wbc": {
+    "phonetic": "leu-co-CI-tos",
+    "high": {
+      "whatIs": "Esta prueba cuenta el número total de glóbulos blancos, parte del sistema inmunitario que ayuda al cuerpo a combatir infecciones. Un resultado por encima del rango impreso en el informe puede tener muchas causas diferentes.",
+      "questions": [
+        "¿Por qué mi recuento de glóbulos blancos está por encima del rango impreso en el informe?",
+        "¿Necesito revisar cada tipo de glóbulo blanco o hacer análisis complementarios?"
+      ]
+    },
+    "low": {
+      "whatIs": "Esta prueba cuenta el número total de glóbulos blancos en la sangre, células inmunitarias que ayudan a proteger el cuerpo contra enfermedades. Un resultado por debajo del rango impreso en el informe puede deberse a muchas causas.",
+      "questions": [
+        "¿Qué podría hacer que mi recuento de glóbulos blancos esté por debajo del rango impreso en el informe?",
+        "¿Qué síntomas adicionales debo vigilar o cuándo debo repetir la prueba?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Esta prueba cuenta el número total de glóbulos blancos, células inmunitarias que ayudan al cuerpo a combatir infecciones. Un resultado dentro del rango impreso en el informe aún debe ser comparado por su médico con sus síntomas y otros valores.",
+      "questions": [
+        "¿Es necesario revisar en detalle los distintos tipos de glóbulos blancos?",
+        "¿Qué significa este resultado en este chequeo de salud?"
+      ]
+    }
+  },
+  "medlineplus-inr": {
+    "phonetic": "i-e-ne-e-rre",
+    "high": {
+      "whatIs": "Esta prueba mide el tiempo que tarda la sangre en coagularse y estandariza el resultado para que los médicos puedan compararlo fácilmente. Un resultado por encima del rango impreso en el informe puede deberse a muchas causas diferentes.",
+      "questions": [
+        "¿Por qué este índice de coagulación está por encima del rango impreso en el informe?",
+        "¿Este resultado aumenta el riesgo de sangrado y qué debo hacer a continuación?"
+      ]
+    },
+    "low": {
+      "whatIs": "Esta prueba evalúa la rapidez con la que se coagula la sangre del cuerpo mediante un índice estandarizado entre laboratorios. Un resultado por debajo del rango impreso en el informe puede tener muchas causas.",
+      "questions": [
+        "¿Qué causas hacen que mi índice de coagulación esté por debajo del rango impreso en el informe?",
+        "¿Necesito volver a revisar este valor próximamente?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Esta prueba verifica la capacidad habitual de coagulación de la sangre mediante una relación estandarizada. Un resultado dentro del rango impreso en el informe debe ser evaluado por su médico según el objetivo de su seguimiento.",
+      "questions": [
+        "¿Este nivel de coagulación es adecuado para mi situación actual?",
+        "¿Con qué frecuencia necesito repetir esta prueba?"
+      ]
+    }
+  },
+  "medlineplus-magnesium": {
+    "phonetic": "mag-NE-sio",
+    "high": {
+      "whatIs": "Esta prueba mide la cantidad de magnesio en la sangre, un electrolito que ayuda a que funcionen bien el corazón, los músculos, los nervios y los huesos. Un resultado por encima del rango impreso en el informe puede deberse a muchas causas.",
+      "questions": [
+        "¿Por qué mi nivel de magnesio en sangre está por encima del rango impreso en el informe?",
+        "¿Necesito revisar también la función renal u otros electrolitos?"
+      ]
+    },
+    "low": {
+      "whatIs": "Esta prueba mide la cantidad de magnesio en la sangre, un mineral que apoya la presión arterial, la glucosa en sangre, los músculos y los nervios. Un resultado por debajo del rango impreso en el informe puede deberse a muchas causas diferentes.",
+      "questions": [
+        "¿Qué podría hacer que mi nivel de magnesio esté por debajo del rango impreso en el informe?",
+        "¿Necesito análisis adicionales para dar seguimiento a este valor?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Esta prueba mide la cantidad de magnesio en la sangre, un electrolito que participa en la actividad del corazón, los músculos y los nervios. Un resultado dentro del rango impreso en el informe aún debe ser revisado por su médico con sus otros valores.",
+      "questions": [
+        "¿Qué indica este resultado de magnesio cuando se observa junto con otros electrolitos?",
+        "¿Necesito volver a revisar este valor en la próxima consulta?"
+      ]
+    }
+  },
+  "medlineplus-phosphorus": {
+    "phonetic": "FÓS-fo-ro",
+    "high": {
+      "whatIs": "Esta prueba mide la cantidad de fosfato que contiene el mineral fósforo en la sangre, el cual ayuda a fortalecer los huesos y producir energía. Un resultado por encima del rango impreso en el informe puede deberse a muchas causas.",
+      "questions": [
+        "¿Por qué mi nivel de fósforo está por encima del rango impreso en el informe?",
+        "¿Necesito análisis adicionales de calcio, vitamina D o función renal?"
+      ]
+    },
+    "low": {
+      "whatIs": "Esta prueba mide la cantidad de fosfato en la sangre, un electrolito necesario para los huesos, los dientes, los músculos y los nervios. Un resultado por debajo del rango impreso en el informe puede tener muchas causas.",
+      "questions": [
+        "¿Qué causas podrían hacer que mi nivel de fósforo esté por debajo del rango impreso en el informe?",
+        "¿El médico necesita revisar también el calcio o la hormona paratiroidea?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Esta prueba mide la cantidad de fosfato con fósforo en la sangre, una sustancia que ayuda al cuerpo a producir energía y proteger los huesos. Un resultado dentro del rango impreso en el informe debe ser revisado por su médico junto con los valores relacionados.",
+      "questions": [
+        "¿Qué significa este nivel de fósforo al compararlo con mi calcio?",
+        "¿Necesito dar seguimiento a algún otro análisis?"
+      ]
+    }
+  },
+  "medlineplus-bicarbonate": {
+    "phonetic": "bi-car-bo-NA-to",
+    "high": {
+      "whatIs": "Esta prueba mide la cantidad de dióxido de carbono en la sangre, principalmente en forma de bicarbonato, que ayuda a equilibrar los líquidos y los ácidos. Un resultado por encima del rango impreso en el informe puede tener muchas causas.",
+      "questions": [
+        "¿Por qué mi nivel de bicarbonato está por encima del rango impreso en el informe?",
+        "¿Este resultado se relaciona con la respiración o con el equilibrio ácido del cuerpo?"
+      ]
+    },
+    "low": {
+      "whatIs": "Esta prueba mide la cantidad de dióxido de carbono en la sangre en forma de bicarbonato, un electrolito que ayuda a mantener el equilibrio ácido-base. Un resultado por debajo del rango impreso en el informe puede deberse a muchas causas diferentes.",
+      "questions": [
+        "¿Qué podría hacer que mi nivel de bicarbonato esté por debajo del rango impreso en el informe?",
+        "¿Necesito análisis adicionales para evaluar mi equilibrio de electrolitos?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Esta prueba mide la cantidad de bicarbonato en la sangre, un electrolito que ayuda a controlar el volumen de líquidos y el equilibrio ácido. Un resultado dentro del rango impreso en el informe aún debe ser revisado por su médico con todo su historial.",
+      "questions": [
+        "¿Qué significa este nivel de bicarbonato cuando se observa junto con otros electrolitos?",
+        "¿Necesito volver a revisar este valor más adelante?"
+      ]
+    }
+  },
+  "medlineplus-cholesterol": {
+    "phonetic": "co-les-te-ROL",
+    "high": {
+      "whatIs": "Esta prueba mide la cantidad de colesterol en la sangre, una grasa necesaria para producir hormonas y digerir alimentos. Un resultado por encima del rango impreso en el informe puede deberse a muchas causas diferentes.",
+      "questions": [
+        "¿Por qué mi colesterol total está por encima del rango impreso en el informe?",
+        "¿Cómo están mis valores parciales como el LDL y el HDL?",
+        "¿Cómo debo vigilar el riesgo cardiovascular y en cuánto tiempo repetir la prueba?"
+      ]
+    },
+    "low": {
+      "whatIs": "Esta prueba mide la cantidad de colesterol en la sangre, una sustancia cerosa presente en la sangre y en cada célula. Un resultado por debajo del rango impreso en el informe puede relacionarse con muchos factores diferentes.",
+      "questions": [
+        "¿Qué podría hacer que mi colesterol esté por debajo del rango impreso en el informe?",
+        "¿Este resultado requiere seguimiento en las próximas consultas?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Esta prueba mide la cantidad de colesterol en la sangre, una sustancia necesaria para producir hormonas y vitamina D. Un resultado dentro del rango impreso en el informe aún debe ser revisado por su médico con los demás lípidos en sangre.",
+      "questions": [
+        "¿Mis niveles de LDL y HDL se encuentran en un rango adecuado?",
+        "¿Con qué frecuencia debo repetir el análisis de lípidos?"
+      ]
+    }
+  },
+  "medlineplus-triglycerides": {
+    "phonetic": "tri-gli-CÉ-ri-dos",
+    "high": {
+      "whatIs": "Esta prueba mide la cantidad de triglicéridos, un tipo de grasa que almacena energía en la sangre. Un resultado por encima del rango impreso en el informe puede deberse a muchas causas diferentes.",
+      "questions": [
+        "¿Por qué mi nivel de triglicéridos está por encima del rango impreso en el informe?",
+        "¿Necesito revisar también la glucosa en sangre, el hígado, los riñones o la tiroides?",
+        "¿Cuándo debo repetir este análisis de lípidos en sangre?"
+      ]
+    },
+    "low": {
+      "whatIs": "Esta prueba mide la cantidad de triglicéridos, el tipo de grasa que aporta energía para que trabajen los músculos. Un resultado por debajo del rango impreso en el informe puede deberse a muchos factores.",
+      "questions": [
+        "¿Qué causas podrían hacer que mi nivel de triglicéridos esté por debajo del rango impreso en el informe?",
+        "¿Hay algo que deba tener en cuenta sobre este resultado junto con mis otros análisis?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Esta prueba mide la cantidad de triglicéridos en la sangre, una reserva de energía para el cuerpo. Un resultado dentro del rango impreso en el informe debe ser evaluado por su médico junto con otros valores cardiovasculares.",
+      "questions": [
+        "¿Qué significa este nivel de triglicéridos cuando se observa junto con mi colesterol?",
+        "¿Con qué frecuencia debo hacer controles periódicos de lípidos?"
+      ]
+    }
+  },
+  "medlineplus-creatinine": {
+    "phonetic": "cre-a-ti-NI-na",
+    "high": {
+      "whatIs": "Esta prueba mide la cantidad de creatinina, un desecho normal de la actividad muscular que los riñones filtran hacia el exterior. Un resultado por encima del rango impreso en el informe puede deberse a muchas causas.",
+      "questions": [
+        "¿Por qué mi nivel de creatinina está por encima del rango impreso en el informe?",
+        "¿Necesito análisis adicionales para evaluar la función de mis riñones?"
+      ]
+    },
+    "low": {
+      "whatIs": "Esta prueba mide la cantidad de creatinina en la sangre o la orina para seguir la capacidad de filtración de los riñones. Un resultado por debajo del rango impreso en el informe puede tener muchas causas diferentes.",
+      "questions": [
+        "¿Qué podría hacer que mi creatinina esté por debajo del rango impreso en el informe?",
+        "¿Este resultado necesita repetirse o compararse con la masa muscular?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Esta prueba mide la cantidad de creatinina, un desecho muscular filtrado de la sangre por los riñones. Un resultado dentro del rango impreso en el informe aún debe ser revisado por su médico con otros valores renales.",
+      "questions": [
+        "¿Cómo refleja este nivel de creatinina la función de mis riñones?",
+        "¿Necesito volver a revisar este valor periódicamente?"
+      ]
+    }
+  },
+  "medlineplus-alt": {
+    "phonetic": "a-e-le-te",
+    "high": {
+      "whatIs": "Esta prueba mide la cantidad de la enzima ALT en la sangre, una proteína presente principalmente en el hígado. Un resultado por encima del rango impreso en el informe puede deberse a muchas causas diferentes.",
+      "questions": [
+        "¿Por qué mi nivel de ALT está por encima del rango impreso en el informe?",
+        "¿Necesito otras pruebas de función hepática para revisarlo con mayor claridad?"
+      ]
+    },
+    "low": {
+      "whatIs": "Esta prueba mide la cantidad de la enzima ALT en la sangre, una enzima concentrada principalmente en las células del hígado. Un resultado por debajo del rango impreso en el informe puede deberse a muchos factores.",
+      "questions": [
+        "¿Qué significa para mí un nivel de ALT por debajo del rango impreso en el informe?",
+        "¿Necesito vigilar otros valores hepáticos?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Esta prueba mide la cantidad de la enzima ALT en la sangre, una enzima ubicada principalmente en el hígado. Un resultado dentro del rango impreso en el informe aún debe ser comparado por su médico con otras pruebas hepáticas.",
+      "questions": [
+        "¿Qué muestra este resultado de ALT cuando se observa junto con mis otros valores del hígado?",
+        "¿Con qué frecuencia debo volver a revisar la función hepática?"
+      ]
+    }
+  },
+  "medlineplus-ast": {
+    "phonetic": "a-e-se-te",
+    "high": {
+      "whatIs": "Esta prueba mide la cantidad de la enzima AST en la sangre, una enzima abundante en el hígado, el corazón y los músculos. Un resultado por encima del rango impreso en el informe puede deberse a muchas causas diferentes.",
+      "questions": [
+        "¿Por qué mi nivel de AST está por encima del rango impreso en el informe?",
+        "¿Este resultado debe revisarse junto con otros valores del hígado o de los músculos?"
+      ]
+    },
+    "low": {
+      "whatIs": "Esta prueba mide la cantidad de la enzima AST en la sangre, una enzima presente en el hígado, el corazón, los músculos y algunos otros tejidos. Un resultado por debajo del rango impreso en el informe puede tener muchas causas.",
+      "questions": [
+        "¿Hay algo que deba tener en cuenta sobre un nivel de AST por debajo del rango impreso en el informe?",
+        "¿Necesito volver a revisar este valor en la próxima consulta?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Esta prueba mide la cantidad de la enzima AST en la sangre, una enzima presente principalmente en el hígado, el corazón y los músculos. Un resultado dentro del rango impreso en el informe debe ser revisado por su médico con las pruebas relacionadas.",
+      "questions": [
+        "¿Qué indica este nivel de AST cuando se observa junto con la ALT y otras pruebas?",
+        "¿Necesito volver a revisar este valor periódicamente?"
+      ]
+    }
+  }
+}

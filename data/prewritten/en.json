@@ -1,0 +1,389 @@
+{
+  "medlineplus-potassium": {
+    "phonetic": "poh-TASS-ee-um",
+    "high": {
+      "whatIs": "This test measures the amount of potassium in your blood, an electrolyte that helps regulate fluids, muscles, and nerves. A result higher than the range printed on the report can have many different causes.",
+      "questions": [
+        "Why is my potassium level higher than the range printed on the report?",
+        "Do I need a repeat test or additional checks of my kidney function?"
+      ]
+    },
+    "low": {
+      "whatIs": "This test measures the amount of potassium in your blood, a substance that helps your heart, muscles, and nerves work steadily. A result lower than the range printed on the report can come from many causes.",
+      "questions": [
+        "What could cause my potassium level to be lower than the range printed on the report?",
+        "What signs should I watch for, or what follow-up tests do I need?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "This test measures the amount of potassium in your blood, an electrolyte that supports heart, muscle, and nerve function. A result within the range printed on the report still needs to be reviewed by your doctor alongside your health record.",
+      "questions": [
+        "What does this potassium result mean when viewed with my other values?",
+        "How often should I have my potassium level checked again?"
+      ]
+    }
+  },
+  "medlineplus-sodium": {
+    "phonetic": "SOH-dee-um",
+    "high": {
+      "whatIs": "This test measures the amount of sodium in your blood, an electrolyte that helps balance water, acids, and nerve activity. A result higher than the range printed on the report can have many causes.",
+      "questions": [
+        "Why is my sodium level higher than the range printed on the report?",
+        "Is this result related to my body's fluid levels or kidney function?"
+      ]
+    },
+    "low": {
+      "whatIs": "This test measures the amount of sodium in your blood, a mineral that helps the body keep fluid balance and support muscles. A result lower than the range printed on the report can have many different causes.",
+      "questions": [
+        "What causes could make my blood sodium lower than the range printed on the report?",
+        "Do I need additional tests to evaluate this result?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "This test measures the amount of sodium in your blood, an electrolyte that helps control fluid levels and nerve activity. A result within the range printed on the report needs to be reviewed by your doctor against your overall condition.",
+      "questions": [
+        "What does this sodium level show when combined with my other lab tests?",
+        "Is there anything I should keep in mind when monitoring this level in the future?"
+      ]
+    }
+  },
+  "medlineplus-glucose": {
+    "phonetic": "GLOO-kohs",
+    "high": {
+      "whatIs": "This test measures the amount of glucose sugar in your blood, the body's main source of energy from food. A result higher than the range printed on the report can have many different causes.",
+      "questions": [
+        "Why is my blood glucose higher than the range printed on the report?",
+        "Did whether I ate or fasted before the blood draw affect the result?",
+        "Do I need another blood glucose test to check this more clearly?"
+      ]
+    },
+    "low": {
+      "whatIs": "This test measures the amount of glucose sugar in your blood, the energy source that helps cells function. A result lower than the range printed on the report can happen for many reasons.",
+      "questions": [
+        "What could make my blood glucose lower than the range printed on the report?",
+        "What signs should I pay attention to, and do I need to recheck this level?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "This test measures the amount of glucose sugar in your blood, the main energy source for the body. A result within the range printed on the report still needs to be reviewed by your doctor along with the timing of your blood draw.",
+      "questions": [
+        "Does this blood glucose result fit my fasting or post-meal state?",
+        "When should I have my blood glucose checked again?"
+      ]
+    }
+  },
+  "medlineplus-calcium": {
+    "phonetic": "KAL-see-um",
+    "high": {
+      "whatIs": "This test measures the amount of calcium in your blood, a mineral needed for bones, teeth, heart, and nerves. A result higher than the range printed on the report can be linked to many causes.",
+      "questions": [
+        "Why is my calcium level higher than the range printed on the report?",
+        "Do I need additional checks for my thyroid, parathyroid glands, or kidneys?"
+      ]
+    },
+    "low": {
+      "whatIs": "This test measures the amount of calcium in your blood, a mineral that helps nerves, muscles, and the heart work. A result lower than the range printed on the report can have many different causes.",
+      "questions": [
+        "What causes could make my blood calcium lower than the range printed on the report?",
+        "Does my doctor recommend any other tests to learn more?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "This test measures the amount of calcium in your blood, an important mineral for bones, heart, muscles, and nerves. A result within the range printed on the report still needs to be evaluated by your doctor along with other values.",
+      "questions": [
+        "What does this calcium result mean for my bone and overall health?",
+        "Do I need to monitor any other values alongside calcium?"
+      ]
+    }
+  },
+  "medlineplus-hemoglobin": {
+    "phonetic": "HEE-moh-gloh-bin",
+    "high": {
+      "whatIs": "This test measures the amount of hemoglobin, an iron-rich protein in red blood cells that carries oxygen throughout the body. A result higher than the range printed on the report can have many causes.",
+      "questions": [
+        "Why is my hemoglobin level higher than the range printed on the report?",
+        "Do I need any additional blood tests to check this further?"
+      ]
+    },
+    "low": {
+      "whatIs": "This test measures the amount of hemoglobin in red blood cells, a substance that carries oxygen from the lungs to cells. A result lower than the range printed on the report can have many different causes.",
+      "questions": [
+        "What could cause my hemoglobin to be lower than the range printed on the report?",
+        "Does this result need further monitoring or follow-up testing?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "This test measures the amount of hemoglobin, a protein in red blood cells that delivers oxygen to cells. A result within the range printed on the report still needs to be reviewed by your doctor with your full blood count.",
+      "questions": [
+        "What does this hemoglobin level show when viewed with my other red blood cell indices?",
+        "Do I need to recheck this level periodically?"
+      ]
+    }
+  },
+  "medlineplus-platelets": {
+    "phonetic": "PLAYT-lits",
+    "high": {
+      "whatIs": "This test counts the number of platelets, tiny cells in the blood that help form blood clots to stop bleeding. A result higher than the range printed on the report can have many causes.",
+      "questions": [
+        "Why is my platelet count higher than the range printed on the report?",
+        "Do I need additional clotting tests or regular monitoring?"
+      ]
+    },
+    "low": {
+      "whatIs": "This test counts the number of platelets in the blood, the component that helps the body stop bleeding after an injury. A result lower than the range printed on the report can come from many causes.",
+      "questions": [
+        "What causes could make my platelet count lower than the range printed on the report?",
+        "What signs of bleeding or bruising should I watch for, and when should I follow up?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "This test counts the number of platelets, blood cells that play an important role in clotting. A result within the range printed on the report needs to be reviewed by your doctor alongside other blood values.",
+      "questions": [
+        "Does this platelet result fit my current health status?",
+        "Do I need an additional platelet function test?"
+      ]
+    }
+  },
+  "medlineplus-wbc": {
+    "phonetic": "wyte blud selz",
+    "high": {
+      "whatIs": "This test counts the total number of white blood cells, part of the immune system that helps the body fight infections. A result higher than the range printed on the report can have many different causes.",
+      "questions": [
+        "Why is my white blood cell count higher than the range printed on the report?",
+        "Do I need to look at each white blood cell type or do additional tests?"
+      ]
+    },
+    "low": {
+      "whatIs": "This test counts the total number of white blood cells in the blood, immune cells that help protect the body against illness. A result lower than the range printed on the report can have many causes.",
+      "questions": [
+        "What could make my white blood cell count lower than the range printed on the report?",
+        "What additional symptoms should I watch for, or when should I recheck?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "This test counts the total number of white blood cells, immune cells that help the body fight infection. A result within the range printed on the report still needs to be compared by your doctor with your symptoms and other values.",
+      "questions": [
+        "Do my detailed white blood cell components need further review?",
+        "What does this result mean for this health checkup?"
+      ]
+    }
+  },
+  "medlineplus-inr": {
+    "phonetic": "eye-en-ar",
+    "high": {
+      "whatIs": "This test measures how long it takes blood to clot and standardizes the result so doctors can compare it easily. A result higher than the range printed on the report can have many different causes.",
+      "questions": [
+        "Why is this clotting ratio higher than the range printed on the report?",
+        "Does this result raise bleeding risk, and what should I do next?"
+      ]
+    },
+    "low": {
+      "whatIs": "This test evaluates how fast the body's blood clots using a ratio standardized across laboratories. A result lower than the range printed on the report can have many causes.",
+      "questions": [
+        "What causes my clotting ratio to be lower than the range printed on the report?",
+        "Do I need to recheck this value in the near future?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "This test checks the body's blood clotting ability using a standardized ratio. A result within the range printed on the report needs to be evaluated by your doctor according to your monitoring goal.",
+      "questions": [
+        "Is this clotting level appropriate for my current situation?",
+        "How often do I need to repeat this test?"
+      ]
+    }
+  },
+  "medlineplus-magnesium": {
+    "phonetic": "mag-NEE-zee-um",
+    "high": {
+      "whatIs": "This test measures the amount of magnesium in your blood, an electrolyte that helps the heart, muscles, nerves, and bones work well. A result higher than the range printed on the report can have many causes.",
+      "questions": [
+        "Why is my blood magnesium higher than the range printed on the report?",
+        "Do I need additional checks of my kidney function or other electrolytes?"
+      ]
+    },
+    "low": {
+      "whatIs": "This test measures the amount of magnesium in your blood, a mineral that supports blood pressure, blood sugar, muscles, and nerves. A result lower than the range printed on the report can have many different causes.",
+      "questions": [
+        "What could make my magnesium level lower than the range printed on the report?",
+        "Do I need additional tests to monitor this level?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "This test measures the amount of magnesium in your blood, an electrolyte involved in heart, muscle, and nerve activity. A result within the range printed on the report still needs to be reviewed by your doctor with your other values.",
+      "questions": [
+        "What does this magnesium result show when viewed with other electrolytes?",
+        "Do I need to recheck this value at my next visit?"
+      ]
+    }
+  },
+  "medlineplus-phosphorus": {
+    "phonetic": "FOS-for-us",
+    "high": {
+      "whatIs": "This test measures the amount of phosphate containing the mineral phosphorus in your blood, which helps build strong bones and make energy. A result higher than the range printed on the report can have many causes.",
+      "questions": [
+        "Why is my phosphorus level higher than the range printed on the report?",
+        "Do I need additional tests for calcium, vitamin D, or kidney function?"
+      ]
+    },
+    "low": {
+      "whatIs": "This test measures the amount of phosphate in your blood, an electrolyte needed for bones, teeth, muscles, and nerves. A result lower than the range printed on the report can come from many causes.",
+      "questions": [
+        "What causes could make my phosphorus level lower than the range printed on the report?",
+        "Does my doctor need to check calcium or parathyroid hormone as well?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "This test measures the amount of phosphate containing phosphorus in your blood, a substance that helps the body make energy and protect bones. A result within the range printed on the report needs to be reviewed by your doctor with related values.",
+      "questions": [
+        "What does this phosphorus level mean when compared with my calcium?",
+        "Do I need to monitor any other tests?"
+      ]
+    }
+  },
+  "medlineplus-bicarbonate": {
+    "phonetic": "by-KAR-buh-nayt",
+    "high": {
+      "whatIs": "This test measures the amount of carbon dioxide gas in your blood, mainly as bicarbonate, which helps balance fluids and acids. A result higher than the range printed on the report can have many causes.",
+      "questions": [
+        "Why is my bicarbonate level higher than the range printed on the report?",
+        "Is this result related to breathing or acid balance in my body?"
+      ]
+    },
+    "low": {
+      "whatIs": "This test measures the amount of carbon dioxide in your blood as bicarbonate, an electrolyte that helps keep acid and base balance. A result lower than the range printed on the report can have many different causes.",
+      "questions": [
+        "What could make my bicarbonate level lower than the range printed on the report?",
+        "Do I need additional tests to evaluate my electrolyte balance?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "This test measures the amount of bicarbonate in your blood, an electrolyte that helps control fluid volume and acid balance. A result within the range printed on the report still needs to be reviewed by your doctor with your full record.",
+      "questions": [
+        "What does this bicarbonate level mean when viewed with other electrolytes?",
+        "Do I need to recheck this value in the future?"
+      ]
+    }
+  },
+  "medlineplus-cholesterol": {
+    "phonetic": "koh-LES-ter-ol",
+    "high": {
+      "whatIs": "This test measures the amount of cholesterol in your blood, a fat needed to make hormones and digest food. A result higher than the range printed on the report can have many different causes.",
+      "questions": [
+        "Why is my total cholesterol higher than the range printed on the report?",
+        "What are my component levels such as LDL and HDL?",
+        "How should I monitor heart risk and when should I retest?"
+      ]
+    },
+    "low": {
+      "whatIs": "This test measures the amount of cholesterol in your blood, a waxy substance found in the blood and every cell. A result lower than the range printed on the report can be related to many different factors.",
+      "questions": [
+        "What could make my cholesterol lower than the range printed on the report?",
+        "Does this result need further follow-up at future visits?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "This test measures the amount of cholesterol in your blood, a substance needed to make hormones and vitamin D. A result within the range printed on the report still needs to be reviewed by your doctor with your other blood lipid values.",
+      "questions": [
+        "Are my LDL and HDL components at appropriate levels?",
+        "How often should I repeat a blood lipid test?"
+      ]
+    }
+  },
+  "medlineplus-triglycerides": {
+    "phonetic": "try-GLIS-uh-rydz",
+    "high": {
+      "whatIs": "This test measures the amount of triglycerides, a type of fat that stores energy in the blood. A result higher than the range printed on the report can have many different causes.",
+      "questions": [
+        "Why is my triglyceride level higher than the range printed on the report?",
+        "Do I need additional checks for blood sugar, liver, kidneys, or thyroid?",
+        "When should I retest this blood lipid level?"
+      ]
+    },
+    "low": {
+      "whatIs": "This test measures the amount of triglycerides, a type of fat that supplies energy for muscles to work. A result lower than the range printed on the report can stem from many factors.",
+      "questions": [
+        "What causes could make my triglyceride level lower than the range printed on the report?",
+        "Is there anything to note about this result alongside my other tests?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "This test measures the amount of triglycerides in your blood, an energy reserve for the body. A result within the range printed on the report needs to be evaluated by your doctor alongside other heart-related values.",
+      "questions": [
+        "What does this triglyceride level mean when viewed with my cholesterol?",
+        "How often should I have routine blood lipid checks?"
+      ]
+    }
+  },
+  "medlineplus-creatinine": {
+    "phonetic": "kree-AT-uh-neen",
+    "high": {
+      "whatIs": "This test measures the amount of creatinine, a normal waste product from muscle activity that the kidneys filter out. A result higher than the range printed on the report can have many causes.",
+      "questions": [
+        "Why is my creatinine level higher than the range printed on the report?",
+        "Do I need additional tests to evaluate my kidney function?"
+      ]
+    },
+    "low": {
+      "whatIs": "This test measures the amount of creatinine in blood or urine to track how well the kidneys filter. A result lower than the range printed on the report can have many different causes.",
+      "questions": [
+        "What could make my creatinine lower than the range printed on the report?",
+        "Does this result need to be rechecked or compared with muscle mass?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "This test measures the amount of creatinine, a waste product from muscles filtered from the blood by the kidneys. A result within the range printed on the report still needs to be reviewed by your doctor with other kidney values.",
+      "questions": [
+        "How does this creatinine level reflect my kidney function?",
+        "Do I need to recheck this value periodically?"
+      ]
+    }
+  },
+  "medlineplus-alt": {
+    "phonetic": "ay-el-tee",
+    "high": {
+      "whatIs": "This test measures the amount of ALT enzyme in your blood, a protein found mainly in the liver. A result higher than the range printed on the report can come from many different causes.",
+      "questions": [
+        "Why is my ALT level higher than the range printed on the report?",
+        "Do I need any other liver function tests to check this more clearly?"
+      ]
+    },
+    "low": {
+      "whatIs": "This test measures the amount of ALT enzyme in your blood, an enzyme concentrated mainly in liver cells. A result lower than the range printed on the report can have many factors.",
+      "questions": [
+        "What does an ALT level lower than the range printed on the report mean for me?",
+        "Do I need to monitor any other liver values?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "This test measures the amount of ALT enzyme in your blood, an enzyme located mainly in the liver. A result within the range printed on the report still needs to be compared by your doctor with other liver tests.",
+      "questions": [
+        "What does this ALT result show when viewed with my other liver values?",
+        "How often should I recheck my liver function?"
+      ]
+    }
+  },
+  "medlineplus-ast": {
+    "phonetic": "ay-es-tee",
+    "high": {
+      "whatIs": "This test measures the amount of AST enzyme in your blood, an enzyme abundant in the liver, heart, and muscles. A result higher than the range printed on the report can have many different causes.",
+      "questions": [
+        "Why is my AST level higher than the range printed on the report?",
+        "Does this result need to be viewed alongside other liver or muscle values?"
+      ]
+    },
+    "low": {
+      "whatIs": "This test measures the amount of AST enzyme in your blood, an enzyme found in the liver, heart, muscles, and some other tissues. A result lower than the range printed on the report can have many causes.",
+      "questions": [
+        "Is there anything to note about an AST level lower than the range printed on the report?",
+        "Do I need to recheck this value at my next visit?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "This test measures the amount of AST enzyme in your blood, an enzyme present mainly in the liver, heart, and muscles. A result within the range printed on the report needs to be reviewed by your doctor with related tests.",
+      "questions": [
+        "What does this AST level show when viewed with ALT and other tests?",
+        "Do I need to recheck this value periodically?"
+      ]
+    }
+  }
+}

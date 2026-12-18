@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { z } from "zod";
 import type { PrewrittenEntry, SourceEntry } from "./build";
 import type { Direction } from "./direction";
+import type { Lang } from "../types";
 
 const SourceEntrySchema = z.object({
   sourceId: z.string().min(1),
@@ -31,7 +32,7 @@ const PrewrittenFileSchema = z.record(z.string().min(1), PrewrittenSourceSchema)
 const DIRECTIONS: readonly Direction[] = ["high", "low", "in_range"];
 
 let cachedSources: SourceEntry[] | null = null;
-let cachedPrewrittenVi: PrewrittenEntry[] | null = null;
+const cachedPrewritten = new Map<Lang, PrewrittenEntry[]>();
 
 function readJsonFile(relativePath: string): unknown {
   const fullPath = join(process.cwd(), relativePath);
@@ -46,11 +47,12 @@ export function loadSources(): SourceEntry[] {
   return cachedSources;
 }
 
-/** Loads, validates, and flattens `data/prewritten/vi.json` once per process. Throws if missing or invalid. */
-export function flattenPrewritten(): PrewrittenEntry[] {
-  if (cachedPrewrittenVi) return cachedPrewrittenVi;
+/** Loads, validates, and flattens `data/prewritten/<lang>.json` once per process and language. Throws if missing or invalid. */
+export function flattenPrewritten(lang: Lang = "vi"): PrewrittenEntry[] {
+  const cached = cachedPrewritten.get(lang);
+  if (cached) return cached;
   const parsed = PrewrittenFileSchema.parse(
-    readJsonFile("data/prewritten/vi.json"),
+    readJsonFile(`data/prewritten/${lang}.json`),
   );
   const entries: PrewrittenEntry[] = [];
   for (const [sourceId, block] of Object.entries(parsed)) {
@@ -64,6 +66,6 @@ export function flattenPrewritten(): PrewrittenEntry[] {
       });
     }
   }
-  cachedPrewrittenVi = entries;
-  return cachedPrewrittenVi;
+  cachedPrewritten.set(lang, entries);
+  return entries;
 }
