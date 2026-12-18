@@ -1,0 +1,72 @@
+{
+  "kind": "report",
+  "items": [
+    {
+      "name": "白血球",
+      "value": "6.2",
+      "unit": "10^3/uL",
+      "refRange": "3.5 - 9.0",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 1,
+      "box": [
+        0.055,
+        0.554,
+        0.854,
+        0.063
+      ]
+    },
+    {
+      "name": "赤血球",
+      "value": "4.65",
+      "unit": "10^6/uL",
+      "refRange": "4.10 - 5.30",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 1,
+      "box": [
+        0.055,
+        0.638,
+        0.854,
+        0.063
+      ]
+    },
+    {
+      "name": "ヘモグロビン",
+      "value": "14.5",
+      "unit": "g/dL",
+      "refRange": "13.0 - 17.0",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 1,
+      "box": [
+        0.055,
+        0.723,
+        0.854,
+        0.063
+      ]
+    },
+    {
+      "name": "血小板",
+      "value": "235",
+      "unit": "10^3/uL",
+      "refRange": "150 - 350",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 1,
+      "box": [
+        0.055,
+        0.808,
+        0.854,
+        0.063
+      ]
+    }
+  ],
+  "conclusion": "",
+  "model": "gemini-3.5-flash-lite",
+  "recordedAt": "2026-12-18"
+}

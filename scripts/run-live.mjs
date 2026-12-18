@@ -4,7 +4,7 @@
 import fs from "node:fs";
 
 const base = process.argv[2]?.startsWith("http") ? process.argv[2] : "http://localhost:3100";
-const ids = process.argv.slice(2).filter((a) => /^vi-\d+$/.test(a));
+const ids = process.argv.slice(2).filter((a) => /^(vi|en|ja)-\d+$/.test(a));
 const all = fs.readdirSync("fixtures").filter((f) => f.endsWith(".png")).map((f) => f.slice(0, -4));
 // Nhãn ghi sẵn lấy từ biến này: đặt cùng giá trị cho cả máy chủ dev và script, không đoán.
 const model = process.env.GEMINI_MODEL_READER;
@@ -23,7 +23,7 @@ for (const id of ids.length ? ids : all) {
     res = await fetch(`${base}/api/v1/read`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ lang: "vi", image: { mime: "image/png", base64 } }),
+      body: JSON.stringify({ lang: id.slice(0, 2), image: { mime: "image/png", base64 } }),
     });
     body = await res.json().catch(() => null);
     if (res.ok || ![502, 504].includes(res.status)) break;

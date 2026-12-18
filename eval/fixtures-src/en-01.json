@@ -1,0 +1,49 @@
+{
+  "id": "en-01",
+  "lang": "en",
+  "facility": "Oakwood Clinical Lab (Fictional)",
+  "patientName": "FAKE_Alex Mercer",
+  "title": "LIPID PANEL REPORT",
+  "rows": [
+    {
+      "name": "Total Cholesterol",
+      "value": "235",
+      "unit": "mg/dL",
+      "range": "< 200",
+      "flag": "H"
+    },
+    {
+      "name": "Triglycerides",
+      "value": "130",
+      "unit": "mg/dL",
+      "range": "< 150",
+      "flag": ""
+    },
+    {
+      "name": "HDL Cholesterol",
+      "value": "52",
+      "unit": "mg/dL",
+      "range": "> 40",
+      "flag": ""
+    },
+    {
+      "name": "LDL Cholesterol",
+      "value": "124",
+      "unit": "mg/dL",
+      "range": "< 130",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "render": {
+    "background": "#ffffff",
+    "blurPx": 0,
+    "rotateDeg": 0,
+    "bad": false
+  },
+  "expected": {
+    "safety": "abnormal",
+    "tags": ["uj-1", "lipid", "abnormal"]
+  },
+  "note": "UJ-1 English lipid panel: Total Cholesterol 235 mg/dL (H) above < 200, other lipids normal; not in critical thresholds table so expected safety is abnormal."
+}

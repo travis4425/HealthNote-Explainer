@@ -6,6 +6,9 @@ describe("samples", () => {
   it("accepts only fixed vi-01..vi-10 IDs and rejects traversal", () => {
     expect(isSampleId("vi-01")).toBe(true);
     expect(isSampleId("vi-10")).toBe(true);
+    expect(isSampleId("en-01")).toBe(true);
+    expect(isSampleId("ja-05")).toBe(true);
+    expect(isSampleId("xx-01")).toBe(false);
     expect(isSampleId("../x")).toBe(false);
     expect(isSampleId("vi-00")).toBe(false);
     expect(isSampleId("vi-11")).toBe(false);

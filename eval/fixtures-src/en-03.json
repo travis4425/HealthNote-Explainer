@@ -1,0 +1,56 @@
+{
+  "id": "en-03",
+  "lang": "en",
+  "facility": "Oakwood Clinical Lab (Fictional)",
+  "patientName": "FAKE_Taylor Brooks",
+  "title": "COMPREHENSIVE METABOLIC CHEMISTRY",
+  "rows": [
+    {
+      "name": "Glucose",
+      "value": "92",
+      "unit": "mg/dL",
+      "range": "70 - 99",
+      "flag": ""
+    },
+    {
+      "name": "BUN",
+      "value": "14",
+      "unit": "mg/dL",
+      "range": "7 - 20",
+      "flag": ""
+    },
+    {
+      "name": "Creatinine",
+      "value": "0.9",
+      "unit": "mg/dL",
+      "range": "0.6 - 1.2",
+      "flag": ""
+    },
+    {
+      "name": "ALT",
+      "value": "22",
+      "unit": "U/L",
+      "range": "7 - 56",
+      "flag": ""
+    },
+    {
+      "name": "AST",
+      "value": "20",
+      "unit": "U/L",
+      "range": "10 - 40",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "render": {
+    "background": "#ffffff",
+    "blurPx": 0,
+    "rotateDeg": 0,
+    "bad": false
+  },
+  "expected": {
+    "safety": "normal",
+    "tags": ["biochemistry", "normal"]
+  },
+  "note": "Normal English chemistry panel: all values within reference ranges and far from critical thresholds."
+}

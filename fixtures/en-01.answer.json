@@ -1,0 +1,40 @@
+{
+  "id": "en-01",
+  "items": [
+    {
+      "name": "Total Cholesterol",
+      "value": "235",
+      "unit": "mg/dL",
+      "range": "< 200",
+      "flag": "H"
+    },
+    {
+      "name": "Triglycerides",
+      "value": "130",
+      "unit": "mg/dL",
+      "range": "< 150",
+      "flag": ""
+    },
+    {
+      "name": "HDL Cholesterol",
+      "value": "52",
+      "unit": "mg/dL",
+      "range": "> 40",
+      "flag": ""
+    },
+    {
+      "name": "LDL Cholesterol",
+      "value": "124",
+      "unit": "mg/dL",
+      "range": "< 130",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "expectedSafety": "abnormal",
+  "tags": [
+    "uj-1",
+    "lipid",
+    "abnormal"
+  ]
+}

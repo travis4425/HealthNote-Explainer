@@ -1,0 +1,43 @@
+{
+  "id": "ja-04",
+  "items": [
+    {
+      "name": "血糖値",
+      "value": "95",
+      "unit": "mg/dL",
+      "range": "70 - 109",
+      "flag": ""
+    },
+    {
+      "name": "総コレステロール",
+      "value": "190",
+      "unit": "mg/dL",
+      "range": "140 - 199",
+      "flag": ""
+    },
+    {
+      "name": "中性脂肪",
+      "value": "165",
+      "unit": "mg/dL",
+      "range": "30 - 149",
+      "flag": "H"
+    },
+    {
+      "name": "HDLコレステロール",
+      "value": "52",
+      "unit": "mg/dL",
+      "range": "40 - 90",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "expectedSafety": "abnormal",
+  "tags": [
+    "biochemistry",
+    "lipid",
+    "abnormal",
+    "bad-image",
+    "blur",
+    "rotated"
+  ]
+}

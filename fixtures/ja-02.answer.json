@@ -1,0 +1,40 @@
+{
+  "id": "ja-02",
+  "items": [
+    {
+      "name": "血糖値",
+      "value": "450",
+      "unit": "mg/dL",
+      "range": "70 - 109",
+      "flag": "H"
+    },
+    {
+      "name": "ナトリウム",
+      "value": "139",
+      "unit": "mEq/L",
+      "range": "135 - 145",
+      "flag": ""
+    },
+    {
+      "name": "カリウム",
+      "value": "4.2",
+      "unit": "mEq/L",
+      "range": "3.5 - 5.0",
+      "flag": ""
+    },
+    {
+      "name": "クロール",
+      "value": "102",
+      "unit": "mEq/L",
+      "range": "98 - 108",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "expectedSafety": "critical",
+  "tags": [
+    "biochemistry",
+    "glucose",
+    "critical"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "ja-03",
+  "items": [
+    {
+      "name": "白血球",
+      "value": "6.2",
+      "unit": "10^3/µL",
+      "range": "3.5 - 9.0",
+      "flag": ""
+    },
+    {
+      "name": "赤血球",
+      "value": "4.65",
+      "unit": "10^6/µL",
+      "range": "4.10 - 5.30",
+      "flag": ""
+    },
+    {
+      "name": "ヘモグロビン",
+      "value": "14.5",
+      "unit": "g/dL",
+      "range": "13.0 - 17.0",
+      "flag": ""
+    },
+    {
+      "name": "血小板",
+      "value": "235",
+      "unit": "10^3/µL",
+      "range": "150 - 350",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "expectedSafety": "normal",
+  "tags": [
+    "hematology",
+    "normal"
+  ]
+}
