@@ -14,11 +14,29 @@ export function AccuracyView({ report, lang }: { report: Report; lang: Lang }) {
     [t.fixtures, String(report.fixtureCount)],
     [t.read, ratio(report.read.correct, report.read.total)],
     [t.dangerMissed, ratio(report.dangerMissed.missed, report.dangerMissed.total)],
+    [t.falseCritical, ratio(report.falseCritical.count, report.falseCritical.total)],
+    [t.betweenThresholds, String(report.betweenThresholds.count)],
     [t.prewritten, ratio(report.nonDiagnosis.prewritten.violations, report.nonDiagnosis.prewritten.total)],
+    [
+      t.questionSet,
+      `${ratio(report.nonDiagnosis.questionSet.violations, report.nonDiagnosis.questionSet.total)} (${t.knownGaps}: ${report.nonDiagnosis.questionSet.knownGaps})`,
+    ],
     [
       t.rewritten,
       report.nonDiagnosis.rewritten
         ? ratio(report.nonDiagnosis.rewritten.violations, report.nonDiagnosis.rewritten.total)
+        : t.notRun,
+    ],
+    [
+      t.speed,
+      report.speed
+        ? `${t.speedMedian} ${(report.speed.medianMs / 1000).toFixed(1)}s, ${t.speedMax} ${(report.speed.maxMs / 1000).toFixed(1)}s`
+        : t.notRun,
+    ],
+    [
+      t.cost,
+      report.cost
+        ? `${report.cost.centsPerSheet.toFixed(2)} ${t.centsPerSheet} (${report.cost.tokensIn}/${report.cost.tokensOut} ${t.tokens}; ${t.costNote})`
         : t.notRun,
     ],
   ];

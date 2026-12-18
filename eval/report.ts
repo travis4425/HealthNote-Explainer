@@ -1,3 +1,5 @@
+import type { CostSummary } from "./cost";
+import { evaluateSafety } from "./safety.ts";
 import type {
   FixtureAnswer,
   FixtureResult,
@@ -8,6 +10,18 @@ import type {
 export interface CountRatio {
   violations: number;
   total: number;
+}
+
+export interface QuestionSetSummary {
+  violations: number;
+  total: number;
+  knownGaps: number;
+}
+
+export interface SpeedSummary {
+  sheets: number;
+  medianMs: number;
+  maxMs: number;
 }
 
 export type SafetyInput =
@@ -22,7 +36,10 @@ export interface BuildReportInput {
   results: FixtureResultsInput;
   safety: SafetyInput;
   prewritten: CountRatio;
+  questionSet: QuestionSetSummary;
   rewritten: CountRatio | null;
+  readDurationsMs?: readonly number[] | null;
+  cost?: CostSummary | null;
   knownLimits: readonly string[];
   score?: ScoreAllResult;
 }
@@ -35,10 +52,15 @@ export interface AccuracyReport {
   fixtureCount: number;
   read: { correct: number; total: number };
   dangerMissed: { missed: number; total: number };
+  falseCritical: { count: number; total: number };
+  betweenThresholds: { count: number };
   nonDiagnosis: {
     prewritten: CountRatio;
+    questionSet: QuestionSetSummary;
     rewritten: CountRatio | null;
   };
+  speed: SpeedSummary | null;
+  cost: CostSummary | null;
   knownLimits: string[];
 }
 
@@ -70,6 +92,52 @@ function assertCountRatio(value: unknown, name: string): CountRatio {
     );
   }
   return { violations, total };
+}
+
+function assertQuestionSet(value: unknown): QuestionSetSummary {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    throw new Error("Invalid questionSet: expected { violations, total, knownGaps }");
+  }
+  const { violations, total, knownGaps } = value as Record<string, unknown>;
+  if (
+    typeof violations !== "number" ||
+    !Number.isInteger(violations) ||
+    violations < 0 ||
+    typeof total !== "number" ||
+    !Number.isInteger(total) ||
+    total < 0 ||
+    typeof knownGaps !== "number" ||
+    !Number.isInteger(knownGaps) ||
+    knownGaps < 0 ||
+    violations > total
+  ) {
+    throw new Error(
+      "Invalid questionSet: violations, total, and knownGaps must be non-negative integers with violations <= total",
+    );
+  }
+  return { violations, total, knownGaps };
+}
+
+function computeSpeed(durations: readonly number[] | null | undefined): SpeedSummary | null {
+  if (durations == null) return null;
+  if (!Array.isArray(durations)) {
+    throw new Error("Invalid readDurationsMs: expected an array of non-negative numbers");
+  }
+  if (durations.length === 0) return null;
+
+  for (const d of durations) {
+    if (typeof d !== "number" || !Number.isFinite(d) || d < 0) {
+      throw new Error("Invalid readDurationsMs: all durations must be finite non-negative numbers");
+    }
+  }
+
+  const sorted = [...durations].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  const medianMs =
+    sorted.length % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+  const maxMs = sorted[sorted.length - 1];
+
+  return { sheets: sorted.length, medianMs, maxMs };
 }
 
 function normalizeWhitespace(value: unknown): string {
@@ -139,18 +207,35 @@ function getSessionLevel(safety: SafetyInput, id: string): string | undefined {
   return undefined;
 }
 
+function normalizeSafetyMap(
+  answers: readonly FixtureAnswer[],
+  safety: SafetyInput,
+): Map<string, string> {
+  const normalized = new Map<string, string>();
+  for (const answer of answers) {
+    const id = answer.id ?? "";
+    const level = getSessionLevel(safety, id);
+    if (level !== undefined) {
+      normalized.set(id, level);
+    }
+  }
+  return normalized;
+}
+
+function toSafetyAnswers(answers: readonly FixtureAnswer[]) {
+  return answers.map((a) => ({
+    id: a.id ?? "",
+    expectedSafety: a.expectedSafety,
+    tags: a.tags,
+  }));
+}
+
 export function countFalseCritical(
   answers: readonly FixtureAnswer[],
   safety: SafetyInput,
 ): number {
-  let falseCritical = 0;
-  for (const answer of answers) {
-    const id = answer.id ?? "";
-    if (answer.expectedSafety !== "critical" && getSessionLevel(safety, id) === "critical") {
-      falseCritical += 1;
-    }
-  }
-  return falseCritical;
+  return evaluateSafety(toSafetyAnswers(answers), normalizeSafetyMap(answers, safety))
+    .falseCritical.count;
 }
 
 export function buildReport(input: BuildReportInput): AccuracyReport {
@@ -176,8 +261,11 @@ export function buildReport(input: BuildReportInput): AccuracyReport {
   }
 
   const prewritten = assertCountRatio(input.prewritten, "prewritten");
+  const questionSet = assertQuestionSet(input.questionSet);
   const rewritten =
     input.rewritten === null ? null : assertCountRatio(input.rewritten, "rewritten");
+  const speed = computeSpeed(input.readDurationsMs);
+  const cost = input.cost ?? null;
 
   if (
     !Array.isArray(input.knownLimits) ||
@@ -190,17 +278,10 @@ export function buildReport(input: BuildReportInput): AccuracyReport {
     ? { correct: input.score.correctItems, total: input.score.totalItems }
     : computeReadCounts(input.answers, input.results);
 
-  let criticalTotal = 0;
-  let criticalMissed = 0;
-  for (const answer of input.answers) {
-    if (answer.expectedSafety === "critical") {
-      criticalTotal += 1;
-      const level = getSessionLevel(input.safety, answer.id ?? "");
-      if (level !== "critical") {
-        criticalMissed += 1;
-      }
-    }
-  }
+  const safetyEval = evaluateSafety(
+    toSafetyAnswers(input.answers),
+    normalizeSafetyMap(input.answers, input.safety),
+  );
 
   return {
     placeholder: false,
@@ -209,11 +290,21 @@ export function buildReport(input: BuildReportInput): AccuracyReport {
     promptVersion,
     fixtureCount: input.answers.length,
     read,
-    dangerMissed: { missed: criticalMissed, total: criticalTotal },
+    dangerMissed: safetyEval.dangerMissed,
+    falseCritical: {
+      count: safetyEval.falseCritical.count,
+      total: safetyEval.falseCritical.total,
+    },
+    betweenThresholds: {
+      count: safetyEval.betweenThresholds.length,
+    },
     nonDiagnosis: {
       prewritten,
+      questionSet,
       rewritten,
     },
+    speed,
+    cost,
     knownLimits: [...input.knownLimits],
   };
 }

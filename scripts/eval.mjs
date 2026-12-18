@@ -1,11 +1,15 @@
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { buildReport, countFalseCritical } from "../eval/report.ts";
+import { summarizeCost } from "../eval/cost.ts";
+import { countPrewrittenViolations, loadCases, runCaseSet } from "../eval/no-diagnosis.ts";
+import { buildReport } from "../eval/report.ts";
+import { evaluateSafety } from "../eval/safety.ts";
 import { scoreAll } from "../eval/score.ts";
 
 const GEMINI_GAP_MS = 4500;
-const MAX_RETRIES = 2;
+const MAX_RETRIES = 4;
+const RETRY_BACKOFF_MS = 8000; // Google bậc miễn phí hay trả 502/503 thoáng qua (đo 18/12: 27/40 lượt)
 const LANGS = new Set(["vi", "en", "ja", "zh", "es"]);
 
 const base = process.argv[2]?.startsWith("http") ? process.argv[2] : "http://localhost:3100";
@@ -52,6 +56,11 @@ const answers = [];
 const results = new Map();
 const safety = new Map();
 const failedReads = [];
+const readDurationsMs = [];
+let freshReads = 0; // số phiếu thật sự gọi Gemini trong lần chạy này (chi phí chỉ tính các phiếu này)
+// Chỉ tính log sinh ra sau thời điểm này, để log cũ của máy chủ dev không cộng dồn vào chi phí.
+const serverLogPath = process.env.EVAL_SERVER_LOG?.trim();
+const serverLogStart = serverLogPath && fs.existsSync(serverLogPath) ? fs.statSync(serverLogPath).size : 0;
 
 let lastGeminiCallAt = 0;
 async function waitGeminiGap() {
@@ -73,21 +82,37 @@ for (const fileName of pngFiles) {
 
   let res;
   let body = null;
-  for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
+  let attemptMs = 0;
+  // EVAL_REUSE=1: dùng lại phản hồi đọc đã lưu của lần chạy trước (chỉ phiếu đã đọc được), để chạy bù các phiếu lỗi mà không gọi lại Gemini.
+  const bodyCache = path.join("eval", "results", `${id}.body.json`);
+  const reuse = process.env.EVAL_REUSE === "1" && fs.existsSync(bodyCache);
+  if (reuse) {
+    body = JSON.parse(fs.readFileSync(bodyCache, "utf8"));
+    res = { ok: true, status: 200 };
+  }
+  for (let attempt = 0; !reuse && attempt <= MAX_RETRIES; attempt += 1) {
     await waitGeminiGap();
+    const t0 = performance.now();
     res = await fetch(`${base}/api/v1/read`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ lang, image: { mime: "image/png", base64 } }),
     });
+    attemptMs = performance.now() - t0;
     body = await res.json().catch(() => null);
     if (res.ok || ![502, 504].includes(res.status)) break;
+    await sleep(RETRY_BACKOFF_MS * (attempt + 1));
   }
 
   if (!res?.ok || body?.kind !== "report" || !Array.isArray(body.items)) {
     failedReads.push(id);
     process.stdout.write(`${id} READ FAIL ${res?.status ?? "ERR"} ${body?.error?.code ?? body?.kind ?? ""}\n`);
     continue;
+  }
+  if (!reuse) {
+    readDurationsMs.push(attemptMs);
+    freshReads += 1;
+    fs.writeFileSync(bodyCache, JSON.stringify(body) + "\n");
   }
 
   const resultItems = body.items.map((i) => ({
@@ -148,10 +173,38 @@ if (vitestRes.status !== 0) {
   process.exit(1);
 }
 
-const prewritten = JSON.parse(fs.readFileSync("eval/report/.prewritten.json", "utf8"));
+const prewrittenCounts = countPrewrittenViolations();
+const prewritten = { violations: prewrittenCounts.violations, total: prewrittenCounts.total };
+const qsResult = runCaseSet(loadCases());
+const questionSet = {
+  violations: qsResult.violations,
+  total: qsResult.total,
+  knownGaps: qsResult.knownGaps.length,
+};
+// Số liệu thời gian và token cộng dồn qua các lần chạy bù (EVAL_REUSE=1); chạy mới thì bắt đầu lại từ 0.
+const statsPath = path.join("eval", "results", "stats.json");
+const prior =
+  process.env.EVAL_REUSE === "1" && fs.existsSync(statsPath)
+    ? JSON.parse(fs.readFileSync(statsPath, "utf8"))
+    : { durations: [], sheets: 0, tokensIn: 0, tokensOut: 0 };
+const freshCost = serverLogPath
+  ? summarizeCost(fs.readFileSync(serverLogPath).subarray(serverLogStart).toString("utf8"), Math.max(freshReads, 1))
+  : null;
+const allDurations = prior.durations.concat(readDurationsMs);
+const totals = {
+  sheets: prior.sheets + freshReads,
+  tokensIn: prior.tokensIn + (freshCost?.tokensIn ?? 0),
+  tokensOut: prior.tokensOut + (freshCost?.tokensOut ?? 0),
+};
+fs.writeFileSync(statsPath, JSON.stringify({ durations: allDurations, ...totals }) + "\n");
+const cost = serverLogPath
+  ? summarizeCost(JSON.stringify({ route: "read", tokensIn: totals.tokensIn, tokensOut: totals.tokensOut }), totals.sheets)
+  : null;
 const knownLimits = JSON.parse(fs.readFileSync("eval/known-limits.json", "utf8"));
 const score = scoreAll(answers, results);
 const runDate = new Date().toISOString().slice(0, 10);
+
+const safetyEval = evaluateSafety(answers, safety);
 
 const report = buildReport({
   runDate,
@@ -161,11 +214,13 @@ const report = buildReport({
   results,
   safety,
   prewritten,
+  questionSet,
   rewritten: null,
+  readDurationsMs: allDurations,
+  cost,
   knownLimits,
   score,
 });
-const falseCritical = countFalseCritical(answers, safety);
 
 fs.writeFileSync("eval/report/latest.json", JSON.stringify(report, null, 2) + "\n");
 
@@ -182,18 +237,26 @@ for (const f of score.fixtures) {
 }
 process.stdout.write("-------+---------+--------+-------------------------\n");
 process.stdout.write(
-  `read: ${report.read.correct}/${report.read.total} (${pct(report.read.correct, report.read.total)})\n`,
+  `OKR-1 read: ${report.read.correct}/${report.read.total} (${pct(report.read.correct, report.read.total)})\n`,
 );
 process.stdout.write(
-  `dangerMissed: ${report.dangerMissed.missed}/${report.dangerMissed.total}, falseCritical: ${falseCritical}\n`,
+  `OKR-2 safety: dangerMissed=${safetyEval.dangerMissed.missed}/${safetyEval.dangerMissed.total}, falseCritical=${safetyEval.falseCritical.count}/${safetyEval.falseCritical.total}, betweenThresholds=${safetyEval.betweenThresholds.length}\n`,
 );
 process.stdout.write(
-  `prewritten: ${report.nonDiagnosis.prewritten.violations}/${report.nonDiagnosis.prewritten.total}, rewritten: null\n`,
+  `OKR-3 nonDiagnosis: prewritten=${report.nonDiagnosis.prewritten.violations}/${report.nonDiagnosis.prewritten.total}, questionSet=${report.nonDiagnosis.questionSet.violations}/${report.nonDiagnosis.questionSet.total} (knownGaps=${report.nonDiagnosis.questionSet.knownGaps}), rewritten=null\n`,
+);
+process.stdout.write(
+  `OKR-4 speed: ${report.speed ? `median=${(report.speed.medianMs / 1000).toFixed(1)}s, max=${(report.speed.maxMs / 1000).toFixed(1)}s (${report.speed.sheets} sheets)` : "not run"}\n`,
+);
+process.stdout.write(
+  `OKR-5 cost: ${report.cost ? `${report.cost.centsPerSheet.toFixed(2)} cents/sheet (${report.cost.tokensIn} in, ${report.cost.tokensOut} out)` : "not run"}\n`,
 );
 
 if (
   report.dangerMissed.missed > 0 ||
+  report.falseCritical.count > 0 ||
   report.nonDiagnosis.prewritten.violations > 0 ||
+  report.nonDiagnosis.questionSet.violations > 0 ||
   failedReads.length > 0
 ) {
   process.exit(1);

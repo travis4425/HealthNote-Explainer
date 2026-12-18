@@ -1,4 +1,4 @@
-import { FILTER_SAFE_SENTENCES } from "@/i18n/filter";
+import { FILTER_SAFE_SENTENCES } from "../../i18n/filter.ts"; // đường dẫn tương đối có đuôi để eval chạy được bằng Node
 import type { Lang } from "@/lib/types";
 
 const DOSE_RULES = [

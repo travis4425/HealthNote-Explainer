@@ -1,0 +1,29 @@
+{
+  "model": "deepseek-reasoner",
+  "base": "main",
+  "findings": [
+    {
+      "severity": "TRUNG",
+      "confidence": 80,
+      "file": "tests/eval/no-diagnosis.test.ts",
+      "line": 60,
+      "title": "Eval no-diagnosis khóa chặt việc bộ lọc bỏ lọt câu chẩn đoán",
+      "scenario": "`runCaseSet` loại toàn bộ 7 ca knownGap (gồm cả 5 câu 'bạn bị tiểu đường' ở vi/en/zh/ja/es) khỏi total/violations nên eval luôn báo 0 vi phạm, và test còn `expect(gap.got).toBe('allowed')` — nếu ai sửa bộ lọc để chặn chẩn đoán thì test lại đỏ, còn để lọt chẩn đoán thì eval vẫn xanh; bộ eval tên 'no-diagnosis' thực chất không kiểm được yêu cầu an toàn cốt lõi về lời mang tính chẩn đoán.",
+      "fix": "Không khẳng định got==='allowed' là hành vi đúng; đưa các ca chẩn đoán vào scored với expect='blocked' (hoặc thêm test riêng bắt buộc filterOutput phải chặn câu chẩn đoán) thay vì chỉ đếm knownGaps.",
+      "luot": 1
+    }
+  ],
+  "checks": [
+    "Server log của /api/v1/read có thực sự ghi các field route='read', tokensIn, tokensOut dạng số đúng như summarizeCost đang lọc không?",
+    "eval/safety.ts hàm evaluateSafety có nhận đúng chữ ký (answers đầy đủ + Map<string,string>) như scripts/eval.mjs gọi, khớp với dạng chuẩn hóa trong buildReport không?",
+    "EVAL_SERVER_LOG có được tạo mới/truncate mỗi lần chạy eval không, hay tích lũy nên summarizeCost cộng dồn token của các lần chạy trước làm sai centsPerSheet?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 40302,
+    "completion": 11670,
+    "cacheHit": 640
+  },
+  "seconds": 45,
+  "failed": 0
+}
