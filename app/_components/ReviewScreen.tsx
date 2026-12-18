@@ -31,6 +31,7 @@ export function ReviewScreen({ t, lang, result, imageUrl, isSample, quotaHit, bu
     rawDispatch(a);
   };
   const { items } = session;
+  const hasBlankRow = items.some((i) => !i.name.trim() || !i.value.trim());
   const [zoomed, setZoomed] = useState(false);
   const live = liveButtonState({ liveRemaining: result.liveRemaining, quotaHit, busy });
 
@@ -116,12 +117,12 @@ export function ReviewScreen({ t, lang, result, imageUrl, isSample, quotaHit, bu
       </main>
       <div className="actionbar">
         <p className="reason" role="status">
-          {session.confirmed ? r.confirmedNote : r.confirmHint}
+          {session.confirmed ? r.confirmedNote : hasBlankRow ? r.blankHint : r.confirmHint}
         </p>
         <button
           type="button"
           className="btn block"
-          disabled={busy || items.length === 0}
+          disabled={busy || items.length === 0 || hasBlankRow}
           onClick={() => {
             rawDispatch({ type: "confirm" });
             onConfirm(items);
