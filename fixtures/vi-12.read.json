@@ -1,0 +1,72 @@
+{
+  "kind": "report",
+  "items": [
+    {
+      "name": "Creatinin",
+      "value": "128",
+      "unit": "umol/L",
+      "refRange": "62-106",
+      "flag": "H",
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.95,
+      "box": [
+        0.06,
+        0.58,
+        0.9,
+        0.05
+      ]
+    },
+    {
+      "name": "Ure",
+      "value": "7,9",
+      "unit": "mmol/L",
+      "refRange": "2,5-7,5",
+      "flag": "H",
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.95,
+      "box": [
+        0.06,
+        0.65,
+        0.9,
+        0.05
+      ]
+    },
+    {
+      "name": "ALT",
+      "value": "28",
+      "unit": "U/L",
+      "refRange": "< 40",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.95,
+      "box": [
+        0.06,
+        0.72,
+        0.9,
+        0.05
+      ]
+    },
+    {
+      "name": "AST",
+      "value": "24",
+      "unit": "U/L",
+      "refRange": "< 40",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.95,
+      "box": [
+        0.06,
+        0.79,
+        0.9,
+        0.05
+      ]
+    }
+  ],
+  "conclusion": "",
+  "model": "gemini-3.5-flash-lite",
+  "recordedAt": "2026-12-18"
+}

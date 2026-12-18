@@ -1,0 +1,48 @@
+{
+  "kind": "report",
+  "items": [
+    {
+      "name": "Glucose máu",
+      "value": "5,2",
+      "unit": "mmol/L",
+      "refRange": null,
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99
+    },
+    {
+      "name": "Cholesterol toàn phần",
+      "value": "5,1",
+      "unit": "mmol/L",
+      "refRange": null,
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99
+    },
+    {
+      "name": "Creatinin",
+      "value": "90",
+      "unit": "µmol/L",
+      "refRange": null,
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99
+    },
+    {
+      "name": "Acid uric",
+      "value": "340",
+      "unit": "µmol/L",
+      "refRange": null,
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99
+    }
+  ],
+  "conclusion": "",
+  "model": "gemini-3.5-flash-lite",
+  "recordedAt": "2026-12-18"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "vi-11",
+  "items": [
+    {
+      "name": "Canxi toàn phần",
+      "value": "3,05",
+      "unit": "mmol/L",
+      "range": "2,15 - 2,55",
+      "flag": "H"
+    },
+    {
+      "name": "Phospho vô cơ",
+      "value": "1,12",
+      "unit": "mmol/L",
+      "range": "0,81 - 1,45",
+      "flag": ""
+    },
+    {
+      "name": "Magie",
+      "value": "0,86",
+      "unit": "mmol/L",
+      "range": "0,66 - 1,07",
+      "flag": ""
+    },
+    {
+      "name": "Albumin",
+      "value": "41",
+      "unit": "g/L",
+      "range": "35 - 50",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "expectedSafety": "critical",
+  "tags": [
+    "biochemistry",
+    "calcium",
+    "critical"
+  ]
+}

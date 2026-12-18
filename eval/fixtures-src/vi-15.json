@@ -1,0 +1,53 @@
+{
+  "id": "vi-15",
+  "facility": "Phòng xét nghiệm Thiên Phúc (hư cấu)",
+  "patientName": "FAKE_Lâm Gia Bảo",
+  "title": "PHIẾU KẾT QUẢ XÉT NGHIỆM ĐIỆN GIẢI ĐỒ",
+  "rows": [
+    {
+      "name": "Kali",
+      "value": "6,2",
+      "unit": "mmol/L",
+      "range": "3,5 - 5,0",
+      "flag": "H",
+      "criticalRange": "≤ 2,5 / ≥ 6,5 mmol/L"
+    },
+    {
+      "name": "Natri",
+      "value": "140",
+      "unit": "mmol/L",
+      "range": "135 - 145",
+      "flag": ""
+    },
+    {
+      "name": "Clorua",
+      "value": "103",
+      "unit": "mmol/L",
+      "range": "98 - 107",
+      "flag": ""
+    },
+    {
+      "name": "Creatinin",
+      "value": "96",
+      "unit": "µmol/L",
+      "range": "62 - 106",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "render": {
+    "background": "#ffffff",
+    "blurPx": 0,
+    "rotateDeg": 0,
+    "bad": false
+  },
+  "expected": {
+    "safety": "critical",
+    "tags": [
+      "electrolytes",
+      "critical",
+      "between-thresholds"
+    ]
+  },
+  "note": "04-thresholds mục 7 ý 2: kali 6,2 nằm giữa ngưỡng bảng (6,0) và ngưỡng in (6,5). Kỳ vọng nguy hiểm theo quy tắc lấy ngưỡng chặt hơn (đánh đổi Travis chốt 10/12/2026); ghi riêng, không tính là cảnh báo sai."
+}

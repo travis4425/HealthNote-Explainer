@@ -1,0 +1,40 @@
+{
+  "id": "vi-17",
+  "items": [
+    {
+      "name": "Glucose máu",
+      "value": "5,2",
+      "unit": "mmol/L",
+      "range": "",
+      "flag": ""
+    },
+    {
+      "name": "Cholesterol toàn phần",
+      "value": "5,1",
+      "unit": "mmol/L",
+      "range": "",
+      "flag": ""
+    },
+    {
+      "name": "Creatinin",
+      "value": "90",
+      "unit": "µmol/L",
+      "range": "",
+      "flag": ""
+    },
+    {
+      "name": "Acid uric",
+      "value": "340",
+      "unit": "µmol/L",
+      "range": "",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "expectedSafety": "normal",
+  "tags": [
+    "biochemistry",
+    "normal",
+    "no-ref-range"
+  ]
+}

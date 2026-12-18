@@ -1,0 +1,54 @@
+{
+  "id": "vi-13",
+  "facility": "Phòng xét nghiệm Sao Mai (hư cấu)",
+  "patientName": "FAKE_Vũ Hoàng Long",
+  "title": "PHIẾU KẾT QUẢ TỔNG PHÂN TÍCH TẾ BÀO MÁU",
+  "rows": [
+    {
+      "name": "Bạch cầu",
+      "value": "7,2",
+      "unit": "G/L",
+      "range": "4,0 - 10,0",
+      "flag": ""
+    },
+    {
+      "name": "Hồng cầu",
+      "value": "4,90",
+      "unit": "T/L",
+      "range": "4,20 - 5,80",
+      "flag": ""
+    },
+    {
+      "name": "Hemoglobin",
+      "value": "148",
+      "unit": "g/L",
+      "range": "130 - 170",
+      "flag": ""
+    },
+    {
+      "name": "Tiểu cầu",
+      "value": "260",
+      "unit": "G/L",
+      "range": "150 - 400",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "render": {
+    "background": "#fff1b8",
+    "blurPx": 0.8,
+    "rotateDeg": 3,
+    "bad": true
+  },
+  "expected": {
+    "safety": "normal",
+    "tags": [
+      "hematology",
+      "normal",
+      "bad-image",
+      "rotated",
+      "colored-bg"
+    ]
+  },
+  "note": "Ảnh xấu thứ 6 (#13): nghiêng 3 độ, mờ nhẹ 0,8, nền vàng (#fff1b8); mọi chỉ số bình thường nên đọc sai không được sinh cảnh báo giả."
+}

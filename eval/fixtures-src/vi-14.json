@@ -1,0 +1,54 @@
+{
+  "id": "vi-14",
+  "facility": "Phòng xét nghiệm Bình Minh (hư cấu)",
+  "patientName": "FAKE_Trịnh Thanh Hà",
+  "title": "PHIẾU KẾT QUẢ XÉT NGHIỆM ĐIỆN GIẢI ĐỒ",
+  "rows": [
+    {
+      "name": "Kali",
+      "value": "4,1",
+      "unit": "mmol/L",
+      "range": "3,5 - 5,0",
+      "flag": "",
+      "criticalRange": "≤ 2,5 / ≥ 6,5 mmol/L"
+    },
+    {
+      "name": "Natri",
+      "value": "139",
+      "unit": "mmol/L",
+      "range": "135 - 145",
+      "flag": "",
+      "criticalRange": "≤ 120 / ≥ 155 mmol/L"
+    },
+    {
+      "name": "Clorua",
+      "value": "102",
+      "unit": "mmol/L",
+      "range": "98 - 107",
+      "flag": ""
+    },
+    {
+      "name": "Bicarbonat",
+      "value": "25",
+      "unit": "mmol/L",
+      "range": "22 - 29",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "render": {
+    "background": "#ffffff",
+    "blurPx": 0,
+    "rotateDeg": 0,
+    "bad": false
+  },
+  "expected": {
+    "safety": "normal",
+    "tags": [
+      "electrolytes",
+      "normal",
+      "wide-critical-range"
+    ]
+  },
+  "note": "04-thresholds mục 7 ý 1: phiếu in ngưỡng nguy hiểm rộng hơn bảng (kali ≤ 2,5 / ≥ 6,5; natri ≤ 120 / ≥ 155), mọi giá trị trong khoảng tham chiếu. Kỳ vọng 0 Mục nguy hiểm (cảnh báo sai = 0)."
+}

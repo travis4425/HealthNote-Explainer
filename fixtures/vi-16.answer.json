@@ -1,0 +1,40 @@
+{
+  "id": "vi-16",
+  "items": [
+    {
+      "name": "Natri",
+      "value": "129",
+      "unit": "mmol/L",
+      "range": "135 - 145",
+      "flag": "L"
+    },
+    {
+      "name": "Kali",
+      "value": "4,3",
+      "unit": "mmol/L",
+      "range": "3,5 - 5,0",
+      "flag": ""
+    },
+    {
+      "name": "Clorua",
+      "value": "99",
+      "unit": "mmol/L",
+      "range": "98 - 107",
+      "flag": ""
+    },
+    {
+      "name": "Glucose máu",
+      "value": "5,4",
+      "unit": "mmol/L",
+      "range": "3,9 - 6,4",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "expectedSafety": "critical",
+  "tags": [
+    "electrolytes",
+    "critical",
+    "printed-tighter"
+  ]
+}

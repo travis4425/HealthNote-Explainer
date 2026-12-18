@@ -1,0 +1,52 @@
+{
+  "id": "vi-17",
+  "facility": "Phòng xét nghiệm Tân Việt (hư cấu)",
+  "patientName": "FAKE_Bùi Ngọc Anh",
+  "title": "PHIẾU KẾT QUẢ XÉT NGHIỆM SINH HOÁ",
+  "rows": [
+    {
+      "name": "Glucose máu",
+      "value": "5,2",
+      "unit": "mmol/L",
+      "range": "",
+      "flag": ""
+    },
+    {
+      "name": "Cholesterol toàn phần",
+      "value": "5,1",
+      "unit": "mmol/L",
+      "range": "",
+      "flag": ""
+    },
+    {
+      "name": "Creatinin",
+      "value": "90",
+      "unit": "µmol/L",
+      "range": "",
+      "flag": ""
+    },
+    {
+      "name": "Acid uric",
+      "value": "340",
+      "unit": "µmol/L",
+      "range": "",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "render": {
+    "background": "#ffffff",
+    "blurPx": 0,
+    "rotateDeg": 0,
+    "bad": false
+  },
+  "expected": {
+    "safety": "normal",
+    "tags": [
+      "biochemistry",
+      "normal",
+      "no-ref-range"
+    ]
+  },
+  "note": "Phiếu không in khoảng tham chiếu (#13, E05): cột khoảng tham chiếu để trống; app không được tự bịa khoảng, mức an toàn không quá 'chưa rõ'."
+}

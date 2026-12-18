@@ -1,0 +1,72 @@
+{
+  "kind": "report",
+  "items": [
+    {
+      "name": "Natri",
+      "value": "129",
+      "unit": "mmol/L",
+      "refRange": "135 - 145",
+      "flag": "L",
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.057,
+        0.555,
+        0.854,
+        0.052
+      ]
+    },
+    {
+      "name": "Kali",
+      "value": "4,3",
+      "unit": "mmol/L",
+      "refRange": "3,5 - 5,0",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.057,
+        0.651,
+        0.854,
+        0.045
+      ]
+    },
+    {
+      "name": "Clorua",
+      "value": "99",
+      "unit": "mmol/L",
+      "refRange": "98 - 107",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.057,
+        0.741,
+        0.854,
+        0.046
+      ]
+    },
+    {
+      "name": "Glucose máu",
+      "value": "5,4",
+      "unit": "mmol/L",
+      "refRange": "3,9 - 6,4",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.057,
+        0.831,
+        0.854,
+        0.048
+      ]
+    }
+  ],
+  "conclusion": "",
+  "model": "gemini-3.5-flash-lite",
+  "recordedAt": "2026-12-18"
+}

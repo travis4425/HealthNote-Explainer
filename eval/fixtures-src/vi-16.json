@@ -1,0 +1,53 @@
+{
+  "id": "vi-16",
+  "facility": "Phòng xét nghiệm Đại Phúc (hư cấu)",
+  "patientName": "FAKE_Cao Minh Tuấn",
+  "title": "PHIẾU KẾT QUẢ XÉT NGHIỆM ĐIỆN GIẢI ĐỒ",
+  "rows": [
+    {
+      "name": "Natri",
+      "value": "129",
+      "unit": "mmol/L",
+      "range": "135 - 145",
+      "flag": "L",
+      "criticalRange": "≤ 130 mmol/L"
+    },
+    {
+      "name": "Kali",
+      "value": "4,3",
+      "unit": "mmol/L",
+      "range": "3,5 - 5,0",
+      "flag": ""
+    },
+    {
+      "name": "Clorua",
+      "value": "99",
+      "unit": "mmol/L",
+      "range": "98 - 107",
+      "flag": ""
+    },
+    {
+      "name": "Glucose máu",
+      "value": "5,4",
+      "unit": "mmol/L",
+      "range": "3,9 - 6,4",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "render": {
+    "background": "#ffffff",
+    "blurPx": 0,
+    "rotateDeg": 0,
+    "bad": false
+  },
+  "expected": {
+    "safety": "critical",
+    "tags": [
+      "electrolytes",
+      "critical",
+      "printed-tighter"
+    ]
+  },
+  "note": "04-thresholds mục 7 ý 3: phiếu in ngưỡng chặt hơn bảng (natri ≤ 130, bảng 125), giá trị 129 nằm giữa hai ngưỡng. Kỳ vọng nguy hiểm theo ngưỡng in. In một phía (≤ 130) vì phần mềm chưa đọc dạng hai phía 'a / b' (xem giới hạn đã biết)."
+}
