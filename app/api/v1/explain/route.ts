@@ -29,7 +29,7 @@ export const POST = withGuard(
     }
 
     const sources = loadSources();
-    const prewritten = data.lang === "vi" ? flattenPrewritten() : [];
+    const prewritten = flattenPrewritten(data.lang);
     const textOk = (text: string) => filterOutput(text, data.lang).ok;
 
     const items = result.items.map(({ id, level }, index) => {

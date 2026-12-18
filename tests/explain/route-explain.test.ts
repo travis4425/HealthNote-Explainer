@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/v1/explain/route";
 import * as loadModule from "@/lib/explain/load";
@@ -251,28 +253,27 @@ describe("POST /api/v1/explain (E03-S1 + E03-S2)", () => {
     ]);
   });
 
-  it("returns no_source for lang 'en' since only 'vi' has prewritten data", async () => {
+  it.each(["en", "zh", "es", "ja"] as const)("lang %s trả giải thích soạn sẵn đúng ngôn ngữ, qua bộ lọc", async (lang) => {
+    const names = { en: "Glucose", zh: "葡萄糖", es: "Glucosa", ja: "グルコース" } as const;
     const res = await POST(
       makeRequest(
         {
-          lang: "en",
-          items: [makeItem({ id: "FAKE_EN_1" })],
+          lang,
+          items: [makeItem({ id: "FAKE_L_" + lang, name: names[lang], value: "7,8", unit: "mmol/L", refRange: "3,9 - 6,4", flag: "H" })],
           conclusions: [],
         },
-        { "x-forwarded-for": "FAKE_IP_E03_EN" },
+        { "x-forwarded-for": "FAKE_IP_E03_" + lang },
       ),
     );
-
     expect(res.status).toBe(200);
     const body = await res.json();
-    expect(body.items).toEqual([
-      {
-        id: "FAKE_EN_1",
-        level: "abnormal",
-        explanation: null,
-        reason: "no_source",
-      },
-    ]);
+    const e = body.items[0].explanation;
+    expect(e.direction).toBe("high");
+    expect(e.whatIs.length).toBeGreaterThan(10);
+    expect(e.questions.length).toBeGreaterThanOrEqual(2);
+    const file = JSON.parse(readFileSync(join(process.cwd(), "data", "prewritten", `${lang}.json`), "utf8"));
+    expect(e.whatIs).toBe(file["medlineplus-glucose"].high.whatIs);
+    expect(e.phonetic).toBe(file["medlineplus-glucose"].phonetic);
   });
 
   it("returns conclusion.verbatim for negated severe keywords and rest.kind = fallback", async () => {
