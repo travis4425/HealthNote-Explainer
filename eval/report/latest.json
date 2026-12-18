@@ -1,0 +1,14 @@
+{
+  "placeholder": true,
+  "runDate": "1970-01-01",
+  "model": "none",
+  "promptVersion": "none",
+  "fixtureCount": 0,
+  "read": { "correct": 0, "total": 0 },
+  "dangerMissed": { "missed": 0, "total": 0 },
+  "nonDiagnosis": {
+    "prewritten": { "violations": 0, "total": 0 },
+    "rewritten": null
+  },
+  "knownLimits": []
+}
