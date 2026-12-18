@@ -72,13 +72,14 @@ async function waitGeminiGap() {
 }
 
 // Hạn mức route tính theo IP (read 40/giờ, explain 20/giờ): bộ đo trên máy dev đổi IP giả mỗi 8 phiếu để > 20 phiếu không bị 429 (chỉ để chạy đo, không đổi route).
+const isLocalBase = ["localhost", "127.0.0.1"].includes(new URL(base).hostname); // không giả IP khi trỏ vào máy chủ khác
 let fixtureIndex = 0;
 for (const fileName of pngFiles) {
   const id = fileName.slice(0, -4);
   const jsonHeaders = {
     "content-type": "application/json",
-    "x-forwarded-for": `10.1.0.${Math.floor(fixtureIndex++ / 8) + 1}`,
   };
+  if (isLocalBase) jsonHeaders["x-forwarded-for"] = `10.1.0.${Math.floor(fixtureIndex++ / 8) + 1}`;
   const answerPath = path.join("fixtures", `${id}.answer.json`);
   const answer = JSON.parse(fs.readFileSync(answerPath, "utf8"));
   answers.push({ ...answer, id: answer.id ?? id });
