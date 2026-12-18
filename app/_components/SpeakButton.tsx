@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { SPEECH_MESSAGES, type SpeechMessages } from "@/i18n/speech";
 import {
   isSupported,
