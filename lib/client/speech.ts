@@ -1,4 +1,5 @@
 import type { Lang } from "@/lib/types";
+import voiceConfig from "@/data/voices.json";
 
 export type SpeechVoiceLike = Pick<SpeechSynthesisVoice, "lang" | "name" | "localService">;
 
@@ -28,7 +29,10 @@ const BCP47_BY_LANG: Record<Lang, readonly string[]> = {
 const FEMALE_NAME_HINT =
   /(?:^|[^a-z])(female|woman|girl|linh|lan|mai|my|hoai|ngoc|huong|chi|samantha|victoria|karen|kathy|kate|serena|susan|zira|hazel|jenny|aria|ava|allison|emma|amy|libby|sonia|tingting|ting-ting|meijia|sinji|xiaoxiao|xiaoyi|huihui|yaoyao|kyoko|haruka|nanami|sayaka|ayumi|monica|paulina|helena|laura|elena|lucia|paloma|marisol)(?:$|[^a-z])/i;
 
-const LOWER_PITCH = 0.9;
+// Cấu hình giọng (data/voices.json): đổi sau buổi thử (OQ-E04-1) mà không sửa code.
+const VOICE_CONFIG = voiceConfig as { pitchSemitones: number; preferredFemale: Record<Lang, string[]> };
+// Hạ pitch theo nửa cung: 2^(-1/12) ≈ 0,9439.
+const LOWER_PITCH = 2 ** (VOICE_CONFIG.pitchSemitones / 12);
 
 function defaultSynth(): SpeechSynthesisLike | null {
   if (typeof window === "undefined") return null;
@@ -74,6 +78,9 @@ export function pickVoice(lang: Lang, synth: SpeechSynthesisLike | null = defaul
   for (const target of targets) {
     const matching = localVoices.filter((v) => matchesTag(v.lang, target));
     if (matching.length === 0) continue;
+    const preferred = VOICE_CONFIG.preferredFemale[lang].map((n) => n.toLowerCase());
+    const listed = matching.find((v) => preferred.some((n) => (v.name ?? "").toLowerCase().includes(n)));
+    if (listed) return listed;
     const female = matching.find((v) => FEMALE_NAME_HINT.test(v.name ?? ""));
     return female ?? matching[0];
   }
