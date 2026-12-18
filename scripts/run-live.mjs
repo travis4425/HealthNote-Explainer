@@ -6,7 +6,9 @@ import fs from "node:fs";
 const base = process.argv[2]?.startsWith("http") ? process.argv[2] : "http://localhost:3100";
 const ids = process.argv.slice(2).filter((a) => /^vi-\d+$/.test(a));
 const all = fs.readdirSync("fixtures").filter((f) => f.endsWith(".png")).map((f) => f.slice(0, -4));
-const model = process.env.GEMINI_MODEL_READER || "gemini-3.5-flash-lite";
+// Nhãn ghi sẵn lấy từ biến này: đặt cùng giá trị cho cả máy chủ dev và script, không đoán.
+const model = process.env.GEMINI_MODEL_READER;
+if (!model) throw new Error("Đặt GEMINI_MODEL_READER (cùng giá trị với máy chủ dev) trước khi chạy.");
 fs.mkdirSync("eval/results", { recursive: true });
 const timings = {};
 
@@ -29,6 +31,7 @@ for (const id of ids.length ? ids : all) {
   const ms = Date.now() - t0;
   timings[id] = ms;
   if (!res.ok || body?.kind !== "report") {
+    process.exitCode = 1;
     process.stdout.write(`${id} FAIL ${res.status} ${body?.error?.code ?? body?.kind} ${ms}ms\n`);
     continue;
   }
