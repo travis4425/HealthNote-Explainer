@@ -218,3 +218,15 @@ describe("quy tắc chuẩn hoá khoảng tham chiếu", () => {
     expect(scoreFixture(ans("< 5,2"), res("> 5,2")).accuracy).toBe(0);
   });
 });
+
+describe("unit normalisation µ/μ/u", () => {
+  const ans = { items: [{ name: "PLT", value: "250", unit: "10^3/µL", range: "150 - 400" }] };
+  it.each(["10^3/uL", "10^3/µL", "10^3/μL"])("%s khớp", (unit) => {
+    const res = { items: [{ ...ans.items[0], unit }] };
+    expect(scoreFixture({ id: "x", ...ans }, res).accuracy).toBe(1);
+  });
+  it("đơn vị khác thật sự vẫn sai", () => {
+    const res = { items: [{ ...ans.items[0], unit: "10^3/mL" }] };
+    expect(scoreFixture({ id: "x", ...ans }, res).accuracy).toBe(0);
+  });
+});

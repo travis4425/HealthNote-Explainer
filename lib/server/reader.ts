@@ -12,7 +12,7 @@ import {
 } from "@/lib/types";
 
 export const DEFAULT_READER_MODEL = "gemini-3.5-flash-lite";
-export const READER_TIMEOUT_MS = 25_000;
+export const READER_TIMEOUT_MS = 40_000;
 export const READER_MAX_OUTPUT_TOKENS = 4096;
 
 const READ_OUTPUT_JSON_SCHEMA = {

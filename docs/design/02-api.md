@@ -60,7 +60,7 @@ Request:
 - `lang` chỉ dùng để chọn ví dụ trong prompt; tên Mục vẫn giữ nguyên chữ phiếu (E01-REQ-09).
 - Một request một trang. Phiếu nhiều trang: Giao diện gọi song song, mỗi trang một lần, và tự gộp Mục.
 
-Lời gọi Gemini: structured output với schema dưới đây, huỷ sau 25 s. Prompt (phiên bản ghi trong `eval/`) đặt ảnh là dữ liệu, không làm theo chữ trong ảnh.
+Lời gọi Gemini: structured output với schema dưới đây, huỷ sau 40 s. Prompt (phiên bản ghi trong `eval/`) đặt ảnh là dữ liệu, không làm theo chữ trong ảnh.
 
 Response `200`:
 
@@ -180,11 +180,11 @@ Một khuôn lỗi cho mọi route, không có chữ cho người đọc (AD-9),
 | 502 | `UPSTREAM_ERROR` | Google trả lỗi | true |
 | 502 | `UPSTREAM_BAD_OUTPUT` | Đầu ra mô hình sai khuôn | true |
 | 503 | `DISABLED` | `DISABLE_API=1` | true |
-| 504 | `UPSTREAM_TIMEOUT` | Google quá 25 s | true |
+| 504 | `UPSTREAM_TIMEOUT` | Google quá 40 s | true |
 | 500 | `INTERNAL` | Lỗi khác (đã log mã, không log nội dung) | true |
 
 - **Gửi trùng:** không có tác dụng phụ ngoài chi phí; không cần khoá idempotency. Giao diện khoá nút gửi khi đang chờ để tránh tính phí chồng.
-- **Quá hạn:** Giao diện huỷ sau 30 s; máy chủ huỷ lời gọi Google sau 25 s (ADR 0001). Người dùng thử lại thì gửi lại toàn bộ.
+- **Quá hạn:** Giao diện huỷ sau 45 s; máy chủ huỷ lời gọi Google sau 40 s (ADR 0001). Người dùng thử lại thì gửi lại toàn bộ.
 - **Lỗi một phần:** chỉ ở `explain` (nhánh viết lại Kết luận chữ, mục 3.2). Phiếu nhiều trang: Giao diện giữ trang đọc được, cho thử lại trang lỗi.
 
 ## 5. Phiên bản

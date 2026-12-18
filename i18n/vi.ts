@@ -38,7 +38,7 @@ export const vi: Messages = {
   reasonNoImage: "Chụp hoặc chọn một ảnh để tiếp tục",
   reasonNoConsent: "Đánh dấu ô đồng ý ở trên để tiếp tục",
   readingT: "Đang đọc phiếu",
-  readingD: "App đang đọc phiếu. Việc này thường dưới 30 giây.",
+  readingD: "App đang đọc phiếu. Việc này thường dưới 40 giây.",
   prerecorded: "Kết quả ghi sẵn, chạy bằng {model} ngày {date}",
   prerecordedNoMeta: "Kết quả ghi sẵn",
   liveOverloaded: "AI đang quá tải, đây là kết quả ghi sẵn. Hãy thử đọc lại sau.",

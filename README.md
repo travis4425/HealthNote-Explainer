@@ -19,7 +19,7 @@ npm run build
 
 ### Chấm độ đúng đọc ảnh (`eval/score.ts`)
 
-`npm run eval:score -- <thư mục kết quả>` so từng Mục với `fixtures/<id>.answer.json`. Quy tắc so sánh: tên không phân biệt hoa thường và khoảng trắng thừa; giá trị và đơn vị so từng chữ sau khi bỏ khoảng trắng thừa; **khoảng tham chiếu coi khoảng trắng quanh dấu gạch (`-`, `–`, `~`) là không đổi nghĩa** (`3,9 - 6,4` bằng `3,9-6,4`); dấu `<`, `>` và mọi chữ số khác vẫn phải khớp. Quy tắc thêm ngày 18/12/2026 sau khi vi-08 bị chấm sai chỉ vì khoảng trắng: số 97,6% tính lại thành 100% (41/41), không gọi lại Gemini. Trang `/accuracy` nêu quy tắc này.
+`npm run eval:score -- <thư mục kết quả>` so từng Mục với `fixtures/<id>.answer.json`. Quy tắc so sánh: tên không phân biệt hoa thường và khoảng trắng thừa; giá trị và đơn vị so từng chữ sau khi bỏ khoảng trắng thừa; **khoảng tham chiếu coi khoảng trắng quanh dấu gạch (`-`, `–`, `~`) là không đổi nghĩa** (`3,9 - 6,4` bằng `3,9-6,4`); dấu `<`, `>` và mọi chữ số khác vẫn phải khớp. Quy tắc thêm ngày 18/12/2026 sau khi vi-08 bị chấm sai chỉ vì khoảng trắng: số 97,6% tính lại thành 100% (41/41), không gọi lại Gemini. **Đơn vị: µ (U+00B5), μ (U+03BC) và `u` là cùng một ký hiệu micro** (`10^3/µL` bằng `10^3/uL`; quy tắc thêm cùng ngày sau khi en-04, ja-03, ja-05 bị chấm sai chỉ vì ký hiệu này; không quy đổi đơn vị khác). Bộ kiểm an toàn (`normalizeUnit`) đã coi ba ký hiệu này là một từ trước, có test cho tiểu cầu và bạch cầu. Trang `/accuracy` nêu các quy tắc này.
 
 ## Biến môi trường
 

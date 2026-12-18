@@ -38,7 +38,7 @@ export const en: Messages = {
   reasonNoImage: "Take or choose a photo to continue",
   reasonNoConsent: "Tick the consent box above to continue",
   readingT: "Reading the sheet",
-  readingD: "The app is reading the sheet. This usually takes under 30 seconds.",
+  readingD: "The app is reading the sheet. This usually takes under 40 seconds.",
   prerecorded: "Pre-recorded result, run with {model} on {date}",
   prerecordedNoMeta: "Pre-recorded result",
   liveOverloaded: "The AI is overloaded right now, so this is the pre-recorded result. Please try again later.",

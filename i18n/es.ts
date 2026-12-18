@@ -38,7 +38,7 @@ export const es: Messages = {
   reasonNoImage: "Toma o elige una foto para continuar",
   reasonNoConsent: "Marca la casilla de aceptación de arriba para continuar",
   readingT: "Leyendo el informe",
-  readingD: "La app está leyendo el informe. Suele tardar menos de 30 segundos.",
+  readingD: "La app está leyendo el informe. Suele tardar menos de 40 segundos.",
   prerecorded: "Resultado grabado de antemano, ejecutado con {model} el {date}",
   prerecordedNoMeta: "Resultado grabado de antemano",
   liveOverloaded: "La IA está sobrecargada; este es el resultado grabado de antemano. Inténtalo de nuevo más tarde.",
