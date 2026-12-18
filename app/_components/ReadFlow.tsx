@@ -7,7 +7,7 @@ import type { ErrorKind, ReadResult, ReadSource } from "@/lib/client/read";
 import { resizeToJpegBase64 } from "@/lib/client/image";
 import { clauseQuotes, dangerRows, submitExplain, unknownRows, type Conclusion } from "@/lib/client/explain";
 import type { ExplainResult } from "@/lib/client/explain";
-import type { Lang } from "@/lib/types";
+import type { Item, Lang } from "@/lib/types";
 import { SAMPLE_IMAGES } from "./samples";
 import { DangerScreen } from "./DangerScreen";
 import { ReviewScreen } from "./ReviewScreen";
@@ -43,6 +43,8 @@ export function ReadFlow() {
   const [quotaHit, setQuotaHit] = useState(false);
   const [explained, setExplained] = useState<ExplainResult | null>(null);
   const [explainFailed, setExplainFailed] = useState(false);
+  const [checked, setChecked] = useState<Item[] | null>(null); // bảng người dùng đã dò lại
+  const [readNo, setReadNo] = useState(0);
 
   const photoUrl = useRef<string | null>(null);
   const pickVersion = useRef(0);
@@ -94,6 +96,8 @@ export function ReadFlow() {
     if ("blocked" in outcome) return;
     if (outcome.ok) {
       setResult(outcome.result);
+      setChecked(null);
+      setReadNo((n) => n + 1);
       setStep("review");
       return;
     }
@@ -101,13 +105,14 @@ export function ReadFlow() {
     setError(outcome.kind);
   }
 
-  async function explain() {
-    if (busy || !result) return;
+  async function explain(items: Item[] | null = checked) {
+    if (busy || !result || !items) return;
+    setChecked(items);
     setBusy(true);
     setError(null);
     setExplainFailed(false);
     setExplained(null);
-    const outcome = await submitExplain({ lang, items: result.items, conclusions: conclusionsOf(result) });
+    const outcome = await submitExplain({ lang, items, conclusions: conclusionsOf(result) });
     setBusy(false);
     if (outcome.ok) {
       setExplained(outcome.result);
@@ -129,7 +134,7 @@ export function ReadFlow() {
         </button>
       ) : (
         error !== "QUOTA_EXHAUSTED" && (
-          <button type="button" className="btn secondary" disabled={busy} onClick={() => (explainFailed ? explain() : run(step === "review"))}>
+          <button type="button" className="btn secondary" disabled={busy} onClick={() => (explainFailed ? explain(checked) : run(step === "review"))}>
             {t.retry}
           </button>
         )
@@ -183,6 +188,7 @@ export function ReadFlow() {
       )}
       {step === "review" && result && (
         <ReviewScreen
+          key={readNo}
           t={t}
           lang={lang}
           result={result}
@@ -196,11 +202,11 @@ export function ReadFlow() {
               {explained && explained.level !== "critical" && (
                 <div className="notice info" role="status">
                   <p>{t.explainDone}</p>
-                  {result && unknownRows(result.items, explained.items).length > 0 && (
+                  {result && unknownRows(checked ?? result.items, explained.items).length > 0 && (
                     <>
                       <p>{t.dgUnknown}</p>
                       <ul>
-                        {unknownRows(result.items, explained.items).map((it) => (
+                        {unknownRows(checked ?? result.items, explained.items).map((it) => (
                           <li key={it.id}>{it.name}</li>
                         ))}
                       </ul>
@@ -208,13 +214,15 @@ export function ReadFlow() {
                   )}
                 </div>
               )}
-              <p>
-                <button type="button" className="btn block" disabled={busy} onClick={explain}>
-                  {busy ? t.explainBusy : t.explainBtn}
-                </button>
-              </p>
             </>
           }
+          onConfirm={(items) => explain(items)}
+          onEdit={() => {
+            setChecked(null);
+            setExplained(null);
+            setExplainFailed(false);
+            setError(null);
+          }}
           onLive={() => run(true)}
           onRetake={() => {
             setError(null);
@@ -226,8 +234,8 @@ export function ReadFlow() {
         <DangerScreen
           t={t}
           lang={lang}
-          rows={dangerRows(result.items, explained.causes)}
-          unknown={unknownRows(result.items, explained.items)}
+          rows={dangerRows(checked ?? result.items, explained.causes)}
+          unknown={unknownRows(checked ?? result.items, explained.items)}
           quotes={clauseQuotes(conclusionsOf(result), explained.causes)}
         />
       )}
