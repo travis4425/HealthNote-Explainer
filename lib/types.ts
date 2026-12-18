@@ -165,3 +165,81 @@ export const ExplainRequestSchema = z.object({
   conclusions: z.array(ExplainConclusionSchema).max(4).default([]),
 });
 export type ExplainRequest = z.infer<typeof ExplainRequestSchema>;
+
+export const DirectionSchema = z.enum(["high", "low", "in_range"]);
+export const ExplainReasonSchema = z.enum([
+  "unknown_level",
+  "no_source",
+  "no_direction",
+  "filtered",
+]);
+
+export const ExplanationSchema = z.object({
+  direction: DirectionSchema,
+  whatIs: z.string(),
+  questions: z.array(z.string()),
+  phonetic: z.string(),
+  source: z.object({
+    id: z.string(),
+    url: z.string(),
+    attribution: z.string(),
+  }),
+});
+
+export const ExplainNonCriticalItemSchema = z.union([
+  z.object({
+    id: z.string(),
+    level: SafetyLevelSchema,
+    explanation: ExplanationSchema,
+  }),
+  z.object({
+    id: z.string(),
+    level: SafetyLevelSchema,
+    explanation: z.null(),
+    reason: ExplainReasonSchema,
+  }),
+]);
+
+export const ExplainCauseSchema = z.union([
+  z.object({
+    type: z.literal("item"),
+    itemId: z.string(),
+    basis: z.enum(["printed", "table"]),
+  }),
+  z.object({
+    type: z.literal("clause"),
+    pageId: z.string(),
+    start: z.number().int().nonnegative(),
+    end: z.number().int().nonnegative(),
+    keywordId: z.string(),
+  }),
+]);
+
+export const ExplainConclusionResponseSchema = z.object({
+  verbatim: z.array(
+    z.object({
+      pageId: z.string(),
+      start: z.number().int().nonnegative(),
+      end: z.number().int().nonnegative(),
+    }),
+  ),
+  rest: z.union([
+    z.object({ kind: z.literal("rewritten"), text: z.string() }),
+    z.object({ kind: z.literal("fallback") }),
+    z.object({ kind: z.literal("none") }),
+  ]),
+});
+
+export const ExplainResponseSchema = z.union([
+  z.object({
+    sessionLevel: z.literal("critical"),
+    items: z.array(z.object({ id: z.string(), level: SafetyLevelSchema })),
+    causes: z.array(ExplainCauseSchema),
+  }),
+  z.object({
+    sessionLevel: z.enum(["normal", "abnormal", "unknown"]),
+    items: z.array(ExplainNonCriticalItemSchema),
+    conclusion: ExplainConclusionResponseSchema.nullable(),
+  }),
+]);
+export type ExplainResponse = z.infer<typeof ExplainResponseSchema>;

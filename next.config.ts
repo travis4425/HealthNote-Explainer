@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/v1/read": ["./fixtures/**"],
     "/accuracy": ["./eval/report/latest.json"],
+    "/api/v1/explain": ["./data/sources.json", "./data/prewritten/*.json"],
   },
   async headers() {
     return [
