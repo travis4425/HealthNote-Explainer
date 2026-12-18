@@ -1,0 +1,29 @@
+{
+  "model": "deepseek-reasoner",
+  "base": "main",
+  "findings": [
+    {
+      "severity": "TRUNG",
+      "confidence": 75,
+      "file": "scripts/check-safety-change.mjs",
+      "line": 81,
+      "title": "Git rename ẩn file an toàn khỏi bước kiểm",
+      "scenario": "`git diff --name-only` với rename detection mặc định chỉ in đường dẫn mới. Nếu PR đổi tên `data/thresholds.json` → `data/thresholds2.json` rồi sửa nội dung, `changedFiles` chỉ có đường dẫn mới (không nằm trong PROTECTED_FILES) nên guard báo OK dù ngưỡng đã đổi mà không có test.",
+      "fix": "Dùng `git diff --name-status` để xử lý cả path cũ/mới khi `R`, hoặc thêm `--no-renames` để bắt cả file bị xoá.",
+      "luot": 1
+    }
+  ],
+  "checks": [
+    "Repo có file/thư mục an toàn nào khác (vd. `lib/safety.ts`, file `data/*.json` khác) ngoài 3 file trong PROTECTED_FILES và tiền tố `lib/safety/` không?",
+    "Các test an toàn hiện có luôn nằm dưới `tests/safety/` phải không, hay còn ở nơi khác (vd. `tests/safety.test.ts`, `lib/safety/__tests__`) khiến guard đỏ/nhầm?",
+    "Nhánh `main` có cấm push trực tiếp không, vì bước kiểm chỉ chạy khi `github.event_name == 'pull_request'` nên push thẳng lên `main` sẽ bỏ qua guard?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 8885,
+    "completion": 11385,
+    "cacheHit": 640
+  },
+  "seconds": 47,
+  "failed": 0
+}
