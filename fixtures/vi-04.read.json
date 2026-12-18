@@ -1,0 +1,40 @@
+{
+  "kind": "report",
+  "items": [
+    {
+      "name": "Glucose máu lúc đói",
+      "value": "7,4",
+      "unit": "mmol/L",
+      "refRange": "3,9 - 6,4",
+      "flag": "H",
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.05,
+        0.53,
+        0.88,
+        0.06
+      ]
+    },
+    {
+      "name": "HbA1c",
+      "value": "6,9",
+      "unit": "%",
+      "refRange": "4,0 - 6,2",
+      "flag": "H",
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.05,
+        0.61,
+        0.88,
+        0.06
+      ]
+    }
+  ],
+  "conclusion": "Đường huyết lúc đói và HbA1c tăng nhẹ so với khoảng tham chiếu.",
+  "model": "gemini-3.5-flash-lite",
+  "recordedAt": "2026-12-18"
+}

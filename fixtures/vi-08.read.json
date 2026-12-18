@@ -1,0 +1,88 @@
+{
+  "kind": "report",
+  "items": [
+    {
+      "name": "Glucose máu lúc đói",
+      "value": "5,1",
+      "unit": "mmol/L",
+      "refRange": "3,9-6,4",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.046,
+        0.528,
+        0.902,
+        0.054
+      ]
+    },
+    {
+      "name": "Cholesterol toàn phần",
+      "value": "4,6",
+      "unit": "mmol/L",
+      "refRange": "< 5,2",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.046,
+        0.603,
+        0.902,
+        0.054
+      ]
+    },
+    {
+      "name": "Triglycerid",
+      "value": "1,2",
+      "unit": "mmol/L",
+      "refRange": "< 1,7",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.046,
+        0.679,
+        0.902,
+        0.054
+      ]
+    },
+    {
+      "name": "HDL-Cholesterol",
+      "value": "1,4",
+      "unit": "mmol/L",
+      "refRange": "> 1,0",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.046,
+        0.755,
+        0.902,
+        0.054
+      ]
+    },
+    {
+      "name": "LDL-Cholesterol",
+      "value": "2,5",
+      "unit": "mmol/L",
+      "refRange": "< 3,4",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.046,
+        0.83,
+        0.902,
+        0.054
+      ]
+    }
+  ],
+  "conclusion": "",
+  "model": "gemini-3.5-flash-lite",
+  "recordedAt": "2026-12-18"
+}

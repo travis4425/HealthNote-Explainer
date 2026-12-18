@@ -40,7 +40,7 @@ export function captureAllowed(
   return env.ENABLE_CAPTURE === "1" && env.VERCEL_ENV === undefined;
 }
 
-export const DAILY_LIVE_CALL_BUDGET = 16;
+export const DAILY_LIVE_CALL_BUDGET = 400;
 
 // shortcut: bộ đếm trong bộ nhớ, mất khi máy chủ khởi động lại, nâng cấp khi cần.
 let liveCallDay = "";
@@ -54,7 +54,7 @@ const PACIFIC_DAY = new Intl.DateTimeFormat("en-CA", {
   day: "2-digit",
 });
 
-/** Consume one slot from the Pacific-time daily live-call budget (16/day). */
+/** Consume one slot from the Pacific-time daily live-call budget (400/day). */
 export function consumeLiveCall(now: Date = new Date()): boolean {
   const day = PACIFIC_DAY.format(now);
   if (day !== liveCallDay) {

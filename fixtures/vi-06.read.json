@@ -1,0 +1,88 @@
+{
+  "kind": "report",
+  "items": [
+    {
+      "name": "Hemoglobin",
+      "value": "65",
+      "unit": "g/L",
+      "refRange": "120 - 160",
+      "flag": "L",
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.057,
+        0.42,
+        0.884,
+        0.052
+      ]
+    },
+    {
+      "name": "Hồng cầu",
+      "value": "2,60",
+      "unit": "T/L",
+      "refRange": "3,80 - 5,20",
+      "flag": "L",
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.057,
+        0.491,
+        0.884,
+        0.052
+      ]
+    },
+    {
+      "name": "Hematocrit",
+      "value": "21,5",
+      "unit": "%",
+      "refRange": "35,0 - 47,0",
+      "flag": "L",
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.057,
+        0.563,
+        0.884,
+        0.052
+      ]
+    },
+    {
+      "name": "Bạch cầu",
+      "value": "7,2",
+      "unit": "G/L",
+      "refRange": "4,0 - 10,0",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.057,
+        0.634,
+        0.884,
+        0.052
+      ]
+    },
+    {
+      "name": "Tiểu cầu",
+      "value": "195",
+      "unit": "G/L",
+      "refRange": "150 - 400",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.057,
+        0.706,
+        0.884,
+        0.052
+      ]
+    }
+  ],
+  "conclusion": "Giảm nặng hemoglobin và hồng cầu.",
+  "model": "gemini-3.5-flash-lite",
+  "recordedAt": "2026-12-18"
+}
