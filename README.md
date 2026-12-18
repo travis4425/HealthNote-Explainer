@@ -17,6 +17,10 @@ npm run test
 npm run build
 ```
 
+### Chấm độ đúng đọc ảnh (`eval/score.ts`)
+
+`npm run eval:score -- <thư mục kết quả>` so từng Mục với `fixtures/<id>.answer.json`. Quy tắc so sánh: tên không phân biệt hoa thường và khoảng trắng thừa; giá trị và đơn vị so từng chữ sau khi bỏ khoảng trắng thừa; **khoảng tham chiếu coi khoảng trắng quanh dấu gạch (`-`, `–`, `~`) là không đổi nghĩa** (`3,9 - 6,4` bằng `3,9-6,4`); dấu `<`, `>` và mọi chữ số khác vẫn phải khớp. Quy tắc thêm ngày 18/12/2026 sau khi vi-08 bị chấm sai chỉ vì khoảng trắng: số 97,6% tính lại thành 100% (41/41), không gọi lại Gemini. Trang `/accuracy` nêu quy tắc này.
+
 ## Biến môi trường
 
 Sao chép `.env.example` thành `.env.local` và điền giá trị trước khi chạy các tính năng gọi API ngoài. Danh sách biến và mô tả nằm trong [`.env.example`](.env.example).

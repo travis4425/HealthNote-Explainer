@@ -198,3 +198,23 @@ describe("eval/score.ts CLI", () => {
     }
   });
 });
+
+describe("quy tắc chuẩn hoá khoảng tham chiếu", () => {
+  const ans = (range: string): FixtureAnswer => ({
+    items: [{ name: "Glucose", value: "5,1", unit: "mmol/L", range }],
+  });
+  const res = (range: string): FixtureResult => ({
+    items: [{ name: "Glucose", value: "5,1", unit: "mmol/L", range }],
+  });
+
+  it("khoảng trắng quanh dấu gạch không đổi nghĩa", () => {
+    expect(scoreFixture(ans("3,9 - 6,4"), res("3,9-6,4")).accuracy).toBe(1);
+    expect(scoreFixture(ans("3,9-6,4"), res("3,9 – 6,4")).accuracy).toBe(1);
+    expect(scoreFixture(ans("3,9 ~ 6,4"), res("3,9~6,4")).accuracy).toBe(1);
+  });
+
+  it("số khác vẫn sai, dấu < và > không bị gộp", () => {
+    expect(scoreFixture(ans("3,9 - 6,4"), res("3,9-6,5")).accuracy).toBe(0);
+    expect(scoreFixture(ans("< 5,2"), res("> 5,2")).accuracy).toBe(0);
+  });
+});
