@@ -1,0 +1,72 @@
+{
+  "kind": "report",
+  "items": [
+    {
+      "name": "Glucose máu",
+      "value": "3,4",
+      "unit": "mmol/L",
+      "refRange": "3,9 - 6,4",
+      "flag": "L",
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.05,
+        0.55,
+        0.91,
+        0.06
+      ]
+    },
+    {
+      "name": "Acid uric",
+      "value": "465",
+      "unit": "µmol/L",
+      "refRange": "200 - 420",
+      "flag": "H",
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.05,
+        0.64,
+        0.91,
+        0.06
+      ]
+    },
+    {
+      "name": "AST (GOT)",
+      "value": "52",
+      "unit": "U/L",
+      "refRange": "< 37",
+      "flag": "H",
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.05,
+        0.73,
+        0.91,
+        0.06
+      ]
+    },
+    {
+      "name": "ALT (GPT)",
+      "value": "48",
+      "unit": "U/L",
+      "refRange": "< 41",
+      "flag": "H",
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.05,
+        0.82,
+        0.91,
+        0.06
+      ]
+    }
+  ],
+  "conclusion": "",
+  "model": "gemini-3.5-flash-lite",
+  "recordedAt": "2026-12-18"
+}

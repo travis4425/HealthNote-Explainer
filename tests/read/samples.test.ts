@@ -11,7 +11,7 @@ describe("samples", () => {
     expect(isSampleId("vi-11")).toBe(false);
   });
 
-  it("loads vi-01 png and derives prerecorded output from answer.json", async () => {
+  it("loads vi-01 png and loads the recorded real read (vi-01.read.json)", async () => {
     const sample = await loadSample("vi-01");
     expect(sample.id).toBe("vi-01");
     expect(sample.mime).toBe("image/png");
@@ -26,8 +26,11 @@ describe("samples", () => {
       flag: "H",
       criticalRange: null,
       specimen: "blood",
-      confidence: 1,
     });
+    expect(sample.prerecorded.model).toBe("gemini-3.5-flash-lite");
+    const { confidence } = sample.prerecorded.data.items[0];
+    expect(confidence).toBeGreaterThan(0);
+    expect(confidence).toBeLessThanOrEqual(1);
   });
 
   it("throws on invalid sampleId", async () => {

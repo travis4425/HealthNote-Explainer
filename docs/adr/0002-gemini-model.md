@@ -9,7 +9,7 @@ updated: 2026-12-10
 # ADR 0002: Gemini 3.8 Flash cố định phiên bản cho Bộ đọc ảnh và Bộ giải thích
 
 ## Status
-accepted. Travis quyết ngày 10/12/2026 (bước 4). Trả lời OQ-5. Điều kiện "bậc trả phí" và phần chi phí bị thay một phần bởi ADR 0007 (11/12/2026): chạy bậc miễn phí cho phiếu mẫu, nút chụp tắt trên prod. Vai trò Bộ giải thích lúc chạy được thay một phần bởi ADR 0006: lúc chạy chỉ còn viết lại Kết luận chữ.
+accepted. Travis quyết ngày 10/12/2026 (bước 4). Trả lời OQ-5. **Cập nhật 18/12/2026 (Travis chốt sau phép đo): reader là `gemini-3.5-flash-lite`, thay `gemini-3.8-flash` ở vai Bộ đọc ảnh** (xem mục "Cập nhật 18/12" cuối Decision). Điều kiện "bậc trả phí" và phần chi phí bị thay một phần bởi ADR 0007 (11/12/2026): chạy bậc miễn phí cho phiếu mẫu, nút chụp tắt trên prod. Vai trò Bộ giải thích lúc chạy được thay một phần bởi ADR 0006: lúc chạy chỉ còn viết lại Kết luận chữ.
 
 ## Context
 - Bộ đọc ảnh trích Mục và Kết luận chữ từ Ảnh phiếu; Bộ giải thích viết Lời giải thích từ Mục đã dò và Kho nguồn.
@@ -53,6 +53,11 @@ Chúng ta sẽ dùng **`gemini-3.8-flash` với tên phiên bản cố định**
   - Điều khoản cấm app "likely to be accessed by individuals under 18". App cần nêu rõ chỉ dành cho người từ 18 tuổi.
 
 Lý do: A cho chất lượng Flash mới nhất với giá thấp hơn B; C để ngỏ bằng một phép đo thay vì đoán.
+
+### Cập nhật 18/12/2026: Bộ đọc ảnh chuyển sang `gemini-3.5-flash-lite`
+- **Vì sao đổi:** `gemini-3.8-flash` mặc định thinking `medium` (không hỗ trợ `minimal`; `thinkingBudget` không còn từ dòng 3.5), lời gọi đọc vi-01 mất 21 s với `thinkingLevel: LOW`, sát hạn 25 s; ngày 18/12 cả 10 phiếu lỗi 502/504. Hạn mức free của 3.8-flash là RPD 20, của `gemini-3.5-flash-lite` là RPM 15, RPD 500.
+- **Phép đo 18/12/2026** (10 phiếu mẫu vi-01..10, cấu hình thinking mặc định của `gemini-3.5-flash-lite`, không đặt `thinkingConfig`; `responseJsonSchema` giữ nguyên): độ đúng theo `eval/score.ts` **97,6% (40/41 Mục)**, độ phủ 100%, 0 Mục thừa. Mục sai duy nhất là vi-08 khoảng tham chiếu `3,9-6,4` thay vì `3,9 - 6,4` (khác khoảng trắng, giá trị đúng). OKR-1 Good ≥ 95%: **đạt**. Thời gian mỗi lời gọi: trung vị **2,8 s**, lớn nhất 6,2 s (OKR-4 trung vị ≤ 15 s: **đạt**). Token trung bình 1.565 vào, 506 ra, tức **0,17 cent mỗi phiếu** theo giá niêm yết (0,30 / 2,50 USD mỗi triệu token; OKR-5 Good ≤ 2 cent: **đạt**). Lưu ý: 2 trong 10 lần gọi đầu trả 502 thoáng qua; thử lại thì qua. Mẫu 10 phiếu tự tạo, số liệu không đại diện mọi phiếu thật.
+- **Hệ quả:** đặt `GEMINI_MODEL_READER=gemini-3.5-flash-lite` ở Vercel và `.env.local`; mã mặc định trong `lib/server/reader.ts` đổi theo. Vai Bộ giải thích không còn gọi mô hình (ADR 0006), phần viết lại Kết luận chữ vẫn tuỳ chọn. Đổi mô hình là thay đổi phần đọc ảnh nên bộ đủ phải chạy lại (E05-REQ-06) trước khi ghi sẵn kết quả.
 
 ## Consequences
 - Dễ hơn: một mô hình, một bộ khoá, một chỗ thanh toán; số đo gắn với phiên bản cụ thể.

@@ -261,7 +261,7 @@ Phiên bản cụ thể chốt ở lát 0 bằng `create-next-app@latest` và gh
 | Tên | Vai trò |
 |---|---|
 | Next.js (App Router), TypeScript strict | Giao diện và route API (ADR 0001) |
-| `@google/genai` | Gọi Gemini; `gemini-3.8-flash` cố định qua biến môi trường (ADR 0002) |
+| `@google/genai` | Gọi Gemini; `gemini-3.5-flash-lite` cố định qua biến môi trường (ADR 0002, cập nhật 18/12) |
 | zod | Kiểm thân request, đầu ra mô hình, tệp `data/` |
 | Vitest | Unit test |
 | promptfoo | Bộ đo "không chẩn đoán" (E05) |

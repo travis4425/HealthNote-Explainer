@@ -44,7 +44,7 @@ Ba dự án Gemini (`prod`, `ci`, `local`), cả ba không gắn tài khoản th
 
 ### Hạn mức Gemini
 
-Bậc miễn phí, mô hình `gemini-3.8-flash`, đọc ở AI Studio ngày 11/12/2026: **RPM 5, RPD 20, TPM 250.000 mỗi dự án**. Hạn mức là trần cứng, hết thì Google trả lỗi và app trả `429 QUOTA_EXHAUSTED`; không có cảnh báo ngân sách vì không có thanh toán. Ngân sách "Đọc lại trực tiếp" của prod là 16 lời gọi mỗi ngày (chừa 4 làm lề). Chi tiết ở [ADR 0007](docs/adr/0007-che-do-demo-bac-mien-phi.md).
+Bậc miễn phí, mô hình `gemini-3.5-flash-lite`, đọc ở AI Studio ngày 18/12/2026: **RPM 15, RPD 500, TPM 250.000 mỗi dự án** (ADR 0002, 0007). Hạn mức là trần cứng, hết thì Google trả lỗi và app trả `429 QUOTA_EXHAUSTED`; không có cảnh báo ngân sách vì không có thanh toán. Ngân sách "Đọc lại trực tiếp" của prod là 400 lời gọi mỗi ngày (chừa 100 làm lề). Chi tiết ở [ADR 0007](docs/adr/0007-che-do-demo-bac-mien-phi.md).
 
 ### Xoay khoá khi lộ (K7)
 

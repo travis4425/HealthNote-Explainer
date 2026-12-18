@@ -1,0 +1,49 @@
+{
+  "model": "deepseek-reasoner",
+  "base": "main",
+  "findings": [
+    {
+      "severity": "TRUNG",
+      "confidence": 88,
+      "file": "scripts/run-live.mjs",
+      "line": 9,
+      "title": "Model dự phòng vẫn là gemini-3.8-flash, ghi sai nhãn kết quả",
+      "scenario": "Khi chạy script mà GEMINI_MODEL_READER không được nạp (thiếu trong .env.local), server dùng mặc định mới gemini-3.5-flash-lite nhưng script ghi model: \"gemini-3.8-flash\" vào fixtures/<id>.read.json; nhãn \"chạy bằng <mô hình>\" và dấu vân tay bộ đo bị sai.",
+      "fix": "Đổi fallback thành gemini-3.5-flash-lite hoặc dùng đúng model server trả về, không ghi đè bằng giá trị env/mặc định.",
+      "luot": 1
+    },
+    {
+      "severity": "TRUNG",
+      "confidence": 80,
+      "file": "README.md",
+      "line": 47,
+      "title": "README vẫn ghi ngân sách prod 16 lượt/ngày",
+      "scenario": "Dòng chỉnh sửa cập nhật mô hình/RPD 500 nhưng vẫn giữ \"Ngân sách Đọc lại trực tiếp của prod là 16 lời gọi mỗi ngày (chừa 4 làm lề)\", trái với DAILY_LIVE_CALL_BUDGET = 400 và ADR 0007 (chừa 100 trong RPD 500); người vận hành hiểu sai hạn mức.",
+      "fix": "Sửa thành 400 lời gọi/ngày (chừa 100 trong RPD 500).",
+      "luot": 1
+    },
+    {
+      "severity": "TRUNG",
+      "confidence": 75,
+      "file": "scripts/run-live.mjs",
+      "line": 25,
+      "title": "Lỗi 502 bị bỏ qua, không thử lại, dễ trộn phiên bản",
+      "scenario": "ADR ghi 2/10 lần gọi đầu gặp 502 thoáng qua, nhưng script chỉ log FAIL rồi continue, không thử lại và vẫn thoát 0; nếu phiếu đó đã có <id>.read.json cũ, file cũ ở phiên bản mô hình trước còn lại trong khi các phiếu khác đã ghi lại, trộn kết quả khác phiên bản.",
+      "fix": "Thử lại có backoff/jitter cho lỗi tạm thời và thoát mã khác 0 (không giữ file cũ) khi một phiếu thất bại.",
+      "luot": 1
+    }
+  ],
+  "checks": [
+    "Trên Vercel prod và .env.example, GEMINI_MODEL_READER/GEMINI_MODEL_TEXT có còn đặt gemini-3.8-flash không, và nhánh viết lại Kết luận chữ dùng model nào?",
+    "Nhánh viết lại Kết luận chữ của /api/v1/explain (kể cả khi ENABLE_CAPTURE=0) có được tính vào ngân sách 400 lời gọi/ngày không?",
+    "Có test hoặc thành phần UI nào khác còn hard-code ngân sách 16 lượt hoặc tên gemini-3.8-flash sẽ lệch/vỡ sau thay đổi này không?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 43295,
+    "completion": 28649,
+    "cacheHit": 0
+  },
+  "seconds": 195,
+  "failed": 0
+}
