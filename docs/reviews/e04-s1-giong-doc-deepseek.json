@@ -1,0 +1,18 @@
+{
+  "model": "deepseek-chat",
+  "base": "main",
+  "findings": [],
+  "checks": [
+    "Trong môi trường test, `SpeechSynthesisUtterance` có tồn tại không (nếu có, `createUtterance` trả về instance thật và gán `utterance.voice = voice` có thể ném TypeError khi voice là object giả không phải SpeechSynthesisVoice)?",
+    "`useSyncExternalStore` với `getSnapshot` gọi `isSupported` trả về boolean ổn định; nhưng `subscribe` tạo closure mới mỗi render — có gây re-subscribe liên tục hoặc rò listener `voiceschanged` trong thực tế không?",
+    "`LANGS` trong `@/i18n` có đúng 5 ngôn ngữ khớp `Record<Lang, SpeechMessages>` không?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 12296,
+    "completion": 186,
+    "cacheHit": 0
+  },
+  "seconds": 2,
+  "failed": 0
+}
