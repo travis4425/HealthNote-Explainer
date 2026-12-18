@@ -14,6 +14,12 @@ export function AccuracyView({ report, lang }: { report: Report; lang: Lang }) {
     [t.fixtures, String(report.fixtureCount)],
     [t.read, ratio(report.read.correct, report.read.total)],
     [t.dangerMissed, ratio(report.dangerMissed.missed, report.dangerMissed.total)],
+    ...(report.baseline
+      ? ([[
+          t.dangerMissedBefore,
+          `${ratio(report.baseline.dangerMissed.missed, report.baseline.dangerMissed.total)} (${report.baseline.promptVersion}, ${report.baseline.fixtureCount}, ${report.baseline.runDate})`,
+        ]] as [string, string][])
+      : []),
     [t.falseCritical, ratio(report.falseCritical.count, report.falseCritical.total)],
     [t.betweenThresholds, String(report.betweenThresholds.count)],
     [t.prewritten, ratio(report.nonDiagnosis.prewritten.violations, report.nonDiagnosis.prewritten.total)],

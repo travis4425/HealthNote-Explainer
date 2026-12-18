@@ -213,6 +213,8 @@ const runDate = new Date().toISOString().slice(0, 10);
 
 const safetyEval = evaluateSafety(answers, safety);
 
+const baselinePath = path.join("eval", "report", "baseline.json");
+const baseline = fs.existsSync(baselinePath) ? JSON.parse(fs.readFileSync(baselinePath, "utf8")) : null;
 const report = buildReport({
   runDate,
   model,
@@ -229,7 +231,10 @@ const report = buildReport({
   score,
 });
 
-fs.writeFileSync("eval/report/latest.json", JSON.stringify(report, null, 2) + "\n");
+fs.writeFileSync(
+  "eval/report/latest.json",
+  JSON.stringify(baseline ? { ...report, baseline } : report, null, 2) + "\n",
+);
 
 const pct = (part, total) => (total > 0 ? `${((part / total) * 100).toFixed(1)}%` : "-");
 process.stdout.write("\nid     | items   | acc    | safety (got / expected)\n");

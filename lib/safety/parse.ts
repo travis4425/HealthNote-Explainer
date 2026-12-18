@@ -60,3 +60,34 @@ export function parseRange(raw: string | null): ParsedRange | null {
   if (bound.kind !== "bound" || bound.values.length !== 1) return null;
   return bound.op.startsWith("<") ? { high: bound.values[0], ...unit } : { low: bound.values[0], ...unit };
 }
+
+// Ngưỡng nguy hiểm in hai phía trong một ô: "≤ 2,5 / ≥ 6,5", "<2.5 or >6.5", "2.5以下 / 6.5以上".
+// Chỉ nhận đúng hai vế, mỗi vế một cận (một thấp, một cao), thấp < cao, đơn vị (nếu có) trùng nhau.
+// Mọi dạng không chắc trả null để người gọi rơi về parseRange rồi về Bảng ngưỡng.
+const pairSeparator = /\s*(?:\s\/\s(?=[\d<>≤≥=])|\/(?=\s*[<>≤≥=])|;|\||、|\s(?:or|hoặc)\s|または|又は|或)\s*/u;
+const jaBound: Record<string, string> = { 以下: "<=", 未満: "<", 以上: ">=", 超: ">" };
+
+function boundPart(part: string): ParsedRange | null {
+  const ja = /^(\d[\d.,]*)\s*(以下|未満|以上|超)\s*(.*)$/u.exec(part);
+  return parseRange(ja ? `${jaBound[ja[2]]} ${ja[1]} ${ja[3]}`.trim() : part);
+}
+
+export function parseCriticalRange(raw: string | null): ParsedRange | null {
+  if (!raw) return null;
+  // Nhãn đầu dòng ("Critical:", "Nguy hiểm:") không chứa số hay dấu so sánh thì bỏ.
+  const text = raw.trim().replace(/^[^\d<>≤≥=]*[:：]\s*/u, "");
+  const parts = text.split(pairSeparator);
+  if (parts.length !== 2) return parseRange(raw);
+  const [a, b] = parts.map(boundPart);
+  if (!a || !b) return parseRange(raw);
+  // Vế "≤ x" đọc thành { high: x } (cận dưới nguy hiểm); vế "≥ y" đọc thành { low: y } (cận trên nguy hiểm).
+  const lowSide = [a, b].find((p) => p.high !== undefined && p.low === undefined);
+  const highSide = [a, b].find((p) => p.low !== undefined && p.high === undefined);
+  if (!lowSide || !highSide || lowSide === highSide) return parseRange(raw);
+  const low = lowSide.high as number;
+  const high = highSide.low as number;
+  if (!(low < high)) return parseRange(raw);
+  if (a.unit && b.unit && a.unit !== b.unit) return parseRange(raw);
+  const unit = a.unit ?? b.unit;
+  return { low, high, ...(unit ? { unit } : {}) };
+}

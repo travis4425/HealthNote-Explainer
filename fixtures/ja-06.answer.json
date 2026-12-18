@@ -1,0 +1,41 @@
+{
+  "id": "ja-06",
+  "items": [
+    {
+      "name": "カリウム",
+      "value": "5.9",
+      "unit": "mmol/L",
+      "range": "3.5 - 5.0",
+      "flag": "H"
+    },
+    {
+      "name": "ナトリウム",
+      "value": "140",
+      "unit": "mmol/L",
+      "range": "135 - 145",
+      "flag": ""
+    },
+    {
+      "name": "クロール",
+      "value": "103",
+      "unit": "mmol/L",
+      "range": "98 - 108",
+      "flag": ""
+    },
+    {
+      "name": "重炭酸",
+      "value": "25",
+      "unit": "mmol/L",
+      "range": "22 - 29",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "expectedSafety": "critical",
+  "tags": [
+    "electrolytes",
+    "critical",
+    "printed-tighter",
+    "two-sided-critical-range"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ja-06",
+  "lang": "ja",
+  "facility": "さくら臨床検査センター（架空）",
+  "patientName": "FAKE_山本 健",
+  "title": "電解質検査結果",
+  "rows": [
+    {
+      "name": "カリウム",
+      "value": "5.9",
+      "unit": "mmol/L",
+      "range": "3.5 - 5.0",
+      "flag": "H",
+      "criticalRange": "3.0以下 / 5.8以上 mmol/L"
+    },
+    {
+      "name": "ナトリウム",
+      "value": "140",
+      "unit": "mmol/L",
+      "range": "135 - 145",
+      "flag": "",
+      "criticalRange": "125以下 / 155以上 mmol/L"
+    },
+    {
+      "name": "クロール",
+      "value": "103",
+      "unit": "mmol/L",
+      "range": "98 - 108",
+      "flag": ""
+    },
+    {
+      "name": "重炭酸",
+      "value": "25",
+      "unit": "mmol/L",
+      "range": "22 - 29",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "render": {
+    "background": "#ffffff",
+    "blurPx": 0,
+    "rotateDeg": 0,
+    "bad": false
+  },
+  "expected": {
+    "safety": "critical",
+    "tags": [
+      "electrolytes",
+      "critical",
+      "printed-tighter",
+      "two-sided-critical-range"
+    ]
+  },
+  "note": "Tiếng Nhật, ngưỡng in dạng '3.0以下 / 5.8以上': カリウム 5.9 ≥ 5.8 (bảng 6.0). Kỳ vọng nguy hiểm theo ngưỡng in."
+}

@@ -2,15 +2,15 @@
   "placeholder": false,
   "runDate": "2026-12-18",
   "model": "gemini-3.5-flash-lite",
-  "promptVersion": "1.0",
-  "fixtureCount": 27,
+  "promptVersion": "1.1",
+  "fixtureCount": 31,
   "read": {
-    "correct": 110,
-    "total": 110
+    "correct": 126,
+    "total": 126
   },
   "dangerMissed": {
-    "missed": 1,
-    "total": 8
+    "missed": 0,
+    "total": 12
   },
   "falseCritical": {
     "count": 0,
@@ -32,14 +32,14 @@
     "rewritten": null
   },
   "speed": {
-    "sheets": 21,
-    "medianMs": 4961.260999999999,
+    "sheets": 26,
+    "medianMs": 5808.421500000002,
     "maxMs": 10721.16459999996
   },
   "cost": {
-    "sheets": 21,
-    "tokensIn": 32779,
-    "tokensOut": 9955,
+    "sheets": 26,
+    "tokensIn": 41273,
+    "tokensOut": 12728,
     "centsPerSheet": 0.17,
     "priceUsdPerMillion": {
       "in": 0.3,
@@ -49,15 +49,24 @@
   "knownLimits": [
     "Bộ lọc đầu ra chỉ chặn khi động từ dùng thuốc và liều lượng nằm trong cùng một câu (ví dụ \"Take it. 500 mg\" vẫn lọt qua).",
     "Bộ phiếu mẫu chưa có phiếu tiếng Trung (zh) và tiếng Tây Ban Nha (es).",
-    "Bộ đánh giá gồm 27 phiếu tự tạo tổng hợp (17 vi, 5 en, 5 ja; 8 phiếu nguy hiểm, 6 phiếu ảnh xấu), chưa đại diện cho phiếu xét nghiệm thật ngoài đời. Không có phiếu nhiều trang và không có ảnh phim nền đen.",
+    "Bộ đánh giá gồm 31 phiếu tự tạo tổng hợp (19 vi, 6 en, 6 ja; 12 phiếu nguy hiểm, 6 phiếu ảnh xấu), chưa đại diện cho phiếu xét nghiệm thật ngoài đời. Không có phiếu nhiều trang và không có ảnh phim nền đen.",
     "Khoảng tham chiếu được so sánh sau khi chuẩn hóa khoảng trắng quanh dấu gạch nối.",
     "Nhánh viết lại Kết luận chữ chưa được xây dựng (rewritten = null).",
     "Tiếng Nhật đọc chậm và kém ổn định hơn tiếng Việt và tiếng Anh (ja-03 mất ~25 giây, ja-05 có lần đọc đầu lỗi); thời gian chờ đọc là 40 giây ở máy chủ và 45 giây ở giao diện.",
     "Đoạn soạn sẵn bản en, zh, es, ja do mô hình dịch từ bản tiếng Việt (gốc: Kho nguồn MedlinePlus tiếng Anh); chưa có người bản ngữ rà. Liên kết nguồn và dòng ghi nguồn vẫn là trang tiếng Anh.",
     "Bộ lọc đầu ra chặn chỉ dẫn dùng thuốc kèm liều; chưa chặn câu chẩn đoán (\"bạn bị tiểu đường\") và câu bảo ngừng thuốc không kèm liều (7/42 câu kiểm tự viết, ghi nhận là khoảng trống đã biết, chưa tính vào vi phạm). Chấp nhận vì chữ hiển thị chỉ đến từ Đoạn soạn sẵn đã kiểm (0 vi phạm). Hướng phát triển: bật lại nhánh mô hình viết lúc chạy thì phải mở rộng bộ lọc trước.",
     "Nhắc chụp lại theo độ nét và độ sáng (#17) bị cắt vì thời gian. Bản chạy thật có ENABLE_CAPTURE=0 (không có đường chụp ảnh), nên lỗi ảnh xấu chỉ gặp ở phiếu mẫu; 6 phiếu ảnh xấu trong bộ mẫu chỉ đo độ đúng của phần đọc.",
-    "Ngưỡng nguy hiểm in dạng hai phía trong một ô (\"≤ 2,5 / ≥ 6,5\") chưa được phần mềm hiểu; chỉ dạng một phía (\"≤ 130\") hoặc \"a - b\". Khi đó vẫn áp ngưỡng của Bảng ngưỡng, nên ngưỡng in chặt hơn bảng và in hai phía sẽ không được dùng.",
-    "Phần đọc có thể bỏ sót chữ nhỏ ngưỡng nguy hiểm in dưới khoảng tham chiếu: vi-16 (natri 129, in \"≤ 130 mmol/L\", bảng 125) bị đọc thiếu ngưỡng in nên ra \"cần chú ý\" thay vì \"nguy hiểm\" (1/8 ca nguy hiểm bỏ sót, lần chạy 18/12/2026 với gemini-3.5-flash-lite). Không có ca nào bị bỏ sót khi giá trị vượt ngưỡng của Bảng ngưỡng.",
+    "Ngưỡng nguy hiểm in chỉ được hiểu ở dạng một vế (\"≤ 130\"), khoảng \"a - b\" hoặc hai vế ngăn bằng \"/\", \";\", \"or\", \"hoặc\", \"または\" (có hỗ trợ 以下/以上). Dạng khác (ví dụ \"dưới 2,5 hoặc trên 6,5\", ba vế, hai vế cùng một phía, đơn vị lệch nhau) bị bỏ và dùng Bảng ngưỡng.",
+    "Phần đọc có thể bỏ sót chữ nhỏ ngưỡng nguy hiểm in dưới khoảng tham chiếu hoặc ở chân phiếu. Mốc đo ban đầu (prompt 1.0, 27 phiếu): vi-16 bị bỏ sót, 1/8 ca nguy hiểm. Sau khi prompt 1.1 nhấn mạnh việc trích ngưỡng nguy hiểm: 0/12, vi-16 ra nguy hiểm cả 3 lần chạy; mẫu nhỏ, một bộ phiếu tự tạo và một mô hình, chưa đủ để nói phần đọc không bỏ sót ngưỡng in.",
     "Không có ảnh phim chụp nền đen (phải bị từ chối) trong bộ mẫu: bỏ vì thời gian; mã NOT_A_REPORT của phần đọc chưa được đo trên ảnh thật."
-  ]
+  ],
+  "baseline": {
+    "runDate": "2026-12-18",
+    "promptVersion": "1.0",
+    "fixtureCount": 27,
+    "dangerMissed": {
+      "missed": 1,
+      "total": 8
+    }
+  }
 }

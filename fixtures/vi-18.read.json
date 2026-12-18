@@ -1,0 +1,72 @@
+{
+  "kind": "report",
+  "items": [
+    {
+      "name": "Natri",
+      "value": "128",
+      "unit": "mmol/L",
+      "refRange": "135 - 145",
+      "flag": "L",
+      "criticalRange": "≤ 130 / ≥ 155 mmol/L",
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.059,
+        0.559,
+        0.902,
+        0.059
+      ]
+    },
+    {
+      "name": "Kali",
+      "value": "4,0",
+      "unit": "mmol/L",
+      "refRange": "3,5 - 5,0",
+      "flag": null,
+      "criticalRange": "≤ 3,0 / ≥ 6,0 mmol/L",
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.059,
+        0.638,
+        0.902,
+        0.059
+      ]
+    },
+    {
+      "name": "Clorua",
+      "value": "98",
+      "unit": "mmol/L",
+      "refRange": "98 - 107",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.059,
+        0.738,
+        0.902,
+        0.059
+      ]
+    },
+    {
+      "name": "Bicarbonat",
+      "value": "24",
+      "unit": "mmol/L",
+      "refRange": "22 - 29",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.059,
+        0.835,
+        0.902,
+        0.059
+      ]
+    }
+  ],
+  "conclusion": "",
+  "model": "gemini-3.5-flash-lite",
+  "recordedAt": "2026-12-18"
+}

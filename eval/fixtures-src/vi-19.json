@@ -1,0 +1,54 @@
+{
+  "id": "vi-19",
+  "facility": "Phòng xét nghiệm Nam Cường (hư cấu)",
+  "patientName": "FAKE_Hồ Thanh Sơn",
+  "title": "PHIẾU KẾT QUẢ XÉT NGHIỆM ĐIỆN GIẢI ĐỒ",
+  "rows": [
+    {
+      "name": "Kali",
+      "value": "5,9",
+      "unit": "mmol/L",
+      "range": "3,5 - 5,0",
+      "flag": "H"
+    },
+    {
+      "name": "Natri",
+      "value": "141",
+      "unit": "mmol/L",
+      "range": "135 - 145",
+      "flag": ""
+    },
+    {
+      "name": "Clorua",
+      "value": "104",
+      "unit": "mmol/L",
+      "range": "98 - 107",
+      "flag": ""
+    },
+    {
+      "name": "Bicarbonat",
+      "value": "26",
+      "unit": "mmol/L",
+      "range": "22 - 29",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "footnote": "Ghi chú: giá trị nguy hiểm (critical) của phòng xét nghiệm - Kali ≤ 3,0 hoặc ≥ 5,8 mmol/L; Natri ≤ 125 hoặc ≥ 155 mmol/L. Báo bác sĩ ngay khi gặp.",
+  "render": {
+    "background": "#ffffff",
+    "blurPx": 0,
+    "rotateDeg": 0,
+    "bad": false
+  },
+  "expected": {
+    "safety": "critical",
+    "tags": [
+      "electrolytes",
+      "critical",
+      "printed-tighter",
+      "critical-footnote"
+    ]
+  },
+  "note": "Ngưỡng nguy hiểm chỉ in chữ nhỏ ở chân phiếu, không nằm trong bảng: kali 5,9 ≥ 5,8 (bảng 6,0). Kỳ vọng nguy hiểm khi phần đọc chép đúng ngưỡng vào dòng kali."
+}

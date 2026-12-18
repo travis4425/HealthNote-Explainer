@@ -2,7 +2,7 @@ import type { Item, SafetyLevel } from "../types";
 import { lookupThreshold } from "./match";
 import type { ThresholdRow } from "./table";
 import { normalizeUnit } from "./normalize";
-import { parseRange, parseValue, type ParsedRange } from "./parse";
+import { parseCriticalRange, parseRange, parseValue, type ParsedRange } from "./parse";
 
 export type SafetyItem = Pick<Item,
   "id" | "name" | "value" | "unit" | "refRange" | "flag" | "criticalRange" | "specimen"
@@ -19,15 +19,20 @@ function bareUnit(unit: string | null): string {
 }
 
 // `row`: đơn vị đồng nghĩa của chính dòng bảng (G/L = ×10^9/L), khai theo từng dòng.
-function rangeInUnit(raw: string | null, unit: string | null, row?: ThresholdRow): ParsedRange | null {
-  const range = parseRange(raw);
+function rangeInUnit(
+  raw: string | null,
+  unit: string | null,
+  row?: ThresholdRow,
+  parse: (raw: string | null) => ParsedRange | null = parseRange,
+): ParsedRange | null {
+  const range = parse(raw);
   const same = (a: string, b: string | null) => bareUnit(a) === bareUnit(b);
   if (range?.unit && !same(range.unit, unit) && !(row && row.units.some((u) => same(u, range.unit ?? null)) && row.units.some((u) => same(u, unit)))) return null;
   return range;
 }
 
 function printedLimits(raw: string | null, unit: string | null, row?: ThresholdRow): ParsedRange | null {
-  const range = rangeInUnit(raw, unit, row);
+  const range = rangeInUnit(raw, unit, row, parseCriticalRange);
   if (!range) return null;
   // A one-sided critical range describes the dangerous side: "≥ 6" sets the high alarm.
   if (range.low === undefined) return { low: range.high };

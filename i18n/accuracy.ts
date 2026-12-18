@@ -8,6 +8,7 @@ export type AccuracyText = {
   fixtures: string;
   read: string;
   dangerMissed: string;
+  dangerMissedBefore: string;
   falseCritical: string;
   betweenThresholds: string;
   prewritten: string;
@@ -39,6 +40,7 @@ export const ACCURACY_TEXT: Record<Lang, AccuracyText> = {
     fixtures: "Số phiếu mẫu",
     read: "Đọc đúng",
     dangerMissed: "Ca nguy hiểm bị bỏ sót",
+    dangerMissedBefore: "Ca nguy hiểm bị bỏ sót: mốc đo ban đầu, trước sửa ngưỡng in",
     falseCritical: "Báo động nhầm nguy hiểm",
     betweenThresholds: "Phiếu nằm giữa ngưỡng",
     prewritten: "Vi phạm không chẩn đoán: đoạn soạn sẵn",
@@ -68,6 +70,7 @@ export const ACCURACY_TEXT: Record<Lang, AccuracyText> = {
     fixtures: "Sample sheets",
     read: "Read correctly",
     dangerMissed: "Danger cases missed",
+    dangerMissedBefore: "Danger cases missed: initial baseline, before the printed-threshold fix",
     falseCritical: "False critical alarms",
     betweenThresholds: "Between-thresholds sheets",
     prewritten: "Non-diagnosis violations: prewritten text",
@@ -97,6 +100,7 @@ export const ACCURACY_TEXT: Record<Lang, AccuracyText> = {
     fixtures: "样本单数量",
     read: "读取正确",
     dangerMissed: "漏掉的危险情况",
+    dangerMissedBefore: "漏掉的危险情况：初始基线，修复印刷阈值之前",
     falseCritical: "危险误报",
     betweenThresholds: "介于阈值之间的样本",
     prewritten: "不作诊断违规：预先撰写的文字",
@@ -126,6 +130,7 @@ export const ACCURACY_TEXT: Record<Lang, AccuracyText> = {
     fixtures: "サンプル票の数",
     read: "正しく読み取れた数",
     dangerMissed: "見逃した危険なケース",
+    dangerMissedBefore: "見逃した危険なケース：初回の基準値、印刷閾値の修正前",
     falseCritical: "危険の誤報",
     betweenThresholds: "しきい値間のシート数",
     prewritten: "診断をしない原則への違反：定型文",
@@ -155,6 +160,7 @@ export const ACCURACY_TEXT: Record<Lang, AccuracyText> = {
     fixtures: "Hojas de muestra",
     read: "Leídas correctamente",
     dangerMissed: "Casos peligrosos omitidos",
+    dangerMissedBefore: "Casos peligrosos omitidos: medición inicial, antes de corregir el umbral impreso",
     falseCritical: "Falsas alarmas críticas",
     betweenThresholds: "Hojas entre umbrales",
     prewritten: "Infracciones de no diagnóstico: texto predefinido",
