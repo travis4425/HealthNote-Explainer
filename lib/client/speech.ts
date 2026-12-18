@@ -32,7 +32,7 @@ const FEMALE_NAME_HINT =
 // Cấu hình giọng (data/voices.json): đổi sau buổi thử (OQ-E04-1) mà không sửa code.
 const VOICE_CONFIG = voiceConfig as { pitchSemitones: number; preferredFemale: Record<Lang, string[]> };
 // Hạ pitch theo nửa cung: 2^(-1/12) ≈ 0,9439.
-const LOWER_PITCH = 2 ** (VOICE_CONFIG.pitchSemitones / 12);
+const LOWER_PITCH = 2 ** (Math.min(12, Math.max(-12, VOICE_CONFIG.pitchSemitones)) / 12);
 
 function defaultSynth(): SpeechSynthesisLike | null {
   if (typeof window === "undefined") return null;
@@ -78,7 +78,7 @@ export function pickVoice(lang: Lang, synth: SpeechSynthesisLike | null = defaul
   for (const target of targets) {
     const matching = localVoices.filter((v) => matchesTag(v.lang, target));
     if (matching.length === 0) continue;
-    const preferred = VOICE_CONFIG.preferredFemale[lang].map((n) => n.toLowerCase());
+    const preferred = (VOICE_CONFIG.preferredFemale[lang] ?? []).map((n) => n.toLowerCase());
     const listed = matching.find((v) => preferred.some((n) => (v.name ?? "").toLowerCase().includes(n)));
     if (listed) return listed;
     const female = matching.find((v) => FEMALE_NAME_HINT.test(v.name ?? ""));
