@@ -41,6 +41,7 @@ export const es: Messages = {
   readingD: "La app está leyendo el informe. Suele tardar menos de 30 segundos.",
   prerecorded: "Resultado grabado de antemano, ejecutado con {model} el {date}",
   prerecordedNoMeta: "Resultado grabado de antemano",
+  liveOverloaded: "La IA está sobrecargada; este es el resultado grabado de antemano. Inténtalo de nuevo más tarde.",
   liveBtn: "Volver a leer en directo con IA",
   liveLeft: "quedan {n} hoy (estimado)",
   liveOff: "Hoy no quedan lecturas en directo.",

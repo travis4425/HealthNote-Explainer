@@ -41,6 +41,7 @@ export const vi: Messages = {
   readingD: "App đang đọc phiếu. Việc này thường dưới 30 giây.",
   prerecorded: "Kết quả ghi sẵn, chạy bằng {model} ngày {date}",
   prerecordedNoMeta: "Kết quả ghi sẵn",
+  liveOverloaded: "AI đang quá tải, đây là kết quả ghi sẵn. Hãy thử đọc lại sau.",
   liveBtn: "Đọc lại trực tiếp bằng AI",
   liveLeft: "còn {n} lượt hôm nay (ước tính)",
   liveOff: "Đã hết lượt đọc trực tiếp hôm nay.",

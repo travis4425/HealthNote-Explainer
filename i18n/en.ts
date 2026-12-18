@@ -41,6 +41,7 @@ export const en: Messages = {
   readingD: "The app is reading the sheet. This usually takes under 30 seconds.",
   prerecorded: "Pre-recorded result, run with {model} on {date}",
   prerecordedNoMeta: "Pre-recorded result",
+  liveOverloaded: "The AI is overloaded right now, so this is the pre-recorded result. Please try again later.",
   liveBtn: "Read again live with AI",
   liveLeft: "{n} left today (estimate)",
   liveOff: "No live reads left today.",
