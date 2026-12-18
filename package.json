@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "eval:score": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON eval/score.ts"
+    "eval:score": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON eval/score.ts",
+    "eval": "node scripts/eval.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.9.0",
