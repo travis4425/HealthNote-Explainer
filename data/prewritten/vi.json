@@ -1,0 +1,389 @@
+{
+  "medlineplus-potassium": {
+    "phonetic": "ca-li",
+    "high": {
+      "whatIs": "Xét nghiệm này đo lượng kali trong máu, một chất điện giải giúp điều hòa nước, cơ bắp và thần kinh. Kết quả cao hơn khoảng in trên phiếu có thể do nhiều nguyên nhân khác nhau.",
+      "questions": [
+        "Vì sao chỉ số kali của tôi cao hơn khoảng in trên phiếu?",
+        "Tôi có cần xét nghiệm lại hoặc kiểm tra thêm chức năng thận không?"
+      ]
+    },
+    "low": {
+      "whatIs": "Xét nghiệm này đo lượng kali trong máu, chất giúp tim, cơ bắp và dây thần kinh hoạt động ổn định. Kết quả thấp hơn khoảng in trên phiếu có thể xuất phát từ nhiều nguyên nhân.",
+      "questions": [
+        "Điều gì có thể khiến chỉ số kali của tôi thấp hơn khoảng in trên phiếu?",
+        "Tôi cần theo dõi thêm dấu hiệu nào hoặc làm xét nghiệm nào tiếp theo?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Xét nghiệm này đo lượng kali trong máu, một chất điện giải hỗ trợ hoạt động của tim, cơ và thần kinh. Kết quả nằm trong khoảng in trên phiếu vẫn cần được bác sĩ xem cùng hồ sơ sức khỏe của bạn.",
+      "questions": [
+        "Kết quả kali này có ý nghĩa gì khi xem cùng các chỉ số khác của tôi?",
+        "Bao lâu tôi nên kiểm tra lại chỉ số kali?"
+      ]
+    }
+  },
+  "medlineplus-sodium": {
+    "phonetic": "na-tri",
+    "high": {
+      "whatIs": "Xét nghiệm này đo lượng natri trong máu, chất điện giải giúp cân bằng lượng nước, axit và hoạt động thần kinh. Kết quả cao hơn khoảng in trên phiếu có thể do nhiều nguyên nhân.",
+      "questions": [
+        "Vì sao chỉ số natri của tôi cao hơn khoảng in trên phiếu?",
+        "Kết quả này có liên quan đến lượng nước trong cơ thể hay chức năng thận không?"
+      ]
+    },
+    "low": {
+      "whatIs": "Xét nghiệm này đo lượng natri trong máu, một khoáng chất giúp cơ thể giữ cân bằng dịch và hỗ trợ cơ bắp. Kết quả thấp hơn khoảng in trên phiếu có thể do nhiều nguyên nhân khác nhau.",
+      "questions": [
+        "Nguyên nhân nào có thể làm natri trong máu tôi thấp hơn khoảng in trên phiếu?",
+        "Tôi có cần làm thêm xét nghiệm để đánh giá chỉ số này không?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Xét nghiệm này đo lượng natri trong máu, chất điện giải giúp kiểm soát lượng dịch và hoạt động thần kinh. Kết quả nằm trong khoảng in trên phiếu cần được bác sĩ đối chiếu với tình trạng chung của bạn.",
+      "questions": [
+        "Chỉ số natri này nói lên điều gì khi kết hợp với các xét nghiệm khác?",
+        "Tôi có cần lưu ý gì khi theo dõi chỉ số này về sau không?"
+      ]
+    }
+  },
+  "medlineplus-glucose": {
+    "phonetic": "glu-cô-xơ",
+    "high": {
+      "whatIs": "Xét nghiệm này đo lượng đường glucose trong máu, nguồn năng lượng chính của cơ thể từ thức ăn. Kết quả cao hơn khoảng in trên phiếu có thể có nhiều nguyên nhân khác nhau.",
+      "questions": [
+        "Vì sao đường huyết của tôi cao hơn khoảng in trên phiếu?",
+        "Việc tôi đã ăn hay nhịn ăn trước khi lấy máu có ảnh hưởng đến kết quả không?",
+        "Tôi có cần làm thêm xét nghiệm đường huyết khác để kiểm tra rõ hơn không?"
+      ]
+    },
+    "low": {
+      "whatIs": "Xét nghiệm này đo lượng đường glucose trong máu, nguồn năng lượng giúp các tế bào hoạt động. Kết quả thấp hơn khoảng in trên phiếu có thể xảy ra vì nhiều nguyên nhân.",
+      "questions": [
+        "Điều gì có thể khiến đường huyết của tôi thấp hơn khoảng in trên phiếu?",
+        "Tôi cần chú ý dấu hiệu nào và có cần kiểm tra lại chỉ số này không?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Xét nghiệm này đo lượng đường glucose trong máu, nguồn năng lượng chính cho cơ thể. Kết quả nằm trong khoảng in trên phiếu vẫn cần bác sĩ xem xét cùng thời điểm lấy máu của bạn.",
+      "questions": [
+        "Kết quả đường huyết này có phù hợp với tình trạng nhịn ăn hay sau ăn của tôi không?",
+        "Khi nào tôi nên kiểm tra lại đường huyết?"
+      ]
+    }
+  },
+  "medlineplus-calcium": {
+    "phonetic": "can-xi",
+    "high": {
+      "whatIs": "Xét nghiệm này đo lượng canxi trong máu, khoáng chất cần cho xương, răng, tim và thần kinh. Kết quả cao hơn khoảng in trên phiếu có thể liên quan đến nhiều nguyên nhân.",
+      "questions": [
+        "Vì sao chỉ số canxi của tôi cao hơn khoảng in trên phiếu?",
+        "Tôi có cần kiểm tra thêm tuyến giáp, tuyến cận giáp hay thận không?"
+      ]
+    },
+    "low": {
+      "whatIs": "Xét nghiệm này đo lượng canxi trong máu, khoáng chất giúp dây thần kinh, cơ bắp và tim hoạt động. Kết quả thấp hơn khoảng in trên phiếu có thể do nhiều nguyên nhân khác nhau.",
+      "questions": [
+        "Nguyên nhân nào có thể làm canxi máu của tôi thấp hơn khoảng in trên phiếu?",
+        "Bác sĩ có đề nghị làm thêm xét nghiệm nào khác để tìm hiểu thêm không?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Xét nghiệm này đo lượng canxi trong máu, khoáng chất quan trọng cho xương, tim, cơ và thần kinh. Kết quả nằm trong khoảng in trên phiếu vẫn cần được bác sĩ đánh giá cùng các chỉ số khác.",
+      "questions": [
+        "Kết quả canxi này có ý nghĩa gì đối với sức khỏe xương và cơ thể của tôi?",
+        "Tôi có cần theo dõi thêm chỉ số nào đi kèm với canxi không?"
+      ]
+    }
+  },
+  "medlineplus-hemoglobin": {
+    "phonetic": "hê-mô-glô-bin",
+    "high": {
+      "whatIs": "Xét nghiệm này đo lượng hemoglobin, loại protein giàu sắt trong hồng cầu giúp mang oxy đi khắp cơ thể. Kết quả cao hơn khoảng in trên phiếu có thể có nhiều nguyên nhân.",
+      "questions": [
+        "Vì sao chỉ số hemoglobin của tôi cao hơn khoảng in trên phiếu?",
+        "Tôi có cần làm thêm xét nghiệm máu nào để kiểm tra rõ hơn không?"
+      ]
+    },
+    "low": {
+      "whatIs": "Xét nghiệm này đo lượng hemoglobin trong hồng cầu, chất giúp vận chuyển oxy từ phổi đến các tế bào. Kết quả thấp hơn khoảng in trên phiếu có thể do nhiều nguyên nhân khác nhau.",
+      "questions": [
+        "Điều gì có thể khiến hemoglobin của tôi thấp hơn khoảng in trên phiếu?",
+        "Kết quả này có cần theo dõi thêm hoặc làm xét nghiệm bổ sung không?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Xét nghiệm này đo lượng hemoglobin, protein trong hồng cầu giúp đưa oxy đến các tế bào. Kết quả nằm trong khoảng in trên phiếu vẫn cần bác sĩ xem cùng toàn bộ công thức máu.",
+      "questions": [
+        "Chỉ số hemoglobin này khi xem cùng các chỉ số hồng cầu khác nói lên điều gì?",
+        "Tôi có cần kiểm tra định kỳ lại chỉ số này không?"
+      ]
+    }
+  },
+  "medlineplus-platelets": {
+    "phonetic": "tiểu cầu",
+    "high": {
+      "whatIs": "Xét nghiệm này đếm số lượng tiểu cầu, những tế bào nhỏ trong máu giúp hình thành cục máu đông để cầm máu. Kết quả cao hơn khoảng in trên phiếu có thể do nhiều nguyên nhân.",
+      "questions": [
+        "Vì sao số lượng tiểu cầu của tôi cao hơn khoảng in trên phiếu?",
+        "Tôi có cần làm thêm xét nghiệm về đông máu hay theo dõi định kỳ không?"
+      ]
+    },
+    "low": {
+      "whatIs": "Xét nghiệm này đếm số lượng tiểu cầu trong máu, thành phần giúp cơ thể cầm máu khi bị thương. Kết quả thấp hơn khoảng in trên phiếu có thể xuất phát từ nhiều nguyên nhân.",
+      "questions": [
+        "Nguyên nhân nào có thể làm số lượng tiểu cầu của tôi thấp hơn khoảng in trên phiếu?",
+        "Tôi cần lưu ý dấu hiệu chảy máu hoặc bầm tím nào và khi nào cần tái khám?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Xét nghiệm này đếm số lượng tiểu cầu, tế bào máu giữ vai trò quan trọng trong quá trình đông máu. Kết quả nằm trong khoảng in trên phiếu cần được bác sĩ xem xét cùng các chỉ số máu khác.",
+      "questions": [
+        "Kết quả tiểu cầu này có phù hợp với tình trạng sức khỏe hiện tại của tôi không?",
+        "Tôi có cần làm thêm xét nghiệm chức năng tiểu cầu không?"
+      ]
+    }
+  },
+  "medlineplus-wbc": {
+    "phonetic": "bạch cầu",
+    "high": {
+      "whatIs": "Xét nghiệm này đếm tổng số bạch cầu, thành phần của hệ miễn dịch giúp cơ thể chống lại nhiễm trùng. Kết quả cao hơn khoảng in trên phiếu có thể có nhiều nguyên nhân khác nhau.",
+      "questions": [
+        "Vì sao số lượng bạch cầu của tôi cao hơn khoảng in trên phiếu?",
+        "Tôi có cần xem thêm từng loại bạch cầu hoặc làm xét nghiệm bổ sung không?"
+      ]
+    },
+    "low": {
+      "whatIs": "Xét nghiệm này đếm tổng số bạch cầu trong máu, tế bào miễn dịch giúp bảo vệ cơ thể trước bệnh tật. Kết quả thấp hơn khoảng in trên phiếu có thể do nhiều nguyên nhân.",
+      "questions": [
+        "Điều gì có thể khiến số lượng bạch cầu của tôi thấp hơn khoảng in trên phiếu?",
+        "Tôi cần theo dõi thêm triệu chứng nào hoặc kiểm tra lại khi nào?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Xét nghiệm này đếm tổng số bạch cầu, tế bào miễn dịch giúp cơ thể chống nhiễm trùng. Kết quả nằm trong khoảng in trên phiếu vẫn cần bác sĩ đối chiếu với triệu chứng và các chỉ số khác.",
+      "questions": [
+        "Các thành phần bạch cầu chi tiết của tôi có cần xem thêm không?",
+        "Kết quả này có ý nghĩa gì trong đợt kiểm tra sức khỏe lần này?"
+      ]
+    }
+  },
+  "medlineplus-inr": {
+    "phonetic": "i-en-rờ",
+    "high": {
+      "whatIs": "Xét nghiệm này đo thời gian máu đông và chuẩn hóa kết quả để các bác sĩ dễ so sánh. Kết quả cao hơn khoảng in trên phiếu có thể do nhiều nguyên nhân khác nhau.",
+      "questions": [
+        "Vì sao chỉ số đông máu này của tôi cao hơn khoảng in trên phiếu?",
+        "Kết quả này có làm tăng nguy cơ chảy máu và tôi cần làm gì tiếp theo?"
+      ]
+    },
+    "low": {
+      "whatIs": "Xét nghiệm này đánh giá tốc độ đông máu của cơ thể bằng chỉ số chuẩn hóa giữa các phòng xét nghiệm. Kết quả thấp hơn khoảng in trên phiếu có thể có nhiều nguyên nhân.",
+      "questions": [
+        "Nguyên nhân nào khiến chỉ số đông máu của tôi thấp hơn khoảng in trên phiếu?",
+        "Tôi có cần kiểm tra lại chỉ số này trong thời gian tới không?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Xét nghiệm này kiểm tra khả năng đông máu bình thường của cơ thể dựa trên tỷ số chuẩn hóa. Kết quả nằm trong khoảng in trên phiếu cần được bác sĩ đánh giá theo mục đích theo dõi của bạn.",
+      "questions": [
+        "Mức đông máu này có phù hợp với tình trạng hiện tại của tôi không?",
+        "Bao lâu tôi cần làm lại xét nghiệm này?"
+      ]
+    }
+  },
+  "medlineplus-magnesium": {
+    "phonetic": "ma-giê",
+    "high": {
+      "whatIs": "Xét nghiệm này đo lượng magie trong máu, chất điện giải giúp tim, cơ bắp, thần kinh và xương hoạt động tốt. Kết quả cao hơn khoảng in trên phiếu có thể do nhiều nguyên nhân.",
+      "questions": [
+        "Vì sao chỉ số magie trong máu tôi cao hơn khoảng in trên phiếu?",
+        "Tôi có cần kiểm tra thêm chức năng thận hoặc các chất điện giải khác không?"
+      ]
+    },
+    "low": {
+      "whatIs": "Xét nghiệm này đo lượng magie trong máu, khoáng chất hỗ trợ huyết áp, đường huyết, cơ và thần kinh. Kết quả thấp hơn khoảng in trên phiếu có thể có nhiều nguyên nhân khác nhau.",
+      "questions": [
+        "Điều gì có thể khiến chỉ số magie của tôi thấp hơn khoảng in trên phiếu?",
+        "Tôi có cần làm thêm xét nghiệm để theo dõi chỉ số này không?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Xét nghiệm này đo lượng magie trong máu, chất điện giải tham gia vào hoạt động của tim, cơ và thần kinh. Kết quả nằm trong khoảng in trên phiếu vẫn cần bác sĩ xem cùng các chỉ số khác.",
+      "questions": [
+        "Kết quả magie này nói lên điều gì khi xem cùng các chất điện giải khác?",
+        "Tôi có cần kiểm tra lại chỉ số này trong lần khám sau không?"
+      ]
+    }
+  },
+  "medlineplus-phosphorus": {
+    "phonetic": "phốt-pho",
+    "high": {
+      "whatIs": "Xét nghiệm này đo lượng phosphat chứa khoáng chất phospho trong máu, giúp tạo xương chắc khỏe và tạo năng lượng. Kết quả cao hơn khoảng in trên phiếu có thể do nhiều nguyên nhân.",
+      "questions": [
+        "Vì sao chỉ số phospho của tôi cao hơn khoảng in trên phiếu?",
+        "Tôi có cần xét nghiệm thêm canxi, vitamin D hoặc chức năng thận không?"
+      ]
+    },
+    "low": {
+      "whatIs": "Xét nghiệm này đo lượng phosphat trong máu, chất điện giải cần cho xương, răng, cơ bắp và dây thần kinh. Kết quả thấp hơn khoảng in trên phiếu có thể xuất phát từ nhiều nguyên nhân.",
+      "questions": [
+        "Nguyên nhân nào có thể làm chỉ số phospho của tôi thấp hơn khoảng in trên phiếu?",
+        "Bác sĩ có cần kiểm tra thêm canxi hay hormone tuyến cận giáp không?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Xét nghiệm này đo lượng phosphat chứa phospho trong máu, chất giúp cơ thể tạo năng lượng và bảo vệ xương. Kết quả nằm trong khoảng in trên phiếu cần được bác sĩ xem cùng các chỉ số liên quan.",
+      "questions": [
+        "Chỉ số phospho này khi đối chiếu với canxi của tôi có ý nghĩa gì?",
+        "Tôi có cần theo dõi thêm xét nghiệm nào khác không?"
+      ]
+    }
+  },
+  "medlineplus-bicarbonate": {
+    "phonetic": "bi-các-bô-nát",
+    "high": {
+      "whatIs": "Xét nghiệm này đo lượng khí CO2 trong máu, chủ yếu ở dạng bicarbonat giúp cân bằng dịch và axit. Kết quả cao hơn khoảng in trên phiếu có thể có nhiều nguyên nhân.",
+      "questions": [
+        "Vì sao chỉ số bicarbonat của tôi cao hơn khoảng in trên phiếu?",
+        "Kết quả này có liên quan đến hô hấp hay cân bằng axit trong cơ thể không?"
+      ]
+    },
+    "low": {
+      "whatIs": "Xét nghiệm này đo lượng CO2 trong máu dưới dạng bicarbonat, chất điện giải giúp giữ cân bằng axit và kiềm. Kết quả thấp hơn khoảng in trên phiếu có thể do nhiều nguyên nhân khác nhau.",
+      "questions": [
+        "Điều gì có thể khiến chỉ số bicarbonat của tôi thấp hơn khoảng in trên phiếu?",
+        "Tôi có cần làm thêm xét nghiệm để đánh giá tình trạng cân bằng điện giải không?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Xét nghiệm này đo lượng bicarbonat trong máu, chất điện giải giúp kiểm soát lượng dịch và độ cân bằng axit. Kết quả nằm trong khoảng in trên phiếu vẫn cần bác sĩ xem cùng toàn bộ hồ sơ.",
+      "questions": [
+        "Chỉ số bicarbonat này có ý nghĩa gì khi xem cùng các chất điện giải khác?",
+        "Tôi có cần kiểm tra lại chỉ số này về sau không?"
+      ]
+    }
+  },
+  "medlineplus-cholesterol": {
+    "phonetic": "cô-lét-xtê-rôn",
+    "high": {
+      "whatIs": "Xét nghiệm này đo lượng cholesterol trong máu, chất béo cần để tạo hormone và tiêu hóa thức ăn. Kết quả cao hơn khoảng in trên phiếu có thể do nhiều nguyên nhân khác nhau.",
+      "questions": [
+        "Vì sao cholesterol toàn phần của tôi cao hơn khoảng in trên phiếu?",
+        "Các chỉ số thành phần như LDL và HDL của tôi như thế nào?",
+        "Tôi cần theo dõi nguy cơ tim mạch và kiểm tra lại sau bao lâu?"
+      ]
+    },
+    "low": {
+      "whatIs": "Xét nghiệm này đo lượng cholesterol trong máu, chất giống sáp có trong máu và mọi tế bào. Kết quả thấp hơn khoảng in trên phiếu có thể liên quan đến nhiều yếu tố khác nhau.",
+      "questions": [
+        "Điều gì có thể làm cholesterol của tôi thấp hơn khoảng in trên phiếu?",
+        "Kết quả này có cần theo dõi thêm trong các lần khám tới không?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Xét nghiệm này đo lượng cholesterol trong máu, chất cần thiết cho việc tạo hormone và vitamin D. Kết quả nằm trong khoảng in trên phiếu vẫn cần bác sĩ xem cùng các chỉ số mỡ máu khác.",
+      "questions": [
+        "Các thành phần LDL và HDL của tôi có nằm ở mức phù hợp không?",
+        "Bao lâu tôi nên làm lại xét nghiệm mỡ máu?"
+      ]
+    }
+  },
+  "medlineplus-triglycerides": {
+    "phonetic": "tri-gli-xê-rít",
+    "high": {
+      "whatIs": "Xét nghiệm này đo lượng triglycerid, một loại chất béo dự trữ năng lượng trong máu. Kết quả cao hơn khoảng in trên phiếu có thể do nhiều nguyên nhân khác nhau.",
+      "questions": [
+        "Vì sao chỉ số triglycerid của tôi cao hơn khoảng in trên phiếu?",
+        "Tôi có cần kiểm tra thêm đường huyết, gan, thận hay tuyến giáp không?",
+        "Khi nào tôi nên xét nghiệm lại chỉ số mỡ máu này?"
+      ]
+    },
+    "low": {
+      "whatIs": "Xét nghiệm này đo lượng triglycerid, loại chất béo cung cấp năng lượng cho cơ bắp hoạt động. Kết quả thấp hơn khoảng in trên phiếu có thể bắt nguồn từ nhiều yếu tố.",
+      "questions": [
+        "Nguyên nhân nào có thể khiến chỉ số triglycerid của tôi thấp hơn khoảng in trên phiếu?",
+        "Kết quả này có cần lưu ý gì khi xem cùng các xét nghiệm khác không?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Xét nghiệm này đo lượng triglycerid trong máu, nguồn dự trữ năng lượng cho cơ thể. Kết quả nằm trong khoảng in trên phiếu cần được bác sĩ đánh giá cùng các chỉ số tim mạch khác.",
+      "questions": [
+        "Chỉ số triglycerid này khi xem cùng cholesterol của tôi có ý nghĩa gì?",
+        "Bao lâu tôi nên kiểm tra định kỳ lại mỡ máu?"
+      ]
+    }
+  },
+  "medlineplus-creatinine": {
+    "phonetic": "crê-a-ti-nin",
+    "high": {
+      "whatIs": "Xét nghiệm này đo lượng creatinin, chất thải bình thường từ hoạt động cơ bắp được thận lọc ra ngoài. Kết quả cao hơn khoảng in trên phiếu có thể do nhiều nguyên nhân.",
+      "questions": [
+        "Vì sao chỉ số creatinin của tôi cao hơn khoảng in trên phiếu?",
+        "Tôi có cần làm thêm xét nghiệm để đánh giá chức năng thận không?"
+      ]
+    },
+    "low": {
+      "whatIs": "Xét nghiệm này đo lượng creatinin trong máu hoặc nước tiểu để theo dõi khả năng lọc của thận. Kết quả thấp hơn khoảng in trên phiếu có thể có nhiều nguyên nhân khác nhau.",
+      "questions": [
+        "Điều gì có thể khiến creatinin của tôi thấp hơn khoảng in trên phiếu?",
+        "Kết quả này có cần kiểm tra lại hoặc đối chiếu với khối lượng cơ không?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Xét nghiệm này đo lượng creatinin, chất thải từ cơ bắp được thận lọc khỏi máu. Kết quả nằm trong khoảng in trên phiếu vẫn cần bác sĩ xem xét cùng các chỉ số thận khác.",
+      "questions": [
+        "Chỉ số creatinin này phản ánh chức năng thận của tôi như thế nào?",
+        "Tôi có cần kiểm tra định kỳ lại chỉ số này không?"
+      ]
+    }
+  },
+  "medlineplus-alt": {
+    "phonetic": "a-en-tê",
+    "high": {
+      "whatIs": "Xét nghiệm này đo lượng men ALT trong máu, loại protein có chủ yếu ở gan. Kết quả cao hơn khoảng in trên phiếu có thể xuất phát từ nhiều nguyên nhân khác nhau.",
+      "questions": [
+        "Vì sao chỉ số ALT của tôi cao hơn khoảng in trên phiếu?",
+        "Tôi có cần làm thêm xét nghiệm chức năng gan nào khác để kiểm tra rõ hơn không?"
+      ]
+    },
+    "low": {
+      "whatIs": "Xét nghiệm này đo lượng men ALT trong máu, loại enzym tập trung chủ yếu trong tế bào gan. Kết quả thấp hơn khoảng in trên phiếu có thể do nhiều yếu tố.",
+      "questions": [
+        "Chỉ số ALT thấp hơn khoảng in trên phiếu có ý nghĩa gì đối với tôi?",
+        "Tôi có cần theo dõi thêm các chỉ số gan khác không?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Xét nghiệm này đo lượng men ALT trong máu, enzym chủ yếu nằm trong gan. Kết quả nằm trong khoảng in trên phiếu vẫn cần bác sĩ đối chiếu với các xét nghiệm gan khác.",
+      "questions": [
+        "Kết quả ALT này khi xem cùng các chỉ số gan khác cho thấy điều gì?",
+        "Bao lâu tôi nên kiểm tra lại chức năng gan?"
+      ]
+    }
+  },
+  "medlineplus-ast": {
+    "phonetic": "a-ét-tê",
+    "high": {
+      "whatIs": "Xét nghiệm này đo lượng men AST trong máu, loại enzym có nhiều ở gan, tim và cơ bắp. Kết quả cao hơn khoảng in trên phiếu có thể do nhiều nguyên nhân khác nhau.",
+      "questions": [
+        "Vì sao chỉ số AST của tôi cao hơn khoảng in trên phiếu?",
+        "Kết quả này cần xem cùng chỉ số gan hay cơ bắp nào khác không?"
+      ]
+    },
+    "low": {
+      "whatIs": "Xét nghiệm này đo lượng men AST trong máu, enzym có ở gan, tim, cơ và một số mô khác. Kết quả thấp hơn khoảng in trên phiếu có thể có nhiều nguyên nhân.",
+      "questions": [
+        "Chỉ số AST thấp hơn khoảng in trên phiếu có cần lưu ý gì không?",
+        "Tôi có cần kiểm tra lại chỉ số này trong lần khám tới không?"
+      ]
+    },
+    "in_range": {
+      "whatIs": "Xét nghiệm này đo lượng men AST trong máu, enzym hiện diện chủ yếu ở gan, tim và cơ. Kết quả nằm trong khoảng in trên phiếu cần được bác sĩ xem cùng các xét nghiệm liên quan.",
+      "questions": [
+        "Chỉ số AST này khi xem cùng ALT và các xét nghiệm khác nói lên điều gì?",
+        "Tôi có cần kiểm tra định kỳ lại chỉ số này không?"
+      ]
+    }
+  }
+}
