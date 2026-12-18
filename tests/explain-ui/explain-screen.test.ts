@@ -49,6 +49,13 @@ describe("ExplainScreen", () => {
     expect(html).not.toContain(x.save);
   });
 
+  it("lớp lọc thứ hai: whatIs có chỉ dẫn dùng thuốc kèm liều thì hiện câu 'filtered', không hiện chữ đó", () => {
+    const bad = { ...explanation, whatIs: "Hãy uống 500 mg FAKE_A hai lần mỗi ngày." };
+    const html = render({ level: "abnormal", items: [{ id: "a", level: "abnormal", explanation: bad }] }, [item("a")]);
+    expect(html).toContain(x.filtered);
+    expect(html).not.toContain("500 mg");
+  });
+
   it("verbatim giữ nguyên kèm câu hỏi bác sĩ; fallback; old shape không crash", () => {
     const html = render(
       { level: "normal", items: [{ id: "a", level: "normal" }], conclusion: { verbatim: [{ pageId: "p1", start: 0, end: 24 }], rest: { kind: "fallback" } } },

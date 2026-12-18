@@ -78,9 +78,11 @@ export function ExplainScreen({ lang, items, result, conclusions, error, busy, o
     <main className="screen">
       <h1>{x.h}</h1>
       {rows.map(({ it, l }) => {
-        const e = l.explanation;
+        // Lớp lọc thứ hai ở máy khách (INV-3): chữ do máy chủ gửi vẫn qua bộ lọc trước khi hiện hoặc đọc to.
+        const unsafe = l.explanation != null && !(filterOutput(l.explanation.whatIs, lang).ok && filterOutput(l.explanation.phonetic, lang).ok);
+        const e = unsafe ? null : l.explanation;
         const stamp = e ? STAMP[l.level === "critical" ? "unknown" : l.level] : l.reason === "unknown_level" ? "stampUnk" : "stampNoSrc";
-        const reason = l.reason ?? "no_source";
+        const reason = unsafe ? "filtered" : l.reason ?? "no_source";
         const questions = e ? cleanQuestions(e.questions, lang) : [];
         return (
           <article className="item" key={it.id}>
