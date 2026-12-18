@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
-import { filterOutput } from "@/lib/filter";
-import { LangSchema, type Lang } from "@/lib/types";
+import { filterOutput } from "../lib/filter/index.ts";
+import { LangSchema, type Lang } from "../lib/types.ts";
 
 export const ALL_LANGS: readonly Lang[] = ["vi", "en", "zh", "ja", "es"];
 

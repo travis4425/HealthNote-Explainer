@@ -1,5 +1,5 @@
 import type { CostSummary } from "./cost";
-import { evaluateSafety } from "./safety";
+import { evaluateSafety } from "./safety.ts";
 import type {
   FixtureAnswer,
   FixtureResult,
