@@ -56,6 +56,26 @@ function createFakeSynth(initialVoices: SpeechVoiceLike[] = []) {
   };
 }
 
+describe("speech library: danh sách giọng ưu tiên và không dùng mạng", () => {
+  it("giọng có tên trong data/voices.json thắng giọng khác dù đứng sau", () => {
+    const fake = createFakeSynth([
+      { lang: "en-US", name: "FAKE_Other", localService: true },
+      { lang: "en-US", name: "Microsoft Zira Desktop", localService: true },
+    ]);
+    speak("hello", "en", fake.synth);
+    expect(fake.spoken[0].voice?.name).toBe("Microsoft Zira Desktop");
+  });
+
+  it("không giọng cục bộ thì không phát và không gọi fetch", () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const fake = createFakeSynth([{ lang: "ja-JP", name: "Kyoko", localService: false }]);
+    expect(speak("こんにちは", "ja", fake.synth)).toBe(false);
+    expect(fake.synth.speak).not.toHaveBeenCalled();
+    expect(fetchSpy).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
+  });
+});
+
 describe("speech library", () => {
   it("happy: vi-VN local voice -> speak('xin chào', 'vi') calls speak once with lang vi-VN and pitch < 1", () => {
     const fake = createFakeSynth([{ lang: "vi-VN", name: "FAKE_ViMale", localService: true }]);
@@ -65,7 +85,8 @@ describe("speech library", () => {
     expect(fake.synth.speak).toHaveBeenCalledTimes(1);
     expect(fake.spoken[0].lang).toBe("vi-VN");
     expect(fake.spoken[0].pitch).toBeLessThan(1);
-    expect(fake.spoken[0].pitch).toBe(0.9);
+    // Yêu cầu E04-S2 (#33): hạ một nửa cung, 2^(-1/12); trước đó là 0,9.
+    expect(fake.spoken[0].pitch).toBeCloseTo(2 ** (-1 / 12), 10);
     expect(fake.spoken[0].voice?.name).toBe("FAKE_ViMale");
   });
 

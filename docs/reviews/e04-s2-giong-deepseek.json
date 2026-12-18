@@ -1,0 +1,18 @@
+{
+  "model": "deepseek-chat",
+  "base": "main",
+  "findings": [],
+  "checks": [
+    "tsconfig.json có bật resolveJsonModule (và include data/) để import data/voices.json không lỗi typecheck/build?",
+    "VOICE_CONFIG.preferredFemale[lang] có luôn tồn tại cho mọi Lang (vi/en/zh/es/ja) khi Lang được mở rộng sau này không, hay cần guard fallback?",
+    "pitchSemitones trong voices.json có được validate khoảng hợp lệ (ví dụ -12..12) trước khi tính LOWER_PITCH không?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 7160,
+    "completion": 127,
+    "cacheHit": 640
+  },
+  "seconds": 1,
+  "failed": 0
+}
