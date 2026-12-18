@@ -78,7 +78,7 @@ if (isMainModule()) {
   try {
     const diffOutput = execFileSync(
       "git",
-      ["diff", "--name-only", `${baseRef}...HEAD`],
+      ["diff", "--name-only", "--no-renames", `${baseRef}...HEAD`],
       { encoding: "utf8" },
     );
     const changedFiles = diffOutput
