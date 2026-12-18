@@ -1,0 +1,18 @@
+{
+  "model": "deepseek-chat",
+  "base": "main",
+  "findings": [],
+  "checks": [
+    "loadReport() đọc file bằng readFileSync trong page.tsx (server component) — trang /accuracy có được build/route động hay bị prerender tĩnh lúc build, và file eval/report/latest.json có tồn tại trong môi trường deploy không?",
+    "LangSchema trong @/lib/types có chấp nhận đúng 5 giá trị LANGS (vi, en, zh, ja, es) không, để ACCURACY_TEXT[lang] không bao giờ undefined?",
+    "formatRatio dùng Math.floor((part*1000)/total) — với part/total lớn (ví dụ part=1e15) có nguy cơ mất chính xác số học không, và có ràng buộc nào giới hạn giá trị count trong report thực tế không?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 10014,
+    "completion": 193,
+    "cacheHit": 640
+  },
+  "seconds": 2,
+  "failed": 0
+}

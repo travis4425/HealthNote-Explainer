@@ -35,6 +35,7 @@ export const securityHeaders = getSecurityHeaders();
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/v1/read": ["./fixtures/**"],
+    "/accuracy": ["./eval/report/latest.json"],
   },
   async headers() {
     return [
