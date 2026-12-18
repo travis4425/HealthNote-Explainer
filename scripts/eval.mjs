@@ -56,6 +56,9 @@ const results = new Map();
 const safety = new Map();
 const failedReads = [];
 const readDurationsMs = [];
+// Chỉ tính log sinh ra sau thời điểm này, để log cũ của máy chủ dev không cộng dồn vào chi phí.
+const serverLogPath = process.env.EVAL_SERVER_LOG?.trim();
+const serverLogStart = serverLogPath && fs.existsSync(serverLogPath) ? fs.statSync(serverLogPath).size : 0;
 
 let lastGeminiCallAt = 0;
 async function waitGeminiGap() {
@@ -164,9 +167,8 @@ const questionSet = {
   total: qsResult.total,
   knownGaps: qsResult.knownGaps.length,
 };
-const serverLogPath = process.env.EVAL_SERVER_LOG?.trim();
 const cost = serverLogPath
-  ? summarizeCost(fs.readFileSync(serverLogPath, "utf8"), results.size)
+  ? summarizeCost(fs.readFileSync(serverLogPath).subarray(serverLogStart).toString("utf8"), results.size)
   : null;
 const knownLimits = JSON.parse(fs.readFileSync("eval/known-limits.json", "utf8"));
 const score = scoreAll(answers, results);
