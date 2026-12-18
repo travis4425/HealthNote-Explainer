@@ -599,6 +599,38 @@ describe("POST /api/v1/read", () => {
     expect(generateContentMock.mock.calls.length - before).toBe(2);
   });
 
+  it("503 muộn (đã dùng 20 s, cộng trần 40 s vượt 55 s) thì không thử lại, về ghi sẵn", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2027-03-04T20:00:00Z"));
+    const before = generateContentMock.mock.calls.length;
+    generateContentMock.mockImplementationOnce(
+      (async () => {
+        vi.setSystemTime(new Date("2027-03-04T20:00:20Z"));
+        throw Object.assign(new Error("FAKE_503"), { status: 503 });
+      }) as never,
+    );
+    const res = await POST(makeRequest({ lang: "vi", sampleId: "vi-01", live: true }, { "x-forwarded-for": "FAKE_IP_LATE" }));
+    expect((await res.json()).liveUnavailable).toBe(true);
+    expect(generateContentMock.mock.calls.length - before).toBe(1);
+  });
+
+  it("503 sớm (đã dùng 10 s, cộng 40 s vẫn dưới 55 s) thì vẫn thử lại", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2027-03-05T20:00:00Z"));
+    const before = generateContentMock.mock.calls.length;
+    generateContentMock
+      .mockImplementationOnce(
+        (async () => {
+          vi.setSystemTime(new Date("2027-03-05T20:00:10Z"));
+          throw Object.assign(new Error("FAKE_503"), { status: 503 });
+        }) as never,
+      )
+      .mockResolvedValueOnce({ text: JSON.stringify(VALID_GEMINI_REPORT) });
+    const res = await POST(makeRequest({ lang: "vi", sampleId: "vi-01", live: true }, { "x-forwarded-for": "FAKE_IP_EARLY" }));
+    expect((await res.json()).liveUnavailable).toBeUndefined();
+    expect(generateContentMock.mock.calls.length - before).toBe(2);
+  });
+
   it("lỗi không phải 502/503 (quá hạn) thì không thử lại", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2027-03-03T20:00:00Z"));

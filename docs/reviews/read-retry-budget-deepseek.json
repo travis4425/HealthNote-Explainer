@@ -1,0 +1,18 @@
+{
+  "model": "deepseek-chat",
+  "base": "main",
+  "findings": [],
+  "checks": [
+    "READER_TIMEOUT_MS trong lib/server/reader.ts có đúng là 40_000 ms như test giả định không?",
+    "consumeLiveCall() có trừ lượt ngay cả khi canRetry=false (không thử lại) không, và điều đó có chủ đích không?",
+    "withGuard có tự áp timeout/abort riêng dưới 60 s khiến TOTAL_BUDGET_MS 55 s không khớp không?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 11458,
+    "completion": 119,
+    "cacheHit": 640
+  },
+  "seconds": 1,
+  "failed": 0
+}

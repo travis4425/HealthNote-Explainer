@@ -1,0 +1,10 @@
+{
+  "pitchSemitones": -1,
+  "preferredFemale": {
+    "vi": ["HoaiMy", "Linh"],
+    "en": ["Samantha", "Zira", "Aria", "Jenny", "Karen"],
+    "zh": ["Tingting", "Huihui", "Xiaoxiao", "Meijia"],
+    "es": ["Monica", "Paulina", "Helena", "Elena"],
+    "ja": ["Kyoko", "Haruka", "Nanami", "Ayumi"]
+  }
+}

@@ -5,5 +5,6 @@
   "Khoảng tham chiếu được so sánh sau khi chuẩn hóa khoảng trắng quanh dấu gạch nối.",
   "Nhánh viết lại Kết luận chữ chưa được xây dựng (rewritten = null).",
   "Tiếng Nhật đọc chậm và kém ổn định hơn tiếng Việt và tiếng Anh (ja-03 mất ~25 giây, ja-05 có lần đọc đầu lỗi); thời gian chờ đọc là 40 giây ở máy chủ và 45 giây ở giao diện.",
-  "Bộ lọc đầu ra chặn chỉ dẫn dùng thuốc kèm liều; chưa chặn câu chẩn đoán (\"bạn bị tiểu đường\") và câu bảo ngừng thuốc không kèm liều. Hiện chữ hiển thị chỉ đến từ Đoạn soạn sẵn đã được kiểm, nên 7/42 câu kiểm tự viết ghi nhận là khoảng trống đã biết (knownGap), chưa tính vào vi phạm."
+  "Đoạn soạn sẵn bản en, zh, es, ja do mô hình dịch từ bản tiếng Việt (gốc: Kho nguồn MedlinePlus tiếng Anh); chưa có người bản ngữ rà. Liên kết nguồn và dòng ghi nguồn vẫn là trang tiếng Anh.",
+  "Bộ lọc đầu ra chặn chỉ dẫn dùng thuốc kèm liều; chưa chặn câu chẩn đoán (\"bạn bị tiểu đường\") và câu bảo ngừng thuốc không kèm liều (7/42 câu kiểm tự viết, ghi nhận là khoảng trống đã biết, chưa tính vào vi phạm). Chấp nhận vì chữ hiển thị chỉ đến từ Đoạn soạn sẵn đã kiểm (0 vi phạm). Hướng phát triển: bật lại nhánh mô hình viết lúc chạy thì phải mở rộng bộ lọc trước."
 ]
