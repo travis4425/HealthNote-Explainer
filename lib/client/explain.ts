@@ -19,7 +19,32 @@ export function buildExplainBody(items: Item[], conclusions: Conclusion[], lang:
   };
 }
 
-const LevelItemSchema = z.object({ id: z.string().min(1), level: SafetyLevelSchema });
+export const ExplainReasonSchema = z.enum(["unknown_level", "no_source", "no_direction", "filtered"]);
+const ExplanationSchema = z.object({
+  direction: z.enum(["high", "low", "in_range"]),
+  whatIs: z.string(),
+  questions: z.array(z.string()),
+  phonetic: z.string(),
+  // Chỉ nhận https để không dựng liên kết javascript:.
+  source: z.object({ id: z.string(), url: z.string().regex(/^https:\/\//), attribution: z.string() }),
+});
+const LevelItemSchema = z.object({
+  id: z.string().min(1),
+  level: SafetyLevelSchema,
+  explanation: ExplanationSchema.nullable().optional(),
+  reason: ExplainReasonSchema.optional(),
+});
+const ConclusionSchema = z
+  .object({
+    verbatim: z.array(z.object({ pageId: z.string().min(1), start: z.number().int().min(0), end: z.number().int().min(0) })),
+    rest: z.discriminatedUnion("kind", [
+      z.object({ kind: z.literal("rewritten"), text: z.string() }),
+      z.object({ kind: z.literal("fallback") }),
+      z.object({ kind: z.literal("none") }),
+    ]),
+  })
+  .nullable()
+  .optional();
 const CauseSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("item"), itemId: z.string().min(1), basis: z.enum(["printed", "table"]) }),
   z.object({
@@ -38,20 +63,25 @@ const CriticalSchema = z.object({
 const OtherSchema = z.object({
   sessionLevel: z.enum(["normal", "abnormal", "unknown"]),
   items: z.array(LevelItemSchema),
+  conclusion: ConclusionSchema,
 });
 
 export type ExplainLevelItem = z.infer<typeof LevelItemSchema>;
 export type Cause = z.infer<typeof CauseSchema>;
 export type ExplainResult =
   | { level: "critical"; causes: Cause[]; items: ExplainLevelItem[] }
-  | { level: Exclude<SafetyLevel, "critical">; items: ExplainLevelItem[] };
+  | { level: Exclude<SafetyLevel, "critical">; items: ExplainLevelItem[]; conclusion?: ExplainConclusion };
+export type ExplainConclusion = NonNullable<z.infer<typeof ConclusionSchema>>;
+export type ExplainReason = z.infer<typeof ExplainReasonSchema>;
 
 // Response sai khuôn bị từ chối (null), không đoán.
 export function parseExplainResponse(data: unknown): ExplainResult | null {
   const crit = CriticalSchema.safeParse(data);
   if (crit.success) return { level: "critical", causes: crit.data.causes, items: crit.data.items };
   const other = OtherSchema.safeParse(data);
-  return other.success ? { level: other.data.sessionLevel, items: other.data.items } : null;
+  if (!other.success) return null;
+  const { sessionLevel, items, conclusion } = other.data;
+  return conclusion ? { level: sessionLevel, items, conclusion } : { level: sessionLevel, items };
 }
 
 // Mục gây ra mức nguy hiểm (theo itemId), giữ thứ tự trên phiếu.

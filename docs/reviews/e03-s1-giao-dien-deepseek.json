@@ -1,0 +1,49 @@
+{
+  "model": "deepseek-reasoner",
+  "base": "main",
+  "findings": [
+    {
+      "severity": "CAO",
+      "confidence": 76,
+      "file": "app/_components/ExplainScreen.tsx",
+      "line": 97,
+      "title": "whatIs/phonetic không qua filterOutput trước khi hiển thị và TTS",
+      "scenario": "LLM trả whatIs kiểu 'Bạn bị đái tháo đường, uống 500 mg metformin mỗi ngày' — bộ lọc chỉ áp cho questions và conclusion.rest.text, nên nội dung bị chặn vẫn hiện ở dòng 97 và được SpeakButton (dòng 122) đọc to cho người dùng.",
+      "fix": "Áp filterOutput cho e.whatIs (và phonetic) trước khi render và truyền vào SpeakButton; không qua thì hiện x.filtered và không đọc.",
+      "luot": 1
+    },
+    {
+      "severity": "TRUNG",
+      "confidence": 72,
+      "file": "app/_components/ReadFlow.tsx",
+      "line": 126,
+      "title": "explain lỗi buộc sang bước explain, không có đường quay lại sửa bảng",
+      "scenario": "Khi submitExplain gặp TIMEOUT/UPSTREAM_BAD_OUTPUT, người dùng bị đẩy sang màn fail của ExplainScreen chỉ có nút Thử lại (không onBack/sửa bảng, tab không bấm được), trong khi trước đây vẫn ở ReviewScreen để sửa giá trị OCR rồi thử lại.",
+      "fix": "Không setStep('explain') khi lỗi (giữ notice + retry ở ReviewScreen như cũ) hoặc truyền nút quay lại/sửa bảng vào màn fail.",
+      "luot": 1
+    },
+    {
+      "severity": "TRUNG",
+      "confidence": 70,
+      "file": "app/_components/ExplainScreen.tsx",
+      "line": 82,
+      "title": "Stamp 'Chưa có nguồn' hiển thị cho reason filtered/no_direction",
+      "scenario": "Mục có reason 'filtered' (nội dung bị chặn) hoặc 'no_direction' (chưa so được khoảng in) vẫn bị gắn nhãn 'Chưa có nguồn', mâu thuẫn với câu giải thích ngay dưới và gây hiểu sai lý do thiếu giải thích.",
+      "fix": "Thêm nhãn stamp riêng cho filtered/no_direction (hoặc dùng stampUnk) thay vì mặc định stampNoSrc.",
+      "luot": 1
+    }
+  ],
+  "checks": [
+    "Server /api/v1/explain có chạy filterOutput cho whatIs và phonetic trước khi trả về không?",
+    "Server tính direction (high/low/in_range) bằng code từ value/refRange hay để LLM tự sinh, và có kiểm khớp với khoảng in không?",
+    "Có test hiện có nào kiểm ReadFlow chuyển bước khi explain lỗi/thành công/critical và đường quay lại từ màn fail không?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 25687,
+    "completion": 15272,
+    "cacheHit": 640
+  },
+  "seconds": 52,
+  "failed": 0
+}
