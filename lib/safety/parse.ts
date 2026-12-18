@@ -64,7 +64,8 @@ export function parseRange(raw: string | null): ParsedRange | null {
 // Ngưỡng nguy hiểm in hai phía trong một ô: "≤ 2,5 / ≥ 6,5", "<2.5 or >6.5", "2.5以下 / 6.5以上".
 // Chỉ nhận đúng hai vế, mỗi vế một cận (một thấp, một cao), thấp < cao, đơn vị (nếu có) trùng nhau.
 // Mọi dạng không chắc trả null để người gọi rơi về parseRange rồi về Bảng ngưỡng.
-const pairSeparator = /\s*(?:\s\/\s(?=[\d<>≤≥=])|\/(?=\s*[<>≤≥=])|;|\||、|\s(?:or|hoặc)\s|または|又は|或)\s*/u;
+const pairSeparator = /\s*(?:\s\/\s(?=[\d<>≤≥=])|\/(?=\s*[<>≤≥=])|;|\||、|\s(?:or|hoặc)\s|または|又は|或)\s*/iu;
+const knownLabel = /^(?:critical|panic|alert)(?:\s+(?:values?|range|limits?))?\s*[:：]\s*|^(?:giá trị\s+)?nguy hiểm\s*[:：]\s*|^(?:危険値|パニック値|緊急値)\s*[:：]\s*/iu;
 const jaBound: Record<string, string> = { 以下: "<=", 未満: "<", 以上: ">=", 超: ">" };
 
 function boundPart(part: string): ParsedRange | null {
@@ -74,19 +75,16 @@ function boundPart(part: string): ParsedRange | null {
 
 export function parseCriticalRange(raw: string | null): ParsedRange | null {
   if (!raw) return null;
-  // Nhãn đầu dòng ("Critical:", "Nguy hiểm:") không chứa số hay dấu so sánh thì bỏ.
-  const text = raw.trim().replace(/^[^\d<>≤≥=]*[:：]\s*/u, "");
+  // Chỉ bỏ nhãn đã biết; nhãn khác (đơn vị, nhóm tuổi, ...) giữ nguyên nên phân tích thất bại và rơi về Bảng ngưỡng.
+  const text = raw.trim().replace(knownLabel, "");
   const parts = text.split(pairSeparator);
   if (parts.length !== 2) return parseRange(text);
   const [a, b] = parts.map(boundPart);
   if (!a || !b) return parseRange(text);
   // Vế "≤ x" đọc thành { high: x } (cận dưới nguy hiểm); vế "≥ y" đọc thành { low: y } (cận trên nguy hiểm).
-  const lowSide = [a, b].find((p) => p.high !== undefined && p.low === undefined);
-  const highSide = [a, b].find((p) => p.low !== undefined && p.high === undefined);
-  if (!lowSide || !highSide || lowSide === highSide) return parseRange(text);
-  const low = lowSide.high as number;
-  const high = highSide.low as number;
-  if (!(low < high)) return parseRange(text);
+  const low = [a, b].find((p) => p.high !== undefined && p.low === undefined)?.high;
+  const high = [a, b].find((p) => p.low !== undefined && p.high === undefined)?.low;
+  if (low === undefined || high === undefined || low >= high) return parseRange(text);
   if (a.unit && b.unit && a.unit !== b.unit) return parseRange(text);
   const unit = a.unit ?? b.unit;
   return { low, high, ...(unit ? { unit } : {}) };

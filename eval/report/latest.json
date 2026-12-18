@@ -32,15 +32,15 @@
     "rewritten": null
   },
   "speed": {
-    "sheets": 26,
-    "medianMs": 5808.421500000002,
-    "maxMs": 10721.16459999996
+    "sheets": 31,
+    "medianMs": 4815.354899999918,
+    "maxMs": 8993.009699999995
   },
   "cost": {
-    "sheets": 26,
-    "tokensIn": 41273,
-    "tokensOut": 12728,
-    "centsPerSheet": 0.17,
+    "sheets": 31,
+    "tokensIn": 53997,
+    "tokensOut": 15645,
+    "centsPerSheet": 0.18,
     "priceUsdPerMillion": {
       "in": 0.3,
       "out": 2.5
