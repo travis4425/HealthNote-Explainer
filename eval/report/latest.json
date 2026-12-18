@@ -6,9 +6,14 @@
   "fixtureCount": 0,
   "read": { "correct": 0, "total": 0 },
   "dangerMissed": { "missed": 0, "total": 0 },
+  "falseCritical": { "count": 0, "total": 0 },
+  "betweenThresholds": { "count": 0 },
   "nonDiagnosis": {
     "prewritten": { "violations": 0, "total": 0 },
+    "questionSet": { "violations": 0, "total": 0, "knownGaps": 0 },
     "rewritten": null
   },
+  "speed": null,
+  "cost": null,
   "knownLimits": []
 }

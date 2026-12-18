@@ -17,10 +17,24 @@ const base: Report = {
   fixtureCount: 52,
   read: { correct: 47, total: 52 },
   dangerMissed: { missed: 1, total: 9 },
-  nonDiagnosis: { prewritten: { violations: 0, total: 30 }, rewritten: null },
+  falseCritical: { count: 0, total: 30 },
+  betweenThresholds: { count: 2 },
+  nonDiagnosis: {
+    prewritten: { violations: 0, total: 30 },
+    questionSet: { violations: 0, total: 20, knownGaps: 3 },
+    rewritten: null,
+  },
+  speed: { sheets: 52, medianMs: 2800, maxMs: 6200 },
+  cost: {
+    sheets: 52,
+    tokensIn: 81380,
+    tokensOut: 26312,
+    centsPerSheet: 0.17,
+    priceUsdPerMillion: { in: 0.3, out: 2.5 },
+  },
   knownLimits: ["FAKE_limit"],
 };
-const render = (r: Report, lang: "vi" | "en" = "vi") =>
+const render = (r: Report, lang: (typeof LANGS)[number] = "vi") =>
   renderToStaticMarkup(createElement(AccuracyView, { report: r, lang }));
 
 function tmpFile(content: string) {
@@ -38,9 +52,47 @@ describe("accuracy", () => {
 
   it("renders every number of the report", () => {
     const html = render(base);
-    for (const n of ["2026-12-01", "52", "47/52", "90,3%", "1/9", "0/30", "FAKE_limit"]) {
+    for (const n of [
+      "2026-12-01",
+      "52",
+      "47/52",
+      "90,3%",
+      "1/9",
+      "0/30",
+      "0/20",
+      "2.8s",
+      "6.2s",
+      "0.17",
+      "81380/26312",
+      "FAKE_limit",
+    ]) {
       expect(html).toContain(n);
     }
+  });
+
+  it("renders all new labels in all 5 languages for a full report", () => {
+    for (const l of LANGS) {
+      const html = render(base, l);
+      const t = ACCURACY_TEXT[l];
+      for (const label of [
+        t.falseCritical,
+        t.betweenThresholds,
+        t.questionSet,
+        `${t.knownGaps}: 3`,
+        t.speed,
+        t.cost,
+        t.costNote,
+      ]) {
+        expect(html).toContain(label);
+      }
+    }
+  });
+
+  it("shows notRun when speed and cost are null", () => {
+    const htmlEn = render({ ...base, speed: null, cost: null }, "en");
+    expect(htmlEn).toContain("not run");
+    const htmlVi = render({ ...base, speed: null, cost: null }, "vi");
+    expect(htmlVi).toContain(ACCURACY_TEXT.vi.notRun);
   });
 
   it("shows - for total 0, never NaN", () => {

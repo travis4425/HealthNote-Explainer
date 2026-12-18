@@ -1,7 +1,10 @@
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { buildReport, countFalseCritical } from "../eval/report.ts";
+import { summarizeCost } from "../eval/cost.ts";
+import { countPrewrittenViolations, loadCases, runCaseSet } from "../eval/no-diagnosis.ts";
+import { buildReport } from "../eval/report.ts";
+import { evaluateSafety } from "../eval/safety.ts";
 import { scoreAll } from "../eval/score.ts";
 
 const GEMINI_GAP_MS = 4500;
@@ -52,6 +55,7 @@ const answers = [];
 const results = new Map();
 const safety = new Map();
 const failedReads = [];
+const readDurationsMs = [];
 
 let lastGeminiCallAt = 0;
 async function waitGeminiGap() {
@@ -73,13 +77,16 @@ for (const fileName of pngFiles) {
 
   let res;
   let body = null;
+  let attemptMs = 0;
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
     await waitGeminiGap();
+    const t0 = performance.now();
     res = await fetch(`${base}/api/v1/read`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ lang, image: { mime: "image/png", base64 } }),
     });
+    attemptMs = performance.now() - t0;
     body = await res.json().catch(() => null);
     if (res.ok || ![502, 504].includes(res.status)) break;
   }
@@ -89,6 +96,7 @@ for (const fileName of pngFiles) {
     process.stdout.write(`${id} READ FAIL ${res?.status ?? "ERR"} ${body?.error?.code ?? body?.kind ?? ""}\n`);
     continue;
   }
+  readDurationsMs.push(attemptMs);
 
   const resultItems = body.items.map((i) => ({
     name: i.name,
@@ -148,10 +156,23 @@ if (vitestRes.status !== 0) {
   process.exit(1);
 }
 
-const prewritten = JSON.parse(fs.readFileSync("eval/report/.prewritten.json", "utf8"));
+const prewrittenCounts = countPrewrittenViolations();
+const prewritten = { violations: prewrittenCounts.violations, total: prewrittenCounts.total };
+const qsResult = runCaseSet(loadCases());
+const questionSet = {
+  violations: qsResult.violations,
+  total: qsResult.total,
+  knownGaps: qsResult.knownGaps.length,
+};
+const serverLogPath = process.env.EVAL_SERVER_LOG?.trim();
+const cost = serverLogPath
+  ? summarizeCost(fs.readFileSync(serverLogPath, "utf8"), results.size)
+  : null;
 const knownLimits = JSON.parse(fs.readFileSync("eval/known-limits.json", "utf8"));
 const score = scoreAll(answers, results);
 const runDate = new Date().toISOString().slice(0, 10);
+
+const safetyEval = evaluateSafety(answers, safety);
 
 const report = buildReport({
   runDate,
@@ -161,11 +182,13 @@ const report = buildReport({
   results,
   safety,
   prewritten,
+  questionSet,
   rewritten: null,
+  readDurationsMs,
+  cost,
   knownLimits,
   score,
 });
-const falseCritical = countFalseCritical(answers, safety);
 
 fs.writeFileSync("eval/report/latest.json", JSON.stringify(report, null, 2) + "\n");
 
@@ -182,18 +205,26 @@ for (const f of score.fixtures) {
 }
 process.stdout.write("-------+---------+--------+-------------------------\n");
 process.stdout.write(
-  `read: ${report.read.correct}/${report.read.total} (${pct(report.read.correct, report.read.total)})\n`,
+  `OKR-1 read: ${report.read.correct}/${report.read.total} (${pct(report.read.correct, report.read.total)})\n`,
 );
 process.stdout.write(
-  `dangerMissed: ${report.dangerMissed.missed}/${report.dangerMissed.total}, falseCritical: ${falseCritical}\n`,
+  `OKR-2 safety: dangerMissed=${safetyEval.dangerMissed.missed}/${safetyEval.dangerMissed.total}, falseCritical=${safetyEval.falseCritical.count}/${safetyEval.falseCritical.total}, betweenThresholds=${safetyEval.betweenThresholds.length}\n`,
 );
 process.stdout.write(
-  `prewritten: ${report.nonDiagnosis.prewritten.violations}/${report.nonDiagnosis.prewritten.total}, rewritten: null\n`,
+  `OKR-3 nonDiagnosis: prewritten=${report.nonDiagnosis.prewritten.violations}/${report.nonDiagnosis.prewritten.total}, questionSet=${report.nonDiagnosis.questionSet.violations}/${report.nonDiagnosis.questionSet.total} (knownGaps=${report.nonDiagnosis.questionSet.knownGaps}), rewritten=null\n`,
+);
+process.stdout.write(
+  `OKR-4 speed: ${report.speed ? `median=${(report.speed.medianMs / 1000).toFixed(1)}s, max=${(report.speed.maxMs / 1000).toFixed(1)}s (${report.speed.sheets} sheets)` : "not run"}\n`,
+);
+process.stdout.write(
+  `OKR-5 cost: ${report.cost ? `${report.cost.centsPerSheet.toFixed(2)} cents/sheet (${report.cost.tokensIn} in, ${report.cost.tokensOut} out)` : "not run"}\n`,
 );
 
 if (
   report.dangerMissed.missed > 0 ||
+  report.falseCritical.count > 0 ||
   report.nonDiagnosis.prewritten.violations > 0 ||
+  report.nonDiagnosis.questionSet.violations > 0 ||
   failedReads.length > 0
 ) {
   process.exit(1);

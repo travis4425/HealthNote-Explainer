@@ -4,6 +4,7 @@ import { z } from "zod";
 import type { Lang } from "@/lib/types";
 
 const count = z.number().int().min(0);
+const nonNegNum = z.number().finite().min(0);
 
 export const ReportSchema = z.object({
   placeholder: z.boolean(),
@@ -13,13 +14,34 @@ export const ReportSchema = z.object({
   fixtureCount: count,
   read: z.object({ correct: count, total: count }).refine((v) => v.correct <= v.total),
   dangerMissed: z.object({ missed: count, total: count }).refine((v) => v.missed <= v.total),
+  falseCritical: z.object({ count: count, total: count }).refine((v) => v.count <= v.total),
+  betweenThresholds: z.object({ count: count }),
   nonDiagnosis: z.object({
     prewritten: z.object({ violations: count, total: count }).refine((v) => v.violations <= v.total),
+    questionSet: z
+      .object({ violations: count, total: count, knownGaps: count })
+      .refine((v) => v.violations <= v.total),
     rewritten: z
       .object({ violations: count, total: count })
       .refine((v) => v.violations <= v.total)
       .nullable(),
   }),
+  speed: z
+    .object({
+      sheets: count,
+      medianMs: nonNegNum,
+      maxMs: nonNegNum,
+    })
+    .nullable(),
+  cost: z
+    .object({
+      sheets: count,
+      tokensIn: count,
+      tokensOut: count,
+      centsPerSheet: nonNegNum,
+      priceUsdPerMillion: z.object({ in: nonNegNum, out: nonNegNum }),
+    })
+    .nullable(),
   knownLimits: z.array(z.string()),
 });
 export type Report = z.infer<typeof ReportSchema>;
