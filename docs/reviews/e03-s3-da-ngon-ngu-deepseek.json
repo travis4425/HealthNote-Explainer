@@ -1,0 +1,29 @@
+{
+  "model": "deepseek-reasoner",
+  "base": "main",
+  "findings": [
+    {
+      "severity": "TRUNG",
+      "confidence": 80,
+      "file": "tests/explain/route-explain.test.ts",
+      "line": 254,
+      "title": "Test i18n chỉ kiểm 'không phải tiếng Việt', không kiểm đúng ngôn ngữ",
+      "scenario": "Nếu `flattenPrewritten` bỏ qua `lang` và luôn trả bản en (hoặc trả nhầm giữa en/zh/es/ja), cả 4 ca vẫn xanh vì chỉ assert `direction`, `whatIs.length > 10` và không chứa chữ Việt; nhánh 'giải thích đúng ngôn ngữ' trên thực tế không được kiểm (test `prewritten-i18n.test.ts` chỉ đọc file trực tiếp, không đi qua `load.ts`).",
+      "fix": "Assert nội dung `e.whatIs`/`questions` khớp đúng chuỗi của `data/prewritten/<lang>.json` (hoặc chứa từ khoá đặc trưng của từng ngôn ngữ) cho từng ca.",
+      "luot": 1
+    }
+  ],
+  "checks": [
+    "ExplainRequestSchema có ràng buộc `lang` bằng enum đúng 5 giá trị không, vì `data.lang` giờ được nội suy trực tiếp vào đường dẫn `data/prewritten/${lang}.json`?",
+    "`buildExplanation` có khớp được các tên 'Glucose'/'葡萄糖'/'Glucosa'/'グルコース' với sourceId `medlineplus-glucose` không, hay chỉ khớp tên tiếng Việt trong data/sources.json?",
+    "next.config có `outputFileTracingIncludes` cho `data/prewritten/*.json` không, vì đường dẫn đọc file vừa chuyển từ chuỗi literal sang template động nên có thể không được trace vào bundle serverless?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 46076,
+    "completion": 20178,
+    "cacheHit": 640
+  },
+  "seconds": 143,
+  "failed": 0
+}

@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/v1/explain/route";
 import * as loadModule from "@/lib/explain/load";
@@ -269,7 +271,9 @@ describe("POST /api/v1/explain (E03-S1 + E03-S2)", () => {
     expect(e.direction).toBe("high");
     expect(e.whatIs.length).toBeGreaterThan(10);
     expect(e.questions.length).toBeGreaterThanOrEqual(2);
-    expect(JSON.stringify(e)).not.toMatch(/Hãy|Đường huyết/);
+    const file = JSON.parse(readFileSync(join(process.cwd(), "data", "prewritten", `${lang}.json`), "utf8"));
+    expect(e.whatIs).toBe(file["medlineplus-glucose"].high.whatIs);
+    expect(e.phonetic).toBe(file["medlineplus-glucose"].phonetic);
   });
 
   it("returns conclusion.verbatim for negated severe keywords and rest.kind = fallback", async () => {

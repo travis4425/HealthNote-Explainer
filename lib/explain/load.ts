@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { z } from "zod";
 import type { PrewrittenEntry, SourceEntry } from "./build";
 import type { Direction } from "./direction";
-import type { Lang } from "../types";
+import { LangSchema, type Lang } from "../types";
 
 const SourceEntrySchema = z.object({
   sourceId: z.string().min(1),
@@ -49,6 +49,7 @@ export function loadSources(): SourceEntry[] {
 
 /** Loads, validates, and flattens `data/prewritten/<lang>.json` once per process and language. Throws if missing or invalid. */
 export function flattenPrewritten(lang: Lang = "vi"): PrewrittenEntry[] {
+  LangSchema.parse(lang); // chỉ 5 giá trị, không để chuỗi lạ vào đường dẫn tệp
   const cached = cachedPrewritten.get(lang);
   if (cached) return cached;
   const parsed = PrewrittenFileSchema.parse(
