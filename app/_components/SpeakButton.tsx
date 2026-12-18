@@ -33,8 +33,12 @@ export function SpeakButton({ text, lang, labels, synth }: SpeakButtonProps) {
         ? ((window.speechSynthesis as SpeechSynthesisLike | undefined) ?? null)
         : null;
 
+  const subscribe = useCallback(
+    (onStoreChange: () => void) => onVoicesChanged(onStoreChange, resolvedSynth),
+    [resolvedSynth],
+  );
   const supported = useSyncExternalStore(
-    (onStoreChange) => onVoicesChanged(onStoreChange, resolvedSynth),
+    subscribe,
     () => isSupported(lang, resolvedSynth),
     () => false,
   );
