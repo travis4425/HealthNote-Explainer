@@ -1,0 +1,18 @@
+{
+  "model": "deepseek-reasoner",
+  "base": "main",
+  "findings": [],
+  "checks": [
+    "File data/sources.json trong repo có phải là mảng JSON và có đúng 16 phần tử sourceId khớp với các khóa trong data/prewritten/vi.json (test giả định z.array và toHaveLength(16)) không?",
+    "Code nạp prewritten trong app có đọc đúng cấu trúc {phonetic, high/low/in_range} với khóa ngôn ngữ \"vi\" như test mô tả không?",
+    "Nội dung data/prewritten/vi.json trong repo thực tế có ở dạng Unicode NFC (test kiểm tra ở mức byte) không?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 19536,
+    "completion": 10668,
+    "cacheHit": 640
+  },
+  "seconds": 42,
+  "failed": 0
+}
