@@ -1,37 +1,11 @@
-import { useEffect, useSyncExternalStore } from "react";
+import { SpeakButton } from "@/app/_components/SpeakButton";
+import { DANGER_SPOKEN } from "@/i18n/danger";
 import type { Messages } from "@/i18n/types";
 import type { Item, Lang } from "@/lib/types";
 
 type Props = { t: Messages; lang: Lang; rows: Item[]; unknown: Item[]; quotes: string[] };
 
-const noopSubscribe = () => () => {};
-
-// Chữ đọc to đúng bằng chữ đang hiện; Web Speech API của trình duyệt, không dịch vụ ngoài.
-function spokenText(t: Messages, rows: Item[], unknown: Item[], quotes: string[]): string {
-  const line = (it: Item) => [it.name, it.value, it.unit, it.refRange && `${t.dgPrinted}: ${it.refRange}`].filter(Boolean).join(", ");
-  return [
-    t.dgH,
-    `115 ${t.dgOr}`,
-    ...rows.map((it) => `${line(it)}. ${t.dgStamp}`),
-    ...unknown.map((it) => `${it.name}. ${t.dgUnknown}`),
-    ...quotes.map((q) => `${t.dgConcl}: ${q}`),
-    t.dgBring,
-    t.dgDisc,
-  ].join(". ");
-}
-
 export function DangerScreen({ t, lang, rows, unknown, quotes }: Props) {
-  const canSpeak = useSyncExternalStore(noopSubscribe, () => "speechSynthesis" in window, () => false);
-  useEffect(() => () => window.speechSynthesis?.cancel(), []);
-
-  function listen() {
-    const synth = window.speechSynthesis;
-    const u = new SpeechSynthesisUtterance(spokenText(t, rows, unknown, quotes));
-    u.lang = lang;
-    synth.cancel();
-    synth.speak(u);
-  }
-
   return (
     <main className="screen">
       <h1>{t.dgH}</h1>
@@ -85,13 +59,7 @@ export function DangerScreen({ t, lang, rows, unknown, quotes }: Props) {
       <p>
         <strong>{t.dgBring}</strong>
       </p>
-      {canSpeak && (
-        <p>
-          <button type="button" className="btn secondary block" onClick={listen}>
-            <span aria-hidden="true">🔊</span> {t.dgListen}
-          </button>
-        </p>
-      )}
+      <SpeakButton text={DANGER_SPOKEN[lang]} lang={lang} />
       <p className="disclaimer">{t.dgDisc}</p>
     </main>
   );
