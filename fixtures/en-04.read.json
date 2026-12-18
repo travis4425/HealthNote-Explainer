@@ -1,0 +1,72 @@
+{
+  "kind": "report",
+  "items": [
+    {
+      "name": "WBC",
+      "value": "11.5",
+      "unit": "10^3/uL",
+      "refRange": "4.0 - 10.0",
+      "flag": "H",
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.046,
+        0.551,
+        0.908,
+        0.082
+      ]
+    },
+    {
+      "name": "RBC",
+      "value": "4.80",
+      "unit": "10^6/uL",
+      "refRange": "4.20 - 5.80",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.046,
+        0.655,
+        0.912,
+        0.076
+      ]
+    },
+    {
+      "name": "Hemoglobin",
+      "value": "14.2",
+      "unit": "g/dL",
+      "refRange": "13.0 - 17.0",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.046,
+        0.756,
+        0.912,
+        0.078
+      ]
+    },
+    {
+      "name": "Platelets",
+      "value": "220",
+      "unit": "10^3/uL",
+      "refRange": "150 - 400",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.046,
+        0.855,
+        0.912,
+        0.076
+      ]
+    }
+  ],
+  "conclusion": "",
+  "model": "gemini-3.5-flash-lite",
+  "recordedAt": "2026-12-18"
+}

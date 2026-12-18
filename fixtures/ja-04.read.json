@@ -1,0 +1,48 @@
+{
+  "kind": "report",
+  "items": [
+    {
+      "name": "血糖値",
+      "value": "95",
+      "unit": "mg/dL",
+      "refRange": "70 - 109",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99
+    },
+    {
+      "name": "総コレステロール",
+      "value": "190",
+      "unit": "mg/dL",
+      "refRange": "140 - 199",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99
+    },
+    {
+      "name": "中性脂肪",
+      "value": "165",
+      "unit": "mg/dL",
+      "refRange": "30 - 149",
+      "flag": "H",
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99
+    },
+    {
+      "name": "HDLコレステロール",
+      "value": "52",
+      "unit": "mg/dL",
+      "refRange": "40 - 90",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99
+    }
+  ],
+  "conclusion": "",
+  "model": "gemini-3.5-flash-lite",
+  "recordedAt": "2026-12-18"
+}
