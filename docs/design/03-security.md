@@ -96,7 +96,7 @@ Ranh giới tin cậy: (1) mọi thứ từ trình duyệt là không tin cậy,
 | C2 | Trang web khác dùng trình duyệt của khách để gọi API | Bắt buộc `application/json` (preflight bị chặn, không trả CORS); từ chối `Origin` lạ | Test `403 FORBIDDEN_ORIGIN`, test thiếu `Content-Type` | unverified |
 | C4 | Ảnh lớn làm tăng token | Thu nhỏ ở trình duyệt; máy chủ từ chối cạnh dài > 4096 px | Bộ đo ghi token mỗi phiếu (E01-REQ-23) | unverified |
 | C5 | Đầu ra mô hình hoặc token suy luận dài | Đặt `maxOutputTokens` cho từng lời gọi và mức suy luận thấp nhất mô hình cho phép; cộng token suy luận vào chi phí | Bộ đo ghi token ra và token suy luận | unverified |
-| C6 | Thử lại chồng tính phí hai lần | Giao diện khoá nút khi đang chờ; máy chủ huỷ sau 25 s (huỷ phía máy chủ có thể không dừng tính phí phía Google) | Test Giao diện | unverified |
+| C6 | Thử lại chồng tính phí hai lần | Giao diện khoá nút khi đang chờ; máy chủ huỷ sau 40 s (huỷ phía máy chủ có thể không dừng tính phí phía Google) | Test Giao diện | unverified |
 | C7 | Phiếu nhiều Mục làm `explain` tốn | `explain` không gọi mô hình theo Mục; Kết luận chữ ≤ 4000 ký tự | Test schema | pass |
 | C8 | CI tốn tiền mỗi PR | Job có khoá chỉ chạy khi PR đổi phần AI, an toàn, Kho nguồn, phiếu mẫu (ADR 0001); khoá CI hạn mức thấp | Đọc workflow | unverified |
 | C9 | Giới hạn IP chỉ đúng trong một instance | Chấp nhận ở NFR-5; trần thật là hạn mức Google | — | gap, low (chấp nhận, mục 4) |

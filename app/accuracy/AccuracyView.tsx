@@ -50,6 +50,7 @@ export function AccuracyView({ report, lang }: { report: Report; lang: Lang }) {
           <li>{t.syntheticNote}</li>
           <li>{t.translationNote}</li>
           <li>{t.geminiNote}</li>
+          <li>{t.scoreNote}</li>
           {report.knownLimits.map((x) => (
             <li key={x}>{x}</li>
           ))}

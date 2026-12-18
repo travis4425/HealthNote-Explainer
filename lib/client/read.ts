@@ -4,7 +4,7 @@ import type { MessageKey } from "@/i18n/types";
 import { z } from "zod";
 
 export const READ_URL = "/api/v1/read";
-export const READ_TIMEOUT_MS = 30_000;
+export const READ_TIMEOUT_MS = 45_000;
 export const SAMPLE_IDS = ["vi-01", "vi-02", "vi-03", "vi-04", "vi-05", "vi-06", "vi-07", "vi-08", "vi-09", "vi-10"] as const;
 
 export type ReadSource =

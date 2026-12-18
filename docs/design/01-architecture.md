@@ -34,7 +34,7 @@ PRD `03-prd.md` và `03-prd-epics.md` (chỉ ở máy của Travis), ADR 0001–
 | OKR-1 đọc đúng | ≥ 90% | ≥ 95% | AD-3 (khuôn JSON của Bộ đọc ảnh), dò lại bắt buộc |
 | OKR-2 bỏ sót nguy hiểm | 0 ảnh sạch | 0 cả ảnh xấu | AD-4, AD-5, AD-6 và [04-thresholds.md](04-thresholds.md) |
 | OKR-3 không chẩn đoán | 0 (vi, en) | 0 (5 ngôn ngữ) | AD-7 (Đoạn soạn sẵn), Bộ lọc đầu ra |
-| OKR-4 nhanh | ≤ 30 s | ≤ 15 s | Mỗi trang một lời gọi, Gemini huỷ sau 25 s |
+| OKR-4 nhanh | ≤ 30 s | ≤ 15 s | Mỗi trang một lời gọi, Gemini huỷ sau 40 s |
 | OKR-5 rẻ | ≤ 5 cent | ≤ 2 cent | Hai lời gọi mô hình mỗi phiếu (đọc, viết lại Kết luận chữ); giọng đọc chạy trên máy, không gọi mô hình |
 | OKR-6 ngôn ngữ | 2 | 5 | Bảng ngôn ngữ, AD-9 |
 
@@ -251,7 +251,7 @@ Ràng buộc kiểm lúc khởi động (E02-REQ-15): mỗi dòng ngưỡng có 
 | Cấu hình | Biến môi trường chỉ đọc trong `lib/server/env.ts`, kiểm bằng zod lúc khởi động; danh sách ở `.env.example` |
 | Log | AD-8 |
 | Chữ hiển thị | AD-9; React tự escape; cấm `dangerouslySetInnerHTML` |
-| Thời gian chờ | Giao diện huỷ sau 30 s; máy chủ huỷ lời gọi Google sau 25 s; `maxDuration = 60` |
+| Thời gian chờ | Giao diện huỷ sau 45 s; máy chủ huỷ lời gọi Google sau 40 s; `maxDuration = 60` |
 | Test | Vitest cho `lib/`; test logic an toàn không cần khoá, chạy mọi PR |
 
 ## 8. Stack
