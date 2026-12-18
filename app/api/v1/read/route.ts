@@ -8,11 +8,13 @@ import {
 import { errorResponse } from "@/lib/server/errors";
 import { withGuard } from "@/lib/server/guard";
 import { parseImageMeta } from "@/lib/server/image-meta";
-import { readReportImage } from "@/lib/server/reader";
+import { READER_TIMEOUT_MS, readReportImage } from "@/lib/server/reader";
 import { loadSample, type PrerecordedRead } from "@/lib/server/samples";
 import { ReadRequestSchema } from "@/lib/types";
 
 export const maxDuration = 60;
+// Tổng ngân sách thời gian của một lần gọi, dưới maxDuration để còn chừa chỗ trả lời.
+const TOTAL_BUDGET_MS = 55_000;
 
 function prerecordedResponse(
   prerecorded: PrerecordedRead,
@@ -71,9 +73,12 @@ export const POST = withGuard(
 
     const readLive = () =>
       readReportImage({ lang: data.lang, mime: sample.mime, base64: sample.pngBase64 });
+    const startedAt = Date.now();
     let result = await readLive();
     // 502/503 thoáng qua (đo 18/12: 2/10 lượt đầu): thử lại đúng 1 lần, tốn thêm 1 lượt ngân sách, rồi mới về ghi sẵn.
-    if (!result.ok && result.code === "UPSTREAM_ERROR" && consumeLiveCall()) {
+    // Chỉ thử lại khi thời gian đã dùng + trần chờ của lần thử vẫn dưới 55 s (maxDuration 60 của Vercel).
+    const canRetry = Date.now() - startedAt + READER_TIMEOUT_MS < TOTAL_BUDGET_MS;
+    if (!result.ok && result.code === "UPSTREAM_ERROR" && canRetry && consumeLiveCall()) {
       result = await readLive();
     }
 
