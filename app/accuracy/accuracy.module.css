@@ -34,3 +34,65 @@
 .limits li {
   margin-bottom: var(--s2);
 }
+
+.meta {
+  margin: 0 0 var(--s3);
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 var(--s4);
+  font-variant-numeric: tabular-nums;
+}
+.table caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: var(--s2);
+}
+.table th,
+.table td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--s2) var(--s1);
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+.table thead th {
+  color: var(--ink-soft);
+}
+.table tbody th {
+  font-weight: 400;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.met {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: var(--s1);
+  color: var(--ok);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.timeline {
+  margin: 0 0 var(--s4);
+  padding-left: var(--s4);
+}
+.timeline li {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--s3);
+  overflow-wrap: anywhere;
+}
+.toggle {
+  min-height: 44px;
+  margin: 0 0 var(--s3);
+}
