@@ -1,0 +1,18 @@
+{
+  "model": "deepseek-chat",
+  "base": "origin/main",
+  "findings": [],
+  "checks": [
+    "LevelBadge có hỗ trợ prop level=\"unknown\" không (trước đây dùng stamp unknown)?",
+    "Icon có tên \"warn\" và \"phone\" không?",
+    "Khi bấm onBack từ danger về review, explained vẫn giữ level critical nên ReviewScreen có hiển thị notice sai/không mong muốn không?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 8999,
+    "completion": 93,
+    "cacheHit": 640
+  },
+  "seconds": 2,
+  "failed": 0
+}
