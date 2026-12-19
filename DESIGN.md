@@ -1,161 +1,170 @@
 ---
 name: HealthNote Explainer
-description: Sổ khám bệnh bỏ túi: giấy mẫu in, ô khai kẻ ô, con dấu mức an toàn, thẻ chỉ mục theo bước.
+description: Thẻ sáng nền teal nhạt, chữ Be Vietnam Pro, nhãn mức an toàn dạng viên thuốc có icon, thanh khoảng tham chiếu.
 colors:
-  paper: "#F4F8F9"
-  sheet: "#FFFFFF"
-  ink: "#10303A"
-  ink-soft: "#46616B"
-  rule: "#B8CBD1"
-  rule-strong: "#5F7D88"
-  form-teal: "#0D6676"
-  form-teal-deep: "#094A56"
-  form-teal-wash: "#E1F0F3"
-  ok: "#1B6E45"
-  ok-wash: "#E3F3EA"
-  warn: "#8F5200"
-  warn-wash: "#FBEFD9"
-  danger: "#B3261E"
-  danger-wash: "#FCE8E6"
-  unsure-wash: "#FFF6D6"
+  page: "#F4F8F8"
+  card: "#FFFFFF"
+  rule: "#D5E2E3"
+  rule-soft: "#E5EDED"
+  rule-btn: "#C9DADB"
+  ink: "#12302F"
+  ink-soft: "#44605F"
+  ink-mute: "#5B7473"
+  ink-body: "#2C4A49"
+  teal: "#0B6670"
+  teal-deep: "#084C53"
+  teal-wash: "#E3F1F2"
+  teal-range: "#9DC9CD"
+  ok: "#166534"
+  ok-wash: "#DCFCE7"
+  warn: "#92400E"
+  warn-wash: "#FEF3C7"
+  warn-dot: "#B45309"
+  danger: "#9F1B12"
+  danger-wash: "#FEE4E2"
+  danger-page: "#FFF6F5"
+  danger-call: "#B42318"
+  unknown: "#475569"
+  unknown-line: "#94A3B8"
 typography:
+  display:
+    fontFamily: "'Be Vietnam Pro', 'Noto Sans JP', 'Noto Sans SC', system-ui, sans-serif"
+    fontSize: "1.625rem"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.02em"
+  heading:
+    fontFamily: "'Be Vietnam Pro', 'Noto Sans JP', 'Noto Sans SC', system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 700
+    lineHeight: 1.3
   body:
-    fontFamily: "system-ui, -apple-system, 'Segoe UI', 'Noto Sans', 'Hiragino Sans', 'PingFang SC', 'Microsoft YaHei', Roboto, sans-serif"
+    fontFamily: "'Be Vietnam Pro', 'Noto Sans JP', 'Noto Sans SC', system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.6
-  label:
-    fontFamily: "system-ui, -apple-system, 'Segoe UI', 'Noto Sans', 'Hiragino Sans', 'PingFang SC', 'Microsoft YaHei', Roboto, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 600
-    letterSpacing: "0.02em"
-    lineHeight: 1.4
-  heading:
-    fontFamily: "system-ui, -apple-system, 'Segoe UI', 'Noto Sans', 'Hiragino Sans', 'PingFang SC', 'Microsoft YaHei', Roboto, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 700
-    lineHeight: 1.25
+    lineHeight: 1.55
   value:
-    fontFamily: "ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace"
-    fontSize: "1.25rem"
-    fontWeight: 600
-    lineHeight: 1.3
+    fontFamily: "'Be Vietnam Pro', 'Noto Sans JP', 'Noto Sans SC', system-ui, sans-serif"
+    fontSize: "2.125rem"
+    fontWeight: 700
+    lineHeight: 1.1
 rounded:
-  field: "4px"
-  card: "8px"
+  card: "18px"
+  list: "14px"
+  button: "12px"
+  pill: "999px"
+  logo: "9px"
 spacing:
-  xs: "4px"
-  sm: "8px"
-  md: "16px"
-  lg: "24px"
-  xl: "40px"
+  page-x: "20px"
+  gap: "16px"
+  section: "28px"
+  card-pad: "18px"
 components:
   button-primary:
-    backgroundColor: "{colors.form-teal}"
-    textColor: "{colors.sheet}"
-    rounded: "{rounded.field}"
-    padding: "12px 20px"
-    height: "48px"
+    backgroundColor: "{colors.teal}"
+    textColor: "{colors.card}"
+    rounded: "{rounded.button}"
+    height: "52px"
   button-primary-hover:
-    backgroundColor: "{colors.form-teal-deep}"
+    backgroundColor: "{colors.teal-deep}"
   button-secondary:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.form-teal-deep}"
-    rounded: "{rounded.field}"
-    padding: "12px 20px"
-    height: "48px"
-  field-box:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.field}"
-    padding: "8px 12px"
-  stamp-danger:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.teal-deep}"
+    rounded: "{rounded.button}"
+    height: "52px"
+  level-normal:
+    backgroundColor: "{colors.ok-wash}"
+    textColor: "{colors.ok}"
+    rounded: "{rounded.pill}"
+  level-deviant:
+    backgroundColor: "{colors.warn-wash}"
+    textColor: "{colors.warn}"
+    rounded: "{rounded.pill}"
+  level-danger:
     backgroundColor: "{colors.danger-wash}"
     textColor: "{colors.danger}"
-    rounded: "{rounded.field}"
+    rounded: "{rounded.pill}"
+  card:
+    backgroundColor: "{colors.card}"
+    rounded: "{rounded.card}"
+    padding: "18px"
 ---
 
-# Design System: HealthNote Explainer
+# Design System: HealthNote Explainer (v2)
+
+Nguồn: bản mẫu `.scratch/ui-v2/` (4 màn khổ 390 px), Travis duyệt hướng 19/12/2026. Thay hẳn thế giới "sổ khám bệnh" cũ (monospace, góc 4–8 px, tab thẻ chỉ mục); không trộn hai bản.
 
 ## Overview
 
-**Hướng: sổ khám bệnh bỏ túi.** Người dùng đang cầm một tờ phiếu giấy; app là cuốn sổ nhỏ đi kèm tờ giấy đó. Mọi thứ nói giọng của một mẫu biểu in sẵn: ô khai kẻ ô với nhãn in phía trên, giá trị điền bên dưới, con dấu cho mức an toàn, thẻ chỉ mục cho bước đang làm. Bình tĩnh, rõ, không dọa, không trấn an. Mode: Operate (làm một việc, đọc được ở ngoài sáng, một tay, có thể đang lo lắng).
+**Hướng: thẻ sáng, bình tĩnh, rõ.** Nền trang xanh teal rất nhạt, nội dung nằm trong thẻ trắng bo lớn, một màu hành động (teal), mức an toàn là viên thuốc màu có icon và chữ. Mode: Operate (một việc, một tay, ngoài sáng, người dùng có thể đang lo). Chữ chính Be Vietnam Pro: thiết kế cho tiếng Việt nên dấu thanh không dính nhau ở cỡ nhỏ; ja và zh dùng Noto Sans JP, Noto Sans SC.
 
-Cảnh dùng: ở hành lang bệnh viện hoặc ở nhà, ánh sáng bất kỳ, một tay cầm giấy một tay cầm máy, người đọc có thể lớn tuổi hoặc đọc bằng ngôn ngữ thứ hai. Vì vậy nền sáng, tương phản cao, chữ không dưới 16 px, vùng chạm không dưới 44 px.
-
-Không dùng nền kem, phông có chân, hay màu đất. Nền là trắng lạnh pha lam xanh như giấy mẫu in; mực là xanh than; màu nhấn là xanh mực mẫu biểu.
+Chữ thân 16 px (PRODUCT.md đặt ≥ 16 px, nên cao hơn mẫu 15 px); chữ phụ 14 px; nhãn nhỏ 13 px. Vùng chạm ≥ 44 px.
 
 ## Colors
 
-Chiến lược Restrained: trung tính pha xanh lam, một màu nhấn (form-teal), và ba màu trạng thái chỉ dùng cho Mức an toàn.
+Chiến lược Restrained: trung tính pha teal, một màu hành động, ba màu trạng thái chỉ dùng cho mức an toàn.
 
-- **paper** `#F4F8F9` nền trang. **sheet** `#FFFFFF` mặt phiếu, ô khai, thẻ.
-- **ink** `#10303A` chữ chính (tương phản 13:1 trên sheet). **ink-soft** `#46616B` chữ phụ (6:1 trên paper).
-- **rule** `#B8CBD1` đường kẻ ô; **rule-strong** `#5F7D88` viền ô đang chọn, đường kẻ đậm.
-- **form-teal** `#0D6676` nút chính, liên kết, thẻ chỉ mục đang chọn; **form-teal-deep** khi nhấn; **form-teal-wash** nền nhãn nhẹ.
-- Trạng thái: **ok** xanh lá (bình thường), **warn** hổ phách đậm (lệch), **danger** đỏ (nguy hiểm), mỗi màu có **wash** làm nền. **unsure-wash** vàng nhạt chỉ để tô Mục độ tin cậy thấp.
+- **page** `#F4F8F8` nền trang · **card** `#FFFFFF` thẻ · **rule** `#D5E2E3` viền thẻ · **rule-soft** `#E5EDED` đường chia · **rule-btn** `#C9DADB` viền nút phụ.
+- **ink** `#12302F` chữ · **ink-soft** `#44605F` phụ · **ink-mute** `#5B7473` phụ nhạt (≥ 4,5:1 trên page) · **ink-body** `#2C4A49` thân chữ trong thẻ.
+- **teal** `#0B6670` hành động, liên kết, bước đã qua · **teal-deep** `#084C53` khi rê chuột · **teal-wash** `#E3F1F2` nền chọn · **teal-range** `#9DC9CD` đoạn khoảng in trên thanh tham chiếu.
+- Mức an toàn, luôn màu + icon + chữ:
+  - Bình thường: nền `#DCFCE7`, chữ `#166534`, icon dấu tick.
+  - Lệch: nền `#FEF3C7`, chữ `#92400E`, icon mũi tên lên hoặc xuống; chấm giá trị trên thanh `#B45309`.
+  - Nguy hiểm: nền `#FEE4E2`, chữ `#9F1B12`, icon tam giác. Màn nguy hiểm: dải đầu `#9F1B12`, nền `#FFF6F5`, nút gọi `#B42318`.
+  - Không xác định hoặc chưa có nguồn: nền trắng, chữ `#475569`, viền đứt `#94A3B8`, icon dấu hỏi.
 
 Named rules:
-- **Màu không đứng một mình.** Mức an toàn luôn là dấu có chữ và hình (✓, ▲, ●) cộng màu; bỏ màu đi vẫn đọc được.
-- **Đỏ dành cho nguy hiểm.** Không dùng đỏ cho lỗi nhập hay nút xoá thường; lỗi thường dùng warn.
-- **Một nhấn.** form-teal là màu hành động duy nhất; không dùng màu trạng thái làm nút.
+- **Màu không đứng một mình.** Bỏ màu đi, mức vẫn đọc được nhờ icon và chữ.
+- **Đỏ dành cho nguy hiểm.** Lỗi thường dùng warn, không dùng đỏ.
+- **Một màu hành động.** teal là màu nút; màu trạng thái không bao giờ làm nút (trừ nút gọi 115 trên màn nguy hiểm).
 
 ## Typography
 
-Hệ thống phông có sẵn (ngăn xếp có Noto Sans, Hiragino, PingFang, YaHei cho zh, ja). Không tải phông web: nhanh, không gửi gì ra ngoài, hỗ trợ 5 ngôn ngữ.
+Be Vietnam Pro 400/500/600/700, bộ con latin, latin-ext, vietnamese; Noto Sans JP và SC (phông biến thiên, tải theo mảnh unicode-range). Tự phục vụ qua `next/font` (tải lúc build, phát từ chính tên miền, `font-src 'self'`), không gọi Google lúc chạy.
 
-- **heading** 24 px đậm, một cấp tiêu đề cho mỗi màn.
-- **body** 16 px, dòng cao 1,6, độ rộng dòng ≤ 60 ký tự.
-- **label** 16 px đậm, giãn chữ nhẹ: nhãn in của ô khai. Không viết hoa toàn bộ (zh, ja không có chữ hoa).
-- **value** 20 px đơn cách, đậm vừa: giá trị và đơn vị trong ô khai, để số thẳng cột và đọc nhanh.
+- **display (h1)** 26 px, 700, dòng cao 1,2, giãn −0,02em; một h1 mỗi màn.
+- **heading (h2)** 18 px, 700 (tiêu đề thẻ) · h2 mục 17–18 px · **h3** 16 px, 600.
+- **body** 16 px, dòng cao 1,55, độ rộng ≤ 65 ký tự.
+- **value** 34 px, 700, `tabular-nums`; số trong bảng cũng `tabular-nums`.
+- Không chữ in hoa nhỏ đặt trên tiêu đề (eyebrow). Không monospace.
 
-Tên Mục, giá trị và đơn vị luôn giữ đúng chữ in trên phiếu, không dịch.
+Tên Mục, giá trị, đơn vị giữ đúng chữ in trên phiếu, không dịch.
 
 ## Layout
 
-Một cột, rộng tối đa 480 px, căn giữa trên máy tính; từ 360 px vẫn đủ. Ở màn dò lại, từ 720 px ảnh gốc nằm bên trái và bảng bên phải; dưới 720 px ảnh nằm trên, thu gọn được. Nhịp khoảng cách theo bậc 4/8/16/24/40. Thanh thẻ chỉ mục ghim đầu trang cho biết bước đang làm (Bắt đầu, Chụp, Dò lại, Giải thích). Nút hành động chính ghim cuối màn khi nội dung dài.
+Một cột tối đa 480 px, căn giữa trên máy tính (màn dò lại rộng tới 960 px, ảnh trái bảng phải từ 720 px). Đệm trang 20 px ngang; khoảng giữa khối 16–28 px; thẻ đệm 18 px. Nút hành động chính ghim cuối màn.
 
 ## Elevation & Depth
 
-Phẳng như giấy in. Không đổ bóng; phân tầng bằng đường kẻ (1 px rule) và nền sheet trên paper. Ngoại lệ duy nhất: ảnh phiếu gốc có khung "kẹp góc" (bốn góc tam giác) thay cho bóng.
+Chỉ bóng mềm có độ lệch: `0 1px 3px rgba(18,48,47,.14)` (thẻ) tới `.3` (phần nổi). Không viền phát sáng, không gradient, không thanh màu một bên, không kính mờ. Không thẻ lồng thẻ: nội dung trong thẻ ngăn bằng đường chia `rule-soft`, không bằng hộp nền.
 
 ## Shapes
 
-Góc nhỏ như ô biểu mẫu: field 4 px, card 8 px. Con dấu mức là khung 2 px bo 4 px; con dấu nguy hiểm nghiêng −2° (dấu duy nhất được nghiêng, chữ vẫn nằm ngang trong khung 4 px nghiêng nhẹ, không nghiêng đoạn văn).
+Thẻ 18 · khung danh sách 14–16 · nút 12–14 · nhãn mức 999 (viên thuốc) · logo 9.
 
 ## Components
 
-### Buttons
-Cao 48 px, chữ 16 px đậm, bo 4 px. Chính: nền form-teal, chữ trắng. Phụ: nền trắng, viền 2 px form-teal. Vô hiệu: viền rule, chữ ink-soft, kèm lý do bên dưới (ví dụ chưa tick 18 tuổi). Nút nghe: có nhãn chữ ("Nghe") cạnh biểu tượng loa, không chỉ biểu tượng.
+- **Đầu trang** (`AppHeader`): logo vuông teal 32 px + "HealthNote" + chip tên ngôn ngữ đang chọn (viết bằng chính ngôn ngữ đó).
+- **Thanh tiến trình** (`StepProgress`): 4 đoạn (Bắt đầu · Chọn phiếu · Dò lại · Giải thích), đoạn đã tới màu teal, dòng "Bước n / 4 · tên" bên dưới; thay 4 tab cũ. Cho trình đọc màn hình: `<nav>` có nhãn, mỗi đoạn có chữ ẩn.
+- **Nhãn mức** (`LevelBadge`): viên thuốc 999, icon SVG vẽ một nét + chữ, 5 mức (normal, high, low, danger, unknown). Chữ nhãn lấy từ i18n.
+- **Nút**: cao 52 px (nút gọi 115: 60), bo 12; chính nền teal chữ trắng; phụ nền trắng viền `rule-btn`; vô hiệu nền `rule-soft` kèm lý do bên dưới. Nút nghe tròn 44 px.
+- **Chân trang cố định** (`.actionbar`): nền trắng, đường chia trên, nút chính ở trong.
+- **Thẻ** (`.card`): trắng, viền `rule`, bo 18, đệm 18, bóng mềm.
+- **Thanh khoảng tham chiếu** (PR 3): đoạn teal-range = khoảng in, vạch ranh giới, chấm = giá trị (màu theo mức); chỉ vẽ khi phiếu in khoảng dạng số (INV-7); không tự đặt khoảng chuẩn.
+- **Màn nguy hiểm** (PR 4): dải đầu đỏ với icon tam giác và tiêu đề, nút "Gọi 115" là `<a href="tel:115">` cao 60, dòng "hoặc số cấp cứu nơi bạn đang ở", danh sách Mục vượt ngưỡng, nút nghe, liên kết "Xem lại bảng đã dò".
 
-### Ô khai (field-box)
-Nhãn in phía trên (label, ink-soft), giá trị bên dưới (value) trong ô sheet viền rule-strong 1 px (đủ 3:1 làm ranh giới ô). Đang sửa: viền form-teal 2 px. **Ô không chắc** nền unsure-wash, viền đứt 2 px warn, kèm chữ "Kiểm lại dòng này".
+## Trạng thái trình duyệt
 
-### Con dấu mức (stamp)
-Khung 2 px, chữ đậm 16 px, kèm hình: ✓ bình thường (ok), ▲ lệch (warn), ● nguy hiểm (danger, nghiêng −2°), ? không xác định (ink-soft, viền đứt).
-
-### Thẻ Mục (item card)
-Sheet, viền rule, bo 8 px. Tên Mục đúng chữ phiếu và con dấu ở hàng trên; ba ô theo khuôn cố định: **Là gì**, **Của bạn**, **Nên hỏi bác sĩ**; phiên âm ngay dưới tên; hàng cuối nguồn (liên kết MedlinePlus) và nút Nghe.
-
-### Thẻ chỉ mục (step tabs)
-Dải bốn tab như thẻ ngăn sổ; tab hiện tại nền sheet, chữ form-teal, nối liền với trang; tab đã qua có dấu ✓; tab chưa tới nhạt.
-
-### Khung kẹp ảnh (photo frame)
-Ảnh phiếu trong khung sheet với bốn góc kẹp; nút phóng to 44 px ở góc dưới phải.
-
-### Màn nguy hiểm
-Nền danger-wash, một ô lớn "115" cỡ 48 px ngay đầu, tiếp theo là "hoặc số cấp cứu nơi bạn đang ở", rồi danh sách Mục gây ra mức này, rồi nút Nghe. Không có lời giải thích nào bên dưới.
+`:focus-visible` viền 3 px teal lệch 2 px · `::selection` `#CFE6E8` · `accent-color` teal cho checkbox · `text-underline-offset: 3px`. Chuyển động chỉ đổi trạng thái ≤ 150 ms, tắt khi `prefers-reduced-motion`.
 
 ## Do's and Don'ts
 
 ### Do:
-- Giữ nhãn in trên ô, giá trị dưới ô, ở mọi màn có dữ liệu.
-- Luôn kèm lời miễn trừ ngắn và câu "hãy hỏi bác sĩ" ở màn kết quả.
-- Hiện cả hình và chữ cho mọi trạng thái; kiểm tương phản AA mọi cặp màu.
-- Để người dùng thấy ảnh gốc khi dò lại.
+- Mức an toàn luôn màu + icon + chữ; tương phản AA cho mọi cặp màu.
+- Chữ giao diện lấy từ i18n và dữ liệu thật (tên phiếu, Đoạn soạn sẵn); không chữ tạm.
+- Lời miễn trừ ngắn và câu "hãy hỏi bác sĩ" ở mọi màn kết quả; mọi ví dụ gắn "PHIẾU MẪU — DỮ LIỆU GIẢ".
 
 ### Don't:
-- Không đổ bóng, không gradient, không kính mờ, không thẻ lồng thẻ.
-- Không dùng nền kem, phông có chân, màu đất, hay minh hoạ y tế (chữ thập, tim, ống nghe).
-- Không tự phát âm thanh, không hoạt ảnh trang trí; chuyển động chỉ ở mức ≤ 150 ms cho trạng thái và tắt khi `prefers-reduced-motion`.
-- Không đặt số liệu thật hay phiếu thật; mọi ví dụ gắn nhãn "PHIẾU MẪU — DỮ LIỆU GIẢ".
+- Không monospace, không eyebrow, không gradient, không viền phát sáng, không thanh màu một bên, không thẻ lồng thẻ.
+- Không hoạt ảnh trang trí, không tự phát âm thanh.
+- Không minh hoạ y tế (chữ thập, tim, ống nghe) và không đặt số liệu hay phiếu thật.

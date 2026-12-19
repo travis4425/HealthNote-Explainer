@@ -2,6 +2,7 @@ export const MESSAGE_KEYS = [
   "appName",
   "tabStart",
   "tabShoot",
+  "stepOf",
   "tabReview",
   "langH",
   "discTop",
