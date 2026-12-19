@@ -1,0 +1,23 @@
+.list { list-style: none; margin: 0 0 var(--s4); padding: 0; display: grid; gap: var(--s2); }
+.divided { gap: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-list); overflow: hidden; }
+.divided li + li { border-top: 1px solid var(--rule-soft); }
+.row { display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: var(--tap); padding: 12px var(--s3); font: inherit; color: var(--ink); text-align: left; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-list); cursor: pointer; }
+.divided .row { border: 0; border-radius: 0; }
+.row:hover { background: var(--teal-wash); }
+.row[aria-pressed="true"] { background: var(--teal-wash); border: 2px solid var(--teal); }
+.row[disabled] { cursor: not-allowed; color: var(--ink-mute); }
+.thumb { flex: none; width: 56px; height: 72px; border-radius: var(--r-btn); border: 1px solid var(--rule); background-color: var(--paper); background-repeat: no-repeat; background-size: 220% auto; background-position: 8% 12%; }
+.body { flex: 1; min-width: 0; display: grid; gap: var(--s2); }
+.title { font-weight: 600; overflow-wrap: anywhere; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.chip { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: var(--r-pill); background: var(--teal-wash); color: var(--teal-deep); font-size: var(--fs-sub); font-weight: 600; }
+.tick { flex: none; color: var(--teal); display: inline-flex; width: 16px; }
+.filter { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0 0 var(--s3); }
+.seg { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); min-width: var(--tap); padding: 0 var(--s3); font: 600 var(--fs-body)/1.2 var(--font); font-variant-numeric: tabular-nums; color: var(--teal-deep); background: var(--sheet); border: 1.5px solid var(--rule-btn); border-radius: var(--r-pill); cursor: pointer; }
+.seg[aria-pressed="true"] { background: var(--teal-wash); border: 2px solid var(--teal); }
+.more { margin: 0 0 var(--s4); }
+.selected { margin: 0 0 var(--s2); font-weight: 600; overflow-wrap: anywhere; }
+.sec { margin: 0 0 var(--s4); }
+@media (prefers-reduced-motion: no-preference) {
+  .row, .seg { transition: background-color var(--t), border-color var(--t); }
+}
