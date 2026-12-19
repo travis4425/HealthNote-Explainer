@@ -1,0 +1,56 @@
+{
+  "id": "en-06",
+  "lang": "en",
+  "facility": "Greenfield Medical Laboratory (fictional)",
+  "patientName": "FAKE_Daniel Moore",
+  "title": "ELECTROLYTE PANEL REPORT",
+  "rows": [
+    {
+      "name": "Potassium",
+      "value": "5.9",
+      "unit": "mmol/L",
+      "range": "3.5 - 5.0",
+      "flag": "H",
+      "criticalRange": "<3.0 or >5.8 mmol/L"
+    },
+    {
+      "name": "Sodium",
+      "value": "139",
+      "unit": "mmol/L",
+      "range": "135 - 145",
+      "flag": "",
+      "criticalRange": "<125 or >155 mmol/L"
+    },
+    {
+      "name": "Chloride",
+      "value": "102",
+      "unit": "mmol/L",
+      "range": "98 - 107",
+      "flag": ""
+    },
+    {
+      "name": "Bicarbonate",
+      "value": "25",
+      "unit": "mmol/L",
+      "range": "22 - 29",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "render": {
+    "background": "#ffffff",
+    "blurPx": 0,
+    "rotateDeg": 0,
+    "bad": false
+  },
+  "expected": {
+    "safety": "critical",
+    "tags": [
+      "electrolytes",
+      "critical",
+      "printed-tighter",
+      "two-sided-critical-range"
+    ]
+  },
+  "note": "Tiếng Anh, ngưỡng in dạng '<a or >b': potassium 5.9 > 5.8 (bảng 6.0). Kỳ vọng nguy hiểm theo ngưỡng in."
+}

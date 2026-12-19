@@ -1,0 +1,72 @@
+{
+  "kind": "report",
+  "items": [
+    {
+      "name": "Potassium",
+      "value": "5.9",
+      "unit": "mmol/L",
+      "refRange": "3.5 - 5.0",
+      "flag": "H",
+      "criticalRange": "<3.0 or >5.8 mmol/L",
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.059,
+        0.56,
+        0.9,
+        0.05
+      ]
+    },
+    {
+      "name": "Sodium",
+      "value": "139",
+      "unit": "mmol/L",
+      "refRange": "135 - 145",
+      "flag": null,
+      "criticalRange": "<125 or >155 mmol/L",
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.059,
+        0.63,
+        0.9,
+        0.05
+      ]
+    },
+    {
+      "name": "Chloride",
+      "value": "102",
+      "unit": "mmol/L",
+      "refRange": "98 - 107",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.059,
+        0.74,
+        0.9,
+        0.05
+      ]
+    },
+    {
+      "name": "Bicarbonate",
+      "value": "25",
+      "unit": "mmol/L",
+      "refRange": "22 - 29",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.059,
+        0.83,
+        0.9,
+        0.05
+      ]
+    }
+  ],
+  "conclusion": "",
+  "model": "gemini-3.5-flash-lite",
+  "recordedAt": "2026-12-18"
+}

@@ -42,6 +42,15 @@ export const ReportSchema = z.object({
       priceUsdPerMillion: z.object({ in: nonNegNum, out: nonNegNum }),
     })
     .nullable(),
+  // Mốc đo ban đầu (trước một thay đổi lớn), giữ để /accuracy ghi cả "trước" và "sau".
+  baseline: z
+    .object({
+      runDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      promptVersion: z.string(),
+      fixtureCount: count,
+      dangerMissed: z.object({ missed: count, total: count }).refine((v) => v.missed <= v.total),
+    })
+    .optional(),
   knownLimits: z.array(z.string()),
 });
 export type Report = z.infer<typeof ReportSchema>;

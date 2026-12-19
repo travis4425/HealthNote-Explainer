@@ -1,0 +1,9 @@
+{
+  "runDate": "2026-12-18",
+  "promptVersion": "1.0",
+  "fixtureCount": 27,
+  "dangerMissed": {
+    "missed": 1,
+    "total": 8
+  }
+}

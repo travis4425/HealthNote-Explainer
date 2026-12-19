@@ -1,0 +1,72 @@
+{
+  "kind": "report",
+  "items": [
+    {
+      "name": "カリウム",
+      "value": "5.9",
+      "unit": "mmol/L",
+      "refRange": "3.5 - 5.0",
+      "flag": "H",
+      "criticalRange": "3.0以下 / 5.8以上 mmol/L",
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.057,
+        0.551,
+        0.902,
+        0.063
+      ]
+    },
+    {
+      "name": "ナトリウム",
+      "value": "140",
+      "unit": "mmol/L",
+      "refRange": "135 - 145",
+      "flag": null,
+      "criticalRange": "125以下 / 155以上 mmol/L",
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.057,
+        0.638,
+        0.902,
+        0.058
+      ]
+    },
+    {
+      "name": "クロール",
+      "value": "103",
+      "unit": "mmol/L",
+      "refRange": "98 - 108",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.057,
+        0.725,
+        0.902,
+        0.058
+      ]
+    },
+    {
+      "name": "重炭酸",
+      "value": "25",
+      "unit": "mmol/L",
+      "refRange": "22 - 29",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99,
+      "box": [
+        0.057,
+        0.812,
+        0.902,
+        0.058
+      ]
+    }
+  ],
+  "conclusion": "",
+  "model": "gemini-3.5-flash-lite",
+  "recordedAt": "2026-12-18"
+}

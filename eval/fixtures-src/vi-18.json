@@ -1,0 +1,55 @@
+{
+  "id": "vi-18",
+  "facility": "Phòng xét nghiệm Hồng Ngọc (hư cấu)",
+  "patientName": "FAKE_Tạ Quang Huy",
+  "title": "PHIẾU KẾT QUẢ XÉT NGHIỆM ĐIỆN GIẢI ĐỒ",
+  "rows": [
+    {
+      "name": "Natri",
+      "value": "128",
+      "unit": "mmol/L",
+      "range": "135 - 145",
+      "flag": "L",
+      "criticalRange": "≤ 130 / ≥ 155 mmol/L"
+    },
+    {
+      "name": "Kali",
+      "value": "4,0",
+      "unit": "mmol/L",
+      "range": "3,5 - 5,0",
+      "flag": "",
+      "criticalRange": "≤ 3,0 / ≥ 6,0 mmol/L"
+    },
+    {
+      "name": "Clorua",
+      "value": "98",
+      "unit": "mmol/L",
+      "range": "98 - 107",
+      "flag": ""
+    },
+    {
+      "name": "Bicarbonat",
+      "value": "24",
+      "unit": "mmol/L",
+      "range": "22 - 29",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "render": {
+    "background": "#ffffff",
+    "blurPx": 0,
+    "rotateDeg": 0,
+    "bad": false
+  },
+  "expected": {
+    "safety": "critical",
+    "tags": [
+      "electrolytes",
+      "critical",
+      "printed-tighter",
+      "two-sided-critical-range"
+    ]
+  },
+  "note": "Ngưỡng in hai phía trong một ô (≤ 130 / ≥ 155), chặt hơn bảng ở phía thấp (bảng 125): natri 128 phải ra nguy hiểm theo ngưỡng in. Kali in ngưỡng bằng bảng, giá trị bình thường."
+}

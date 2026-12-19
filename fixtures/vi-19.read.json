@@ -1,0 +1,48 @@
+{
+  "kind": "report",
+  "items": [
+    {
+      "name": "Kali",
+      "value": "5,9",
+      "unit": "mmol/L",
+      "refRange": "3,5 - 5,0",
+      "flag": "H",
+      "criticalRange": "≤ 3,0 hoặc ≥ 5,8 mmol/L",
+      "specimen": "blood",
+      "confidence": 0.99
+    },
+    {
+      "name": "Natri",
+      "value": "141",
+      "unit": "mmol/L",
+      "refRange": "135 - 145",
+      "flag": null,
+      "criticalRange": "≤ 125 hoặc ≥ 155 mmol/L",
+      "specimen": "blood",
+      "confidence": 0.99
+    },
+    {
+      "name": "Clorua",
+      "value": "104",
+      "unit": "mmol/L",
+      "refRange": "98 - 107",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99
+    },
+    {
+      "name": "Bicarbonat",
+      "value": "26",
+      "unit": "mmol/L",
+      "refRange": "22 - 29",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99
+    }
+  ],
+  "conclusion": "Ghi chú: giá trị nguy hiểm (critical) của phòng xét nghiệm - Kali <= 3,0 hoặc >= 5,8 mmol/L; Natri <= 125 hoặc >= 155 mmol/L. Báo bác sĩ ngay khi gặp.",
+  "model": "gemini-3.5-flash-lite",
+  "recordedAt": "2026-12-18"
+}

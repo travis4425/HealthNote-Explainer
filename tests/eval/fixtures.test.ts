@@ -65,9 +65,9 @@ function parseNumeric(raw: string): number {
 describe("eval fixtures", () => {
   const fixtures = loadAllSrc();
 
-  it("has 27 unique fixtures with FAKE_ names, non-empty pngs, and valid answer.json", () => {
-    expect(fixtures).toHaveLength(27);
-    expect(SAMPLE_IDS).toHaveLength(27);
+  it("has 31 unique fixtures with FAKE_ names, non-empty pngs, and valid answer.json", () => {
+    expect(fixtures).toHaveLength(31);
+    expect(SAMPLE_IDS).toHaveLength(31);
 
     const ids = new Set<string>();
     const makeScript = fs.readFileSync(path.resolve("scripts/make-fixtures.mjs"), "utf8");
@@ -102,9 +102,9 @@ describe("eval fixtures", () => {
       const lang = f.lang ?? "vi";
       byLang[lang] += 1;
     }
-    expect(byLang.vi).toBe(17);
-    expect(byLang.en).toBe(5);
-    expect(byLang.ja).toBe(5);
+    expect(byLang.vi).toBe(19);
+    expect(byLang.en).toBe(6);
+    expect(byLang.ja).toBe(6);
 
     const criticalCount = fixtures.filter((f) => f.expected.safety === "critical").length;
     expect(criticalCount).toBeGreaterThanOrEqual(6);
@@ -157,7 +157,10 @@ describe("eval fixtures", () => {
     expect(wide).toHaveLength(1);
     expect(wide[0].expected.safety).toBe("normal");
     expect(byTag("between-thresholds").map((f) => f.expected.safety)).toEqual(["critical"]);
-    expect(byTag("printed-tighter").map((f) => f.expected.safety)).toEqual(["critical"]);
+    expect(byTag("printed-tighter").map((f) => f.expected.safety)).toEqual(Array(5).fill("critical"));
+    // Ngưỡng in hai phía trong một ô: vi, en, ja; ngưỡng chỉ in ở chân phiếu: một phiếu.
+    expect(byTag("two-sided-critical-range").map((f) => f.lang ?? "vi").sort()).toEqual(["en", "ja", "vi"]);
+    expect(byTag("critical-footnote")).toHaveLength(1);
     const noRange = byTag("no-ref-range");
     expect(noRange).toHaveLength(1);
     expect(noRange[0].rows.every((row) => row.range === "")).toBe(true);

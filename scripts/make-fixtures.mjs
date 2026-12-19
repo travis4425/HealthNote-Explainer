@@ -4,7 +4,7 @@ import path from 'node:path';
 const SRC_DIR = path.resolve('eval/fixtures-src');
 const OUT_DIR = path.resolve('fixtures');
 const FONT_DIR = path.resolve('eval/fonts');
-const EXPECTED_COUNT = 27;
+const EXPECTED_COUNT = 31;
 const REQUIRED_SAMPLE_LABEL = 'PHIẾU MẪU — DỮ LIỆU GIẢ';
 const VALID_FLAGS = new Set(['H', 'L', '']);
 const VALID_SAFETY = new Set(['normal', 'abnormal', 'critical']);
@@ -156,6 +156,9 @@ function validateFixture(data, fileName, seenIds) {
     }
   }
 
+  if (data.footnote !== undefined && !isNonEmptyString(data.footnote)) {
+    errors.push(`${prefix} "footnote" must be a non-empty string when present.`);
+  }
   if (!isNonEmptyString(data.note)) {
     errors.push(`${prefix} Missing or empty "note".`);
   }
@@ -284,7 +287,8 @@ function renderFixture(createCanvas, fixture) {
   const headerHeight = 250;
   const tableHeaderHeight = 52;
   const conclusionHeight = fixture.conclusion ? 130 : 0;
-  const height = headerHeight + tableHeaderHeight + fixture.rows.length * rowHeight + conclusionHeight + margin;
+  const footnoteHeight = fixture.footnote ? 70 : 0;
+  const height = headerHeight + tableHeaderHeight + fixture.rows.length * rowHeight + conclusionHeight + footnoteHeight + margin;
 
   const canvas = createCanvas(width, height);
   const ctx = canvas.getContext('2d');
@@ -404,6 +408,15 @@ function renderFixture(createCanvas, fixture) {
     lines.forEach((line, i) => {
       ctx.fillText(line, margin, cTop + 48 + i * 28);
     });
+  }
+
+  if (fixture.footnote) {
+    // Chân phiếu: chữ nhỏ (ví dụ giá trị nguy hiểm in cho cả phiếu), để thử phần đọc có tìm ra không.
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#4b5563';
+    ctx.font = `13px ${font}`;
+    const fTop = height - margin - footnoteHeight + 30;
+    wrapText(ctx, fixture.footnote, tableWidth).forEach((line, i) => ctx.fillText(line, margin, fTop + i * 20));
   }
 
   return applyPostProcess(createCanvas, canvas, fixture.render);

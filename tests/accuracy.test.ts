@@ -105,6 +105,14 @@ describe("accuracy", () => {
     expect(render(base, "en")).toContain("not run");
   });
 
+  it("shows the baseline row beside the current one when a baseline exists", () => {
+    const baseline = { runDate: "2026-12-18", promptVersion: "1.0", fixtureCount: 27, dangerMissed: { missed: 1, total: 8 } };
+    const html = render({ ...base, baseline }, "en");
+    expect(html).toContain(ACCURACY_TEXT.en.dangerMissedBefore);
+    expect(html).toContain("1/8 (12.5%) (1.0, 27, 2026-12-18)");
+    expect(render(base, "en")).not.toContain(ACCURACY_TEXT.en.dangerMissedBefore);
+  });
+
   it("placeholder shows no percentages", () => {
     const html = render({ ...base, placeholder: true });
     expect(html).not.toContain("%");
@@ -114,7 +122,7 @@ describe("accuracy", () => {
   it("loads the shipped report from the real run", () => {
     const shipped = loadReport();
     expect(shipped.placeholder).toBe(false);
-    expect(shipped.fixtureCount).toBe(27);
+    expect(shipped.fixtureCount).toBe(31);
   });
 
   it("throws a clear error on a malformed report", () => {
