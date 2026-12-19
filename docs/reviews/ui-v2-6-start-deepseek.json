@@ -1,0 +1,18 @@
+{
+  "model": "deepseek-chat",
+  "base": "origin/main",
+  "findings": [],
+  "checks": [
+    "Route /accuracy có tồn tại và đọc đúng tham số ?lang= (có validate Lang) không?",
+    "Các khoá t.priv1/t.priv2/t.priv3 trong Messages có còn được dùng ở nơi khác không (nếu không, việc bỏ hiển thị priv3 có làm mất nội dung cam kết quyền riêng tư bắt buộc không)?",
+    "Nội dung privLine2 'chỉ dùng phiếu mẫu, không bao giờ dùng phiếu thật' có đúng với luồng thực tế (người dùng tải ảnh phiếu thật) không?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 5589,
+    "completion": 171,
+    "cacheHit": 640
+  },
+  "seconds": 1,
+  "failed": 0
+}
