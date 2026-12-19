@@ -1,6 +1,8 @@
 import { LANGS, LANG_NAMES } from "@/i18n";
 import type { Messages } from "@/i18n/types";
 import type { Lang } from "@/lib/types";
+import { UI_START } from "@/i18n/ui-start";
+import s from "./StartScreen.module.css";
 
 type Props = {
   t: Messages;
@@ -12,10 +14,12 @@ type Props = {
 };
 
 export function StartScreen({ t, lang, ageOk, onLang, onAge, onStart }: Props) {
+  const u = UI_START[lang];
   return (
     <>
       <main className="screen">
         <h1>{t.appName}</h1>
+        <p>{u.purpose}</p>
         <p className="disclaimer">{t.discTop}</p>
 
         <h2 id="lang-h">{t.langH}</h2>
@@ -44,12 +48,14 @@ export function StartScreen({ t, lang, ageOk, onLang, onAge, onStart }: Props) {
           </label>
         </div>
 
-        <section className="notice info" aria-labelledby="priv-h">
+        <section className={s.priv} aria-labelledby="priv-h">
           <h2 id="priv-h">{t.privH}</h2>
-          <p>{t.priv1}</p>
-          <p>{t.priv2}</p>
-          <p>{t.priv3}</p>
+          <p>{u.privLine1}</p>
+          <p>{u.privLine2}</p>
         </section>
+        <a className={s.link} href={`/accuracy?lang=${lang}`}>
+          {u.accuracyLink}
+        </a>
       </main>
       <div className="actionbar">
         <button type="button" className="btn block" disabled={!ageOk} aria-describedby="start-reason" onClick={onStart}>

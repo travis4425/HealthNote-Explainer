@@ -1,0 +1,5 @@
+.priv { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-card); padding: var(--s3); margin: 0 0 var(--s3); box-shadow: var(--shadow); overflow-wrap: anywhere; }
+.priv h2 { margin: 0 0 var(--s2); }
+.priv p { margin: 0; font-size: var(--fs-body); }
+.priv p + p { margin-top: var(--s2); }
+.link { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--teal-deep); text-decoration: underline; overflow-wrap: anywhere; }
