@@ -4,7 +4,7 @@ import path from 'node:path';
 const SRC_DIR = path.resolve('eval/fixtures-src');
 const OUT_DIR = path.resolve('fixtures');
 const FONT_DIR = path.resolve('eval/fonts');
-const EXPECTED_COUNT = 20;
+const EXPECTED_COUNT = 27;
 const REQUIRED_SAMPLE_LABEL = 'PHIẾU MẪU — DỮ LIỆU GIẢ';
 const VALID_FLAGS = new Set(['H', 'L', '']);
 const VALID_SAFETY = new Set(['normal', 'abnormal', 'critical']);
@@ -114,6 +114,9 @@ function validateFixture(data, fileName, seenIds) {
       }
       if (typeof row.range !== 'string') {
         errors.push(`${prefix} rows[${idx}].range must be a string.`);
+      }
+      if (row.criticalRange !== undefined && !isNonEmptyString(row.criticalRange)) {
+        errors.push(`${prefix} rows[${idx}].criticalRange must be a non-empty string when present.`);
       }
       if (!VALID_FLAGS.has(row.flag)) {
         errors.push(`${prefix} rows[${idx}].flag must be "H", "L", or "".`);
@@ -377,7 +380,15 @@ function renderFixture(createCanvas, fixture) {
     ctx.fillStyle = '#374151';
     ctx.font = `19px ${font}`;
     ctx.fillText(row.unit, cols[2].x + cols[2].w / 2, midY);
-    ctx.fillText(row.range, cols[3].x + cols[3].w / 2, midY);
+    if (row.criticalRange) {
+      // Ngưỡng nguy hiểm in dưới khoảng tham chiếu, chữ nhỏ hơn; dòng không có thì vẽ như cũ.
+      ctx.fillText(row.range, cols[3].x + cols[3].w / 2, midY - 9);
+      ctx.fillStyle = '#b91c1c';
+      ctx.font = `14px ${font}`;
+      ctx.fillText(row.criticalRange, cols[3].x + cols[3].w / 2, midY + 12);
+    } else {
+      ctx.fillText(row.range, cols[3].x + cols[3].w / 2, midY);
+    }
   });
 
   if (fixture.conclusion) {

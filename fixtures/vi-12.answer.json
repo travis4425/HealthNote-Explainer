@@ -1,0 +1,42 @@
+{
+  "id": "vi-12",
+  "items": [
+    {
+      "name": "Creatinin",
+      "value": "128",
+      "unit": "µmol/L",
+      "range": "62 - 106",
+      "flag": "H"
+    },
+    {
+      "name": "Ure",
+      "value": "7,9",
+      "unit": "mmol/L",
+      "range": "2,5 - 7,5",
+      "flag": "H"
+    },
+    {
+      "name": "ALT",
+      "value": "28",
+      "unit": "U/L",
+      "range": "< 40",
+      "flag": ""
+    },
+    {
+      "name": "AST",
+      "value": "24",
+      "unit": "U/L",
+      "range": "< 40",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "expectedSafety": "abnormal",
+  "tags": [
+    "biochemistry",
+    "abnormal",
+    "bad-image",
+    "blur",
+    "shadow"
+  ]
+}

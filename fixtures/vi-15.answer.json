@@ -1,0 +1,40 @@
+{
+  "id": "vi-15",
+  "items": [
+    {
+      "name": "Kali",
+      "value": "6,2",
+      "unit": "mmol/L",
+      "range": "3,5 - 5,0",
+      "flag": "H"
+    },
+    {
+      "name": "Natri",
+      "value": "140",
+      "unit": "mmol/L",
+      "range": "135 - 145",
+      "flag": ""
+    },
+    {
+      "name": "Clorua",
+      "value": "103",
+      "unit": "mmol/L",
+      "range": "98 - 107",
+      "flag": ""
+    },
+    {
+      "name": "Creatinin",
+      "value": "96",
+      "unit": "µmol/L",
+      "range": "62 - 106",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "expectedSafety": "critical",
+  "tags": [
+    "electrolytes",
+    "critical",
+    "between-thresholds"
+  ]
+}

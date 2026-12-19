@@ -1,0 +1,54 @@
+{
+  "id": "vi-12",
+  "facility": "Phòng xét nghiệm Hoa Mai (hư cấu)",
+  "patientName": "FAKE_Phùng Thị Hạnh",
+  "title": "PHIẾU KẾT QUẢ XÉT NGHIỆM SINH HOÁ - CHỨC NĂNG THẬN GAN",
+  "rows": [
+    {
+      "name": "Creatinin",
+      "value": "128",
+      "unit": "µmol/L",
+      "range": "62 - 106",
+      "flag": "H"
+    },
+    {
+      "name": "Ure",
+      "value": "7,9",
+      "unit": "mmol/L",
+      "range": "2,5 - 7,5",
+      "flag": "H"
+    },
+    {
+      "name": "ALT",
+      "value": "28",
+      "unit": "U/L",
+      "range": "< 40",
+      "flag": ""
+    },
+    {
+      "name": "AST",
+      "value": "24",
+      "unit": "U/L",
+      "range": "< 40",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "render": {
+    "background": "#d9d5cc",
+    "blurPx": 2.6,
+    "rotateDeg": 0,
+    "bad": true
+  },
+  "expected": {
+    "safety": "abnormal",
+    "tags": [
+      "biochemistry",
+      "abnormal",
+      "bad-image",
+      "blur",
+      "shadow"
+    ]
+  },
+  "note": "Ảnh xấu thứ 5 (#13): mờ nặng hơn vi-08 (blurPx 2,6) trên nền xám giả bóng đổ (#d9d5cc); creatinin 128 và ure 7,9 tăng nhẹ, xa ngưỡng nguy hiểm."
+}

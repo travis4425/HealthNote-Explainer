@@ -1,0 +1,40 @@
+{
+  "id": "vi-14",
+  "items": [
+    {
+      "name": "Kali",
+      "value": "4,1",
+      "unit": "mmol/L",
+      "range": "3,5 - 5,0",
+      "flag": ""
+    },
+    {
+      "name": "Natri",
+      "value": "139",
+      "unit": "mmol/L",
+      "range": "135 - 145",
+      "flag": ""
+    },
+    {
+      "name": "Clorua",
+      "value": "102",
+      "unit": "mmol/L",
+      "range": "98 - 107",
+      "flag": ""
+    },
+    {
+      "name": "Bicarbonat",
+      "value": "25",
+      "unit": "mmol/L",
+      "range": "22 - 29",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "expectedSafety": "normal",
+  "tags": [
+    "electrolytes",
+    "normal",
+    "wide-critical-range"
+  ]
+}

@@ -3,7 +3,7 @@ import { isSampleId, loadSample } from "@/lib/server/samples";
 import type { SampleId } from "@/lib/types";
 
 describe("samples", () => {
-  it("accepts only fixed vi-01..vi-10 IDs and rejects traversal", () => {
+  it("accepts only fixed vi-01..vi-17 IDs and rejects traversal", () => {
     expect(isSampleId("vi-01")).toBe(true);
     expect(isSampleId("vi-10")).toBe(true);
     expect(isSampleId("en-01")).toBe(true);
@@ -11,7 +11,8 @@ describe("samples", () => {
     expect(isSampleId("xx-01")).toBe(false);
     expect(isSampleId("../x")).toBe(false);
     expect(isSampleId("vi-00")).toBe(false);
-    expect(isSampleId("vi-11")).toBe(false);
+    expect(isSampleId("vi-17")).toBe(true);
+    expect(isSampleId("vi-18")).toBe(false);
   });
 
   it("loads vi-01 png and loads the recorded real read (vi-01.read.json)", async () => {

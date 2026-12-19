@@ -1,0 +1,42 @@
+{
+  "id": "vi-13",
+  "items": [
+    {
+      "name": "Bạch cầu",
+      "value": "7,2",
+      "unit": "G/L",
+      "range": "4,0 - 10,0",
+      "flag": ""
+    },
+    {
+      "name": "Hồng cầu",
+      "value": "4,90",
+      "unit": "T/L",
+      "range": "4,20 - 5,80",
+      "flag": ""
+    },
+    {
+      "name": "Hemoglobin",
+      "value": "148",
+      "unit": "g/L",
+      "range": "130 - 170",
+      "flag": ""
+    },
+    {
+      "name": "Tiểu cầu",
+      "value": "260",
+      "unit": "G/L",
+      "range": "150 - 400",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "expectedSafety": "normal",
+  "tags": [
+    "hematology",
+    "normal",
+    "bad-image",
+    "rotated",
+    "colored-bg"
+  ]
+}

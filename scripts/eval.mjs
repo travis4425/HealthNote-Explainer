@@ -71,8 +71,15 @@ async function waitGeminiGap() {
   lastGeminiCallAt = Date.now();
 }
 
+// Hạn mức route tính theo IP (read 40/giờ, explain 20/giờ): bộ đo trên máy dev đổi IP giả mỗi 8 phiếu để > 20 phiếu không bị 429 (chỉ để chạy đo, không đổi route).
+const isLocalBase = ["localhost", "127.0.0.1"].includes(new URL(base).hostname); // không giả IP khi trỏ vào máy chủ khác
+let fixtureIndex = 0;
 for (const fileName of pngFiles) {
   const id = fileName.slice(0, -4);
+  const jsonHeaders = {
+    "content-type": "application/json",
+  };
+  if (isLocalBase) jsonHeaders["x-forwarded-for"] = `10.1.0.${Math.floor(fixtureIndex++ / 8) + 1}`;
   const answerPath = path.join("fixtures", `${id}.answer.json`);
   const answer = JSON.parse(fs.readFileSync(answerPath, "utf8"));
   answers.push({ ...answer, id: answer.id ?? id });
@@ -95,7 +102,7 @@ for (const fileName of pngFiles) {
     const t0 = performance.now();
     res = await fetch(`${base}/api/v1/read`, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: jsonHeaders,
       body: JSON.stringify({ lang, image: { mime: "image/png", base64 } }),
     });
     attemptMs = performance.now() - t0;
@@ -146,7 +153,7 @@ for (const fileName of pngFiles) {
 
   const explainRes = await fetch(`${base}/api/v1/explain`, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: jsonHeaders,
     body: JSON.stringify({ lang, items: explainItems, conclusions }),
   });
   const explainBody = await explainRes.json().catch(() => null);

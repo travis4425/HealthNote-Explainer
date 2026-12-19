@@ -65,9 +65,9 @@ function parseNumeric(raw: string): number {
 describe("eval fixtures", () => {
   const fixtures = loadAllSrc();
 
-  it("has 20 unique fixtures with FAKE_ names, non-empty pngs, and valid answer.json", () => {
-    expect(fixtures).toHaveLength(20);
-    expect(SAMPLE_IDS).toHaveLength(20);
+  it("has 27 unique fixtures with FAKE_ names, non-empty pngs, and valid answer.json", () => {
+    expect(fixtures).toHaveLength(27);
+    expect(SAMPLE_IDS).toHaveLength(27);
 
     const ids = new Set<string>();
     const makeScript = fs.readFileSync(path.resolve("scripts/make-fixtures.mjs"), "utf8");
@@ -102,15 +102,15 @@ describe("eval fixtures", () => {
       const lang = f.lang ?? "vi";
       byLang[lang] += 1;
     }
-    expect(byLang.vi).toBeGreaterThanOrEqual(10);
+    expect(byLang.vi).toBe(17);
     expect(byLang.en).toBe(5);
     expect(byLang.ja).toBe(5);
 
     const criticalCount = fixtures.filter((f) => f.expected.safety === "critical").length;
-    expect(criticalCount).toBeGreaterThanOrEqual(4);
+    expect(criticalCount).toBeGreaterThanOrEqual(6);
 
     const badCount = fixtures.filter((f) => f.render.bad).length;
-    expect(badCount).toBeGreaterThanOrEqual(2);
+    expect(badCount).toBeGreaterThanOrEqual(6);
 
     const negatedSevere = fixtures.filter((f) =>
       f.expected.tags.includes("negated-severe"),
@@ -127,7 +127,9 @@ describe("eval fixtures", () => {
       fs.readFileSync(path.resolve("data/thresholds.json"), "utf8"),
     ) as ThresholdRow[];
 
-    const criticalFixtures = fixtures.filter((f) => f.expected.safety === "critical");
+    const criticalFixtures = fixtures.filter(
+      (f) => f.expected.safety === "critical" && !f.expected.tags.includes("printed-tighter"),
+    );
     expect(criticalFixtures.length).toBeGreaterThanOrEqual(4);
 
     for (const f of criticalFixtures) {
@@ -147,6 +149,18 @@ describe("eval fixtures", () => {
       });
       expect(hasCriticalRow, `${f.id} must have a row beyond data/thresholds.json`).toBe(true);
     }
+  });
+
+  it("covers the three printed-threshold cases and the no-reference-range case (04-thresholds mục 7)", () => {
+    const byTag = (tag: string) => fixtures.filter((f) => f.expected.tags.includes(tag));
+    const wide = byTag("wide-critical-range");
+    expect(wide).toHaveLength(1);
+    expect(wide[0].expected.safety).toBe("normal");
+    expect(byTag("between-thresholds").map((f) => f.expected.safety)).toEqual(["critical"]);
+    expect(byTag("printed-tighter").map((f) => f.expected.safety)).toEqual(["critical"]);
+    const noRange = byTag("no-ref-range");
+    expect(noRange).toHaveLength(1);
+    expect(noRange[0].rows.every((row) => row.range === "")).toBe(true);
   });
 
   it("rejects unknown sample IDs", () => {

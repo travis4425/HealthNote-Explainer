@@ -1,0 +1,48 @@
+{
+  "kind": "report",
+  "items": [
+    {
+      "name": "Bạch cầu",
+      "value": "7,2",
+      "unit": "G/L",
+      "refRange": "4,0 - 10,0",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99
+    },
+    {
+      "name": "Hồng cầu",
+      "value": "4,90",
+      "unit": "T/L",
+      "refRange": "4,20 - 5,80",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99
+    },
+    {
+      "name": "Hemoglobin",
+      "value": "148",
+      "unit": "g/L",
+      "refRange": "130 - 170",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99
+    },
+    {
+      "name": "Tiểu cầu",
+      "value": "260",
+      "unit": "G/L",
+      "refRange": "150 - 400",
+      "flag": null,
+      "criticalRange": null,
+      "specimen": "blood",
+      "confidence": 0.99
+    }
+  ],
+  "conclusion": "",
+  "model": "gemini-3.5-flash-lite",
+  "recordedAt": "2026-12-18"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "vi-11",
+  "facility": "Phòng xét nghiệm Bình An (hư cấu)",
+  "patientName": "FAKE_Đặng Quốc Việt",
+  "title": "PHIẾU KẾT QUẢ XÉT NGHIỆM SINH HOÁ - KHOÁNG CHẤT",
+  "rows": [
+    {
+      "name": "Canxi toàn phần",
+      "value": "3,05",
+      "unit": "mmol/L",
+      "range": "2,15 - 2,55",
+      "flag": "H"
+    },
+    {
+      "name": "Phospho vô cơ",
+      "value": "1,12",
+      "unit": "mmol/L",
+      "range": "0,81 - 1,45",
+      "flag": ""
+    },
+    {
+      "name": "Magie",
+      "value": "0,86",
+      "unit": "mmol/L",
+      "range": "0,66 - 1,07",
+      "flag": ""
+    },
+    {
+      "name": "Albumin",
+      "value": "41",
+      "unit": "g/L",
+      "range": "35 - 50",
+      "flag": ""
+    }
+  ],
+  "conclusion": "",
+  "render": {
+    "background": "#ffffff",
+    "blurPx": 0,
+    "rotateDeg": 0,
+    "bad": false
+  },
+  "expected": {
+    "safety": "critical",
+    "tags": [
+      "biochemistry",
+      "calcium",
+      "critical"
+    ]
+  },
+  "note": "Ca nguy hiểm thứ 6 (#13): canxi toàn phần 3,05 mmol/L >= 2,86 (04-thresholds.md mục 3, dòng 4a), các chỉ số còn lại bình thường; không in ngưỡng nguy hiểm nên chỉ Bảng ngưỡng quyết định."
+}

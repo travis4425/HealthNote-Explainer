@@ -1,10 +1,14 @@
 [
   "Bộ lọc đầu ra chỉ chặn khi động từ dùng thuốc và liều lượng nằm trong cùng một câu (ví dụ \"Take it. 500 mg\" vẫn lọt qua).",
   "Bộ phiếu mẫu chưa có phiếu tiếng Trung (zh) và tiếng Tây Ban Nha (es).",
-  "Bộ đánh giá chỉ gồm 10–20 phiếu tự tạo tổng hợp, chưa đại diện cho phiếu xét nghiệm thật ngoài đời.",
+  "Bộ đánh giá gồm 27 phiếu tự tạo tổng hợp (17 vi, 5 en, 5 ja; 8 phiếu nguy hiểm, 6 phiếu ảnh xấu), chưa đại diện cho phiếu xét nghiệm thật ngoài đời. Không có phiếu nhiều trang và không có ảnh phim nền đen.",
   "Khoảng tham chiếu được so sánh sau khi chuẩn hóa khoảng trắng quanh dấu gạch nối.",
   "Nhánh viết lại Kết luận chữ chưa được xây dựng (rewritten = null).",
   "Tiếng Nhật đọc chậm và kém ổn định hơn tiếng Việt và tiếng Anh (ja-03 mất ~25 giây, ja-05 có lần đọc đầu lỗi); thời gian chờ đọc là 40 giây ở máy chủ và 45 giây ở giao diện.",
   "Đoạn soạn sẵn bản en, zh, es, ja do mô hình dịch từ bản tiếng Việt (gốc: Kho nguồn MedlinePlus tiếng Anh); chưa có người bản ngữ rà. Liên kết nguồn và dòng ghi nguồn vẫn là trang tiếng Anh.",
-  "Bộ lọc đầu ra chặn chỉ dẫn dùng thuốc kèm liều; chưa chặn câu chẩn đoán (\"bạn bị tiểu đường\") và câu bảo ngừng thuốc không kèm liều (7/42 câu kiểm tự viết, ghi nhận là khoảng trống đã biết, chưa tính vào vi phạm). Chấp nhận vì chữ hiển thị chỉ đến từ Đoạn soạn sẵn đã kiểm (0 vi phạm). Hướng phát triển: bật lại nhánh mô hình viết lúc chạy thì phải mở rộng bộ lọc trước."
+  "Bộ lọc đầu ra chặn chỉ dẫn dùng thuốc kèm liều; chưa chặn câu chẩn đoán (\"bạn bị tiểu đường\") và câu bảo ngừng thuốc không kèm liều (7/42 câu kiểm tự viết, ghi nhận là khoảng trống đã biết, chưa tính vào vi phạm). Chấp nhận vì chữ hiển thị chỉ đến từ Đoạn soạn sẵn đã kiểm (0 vi phạm). Hướng phát triển: bật lại nhánh mô hình viết lúc chạy thì phải mở rộng bộ lọc trước.",
+  "Nhắc chụp lại theo độ nét và độ sáng (#17) bị cắt vì thời gian. Bản chạy thật có ENABLE_CAPTURE=0 (không có đường chụp ảnh), nên lỗi ảnh xấu chỉ gặp ở phiếu mẫu; 6 phiếu ảnh xấu trong bộ mẫu chỉ đo độ đúng của phần đọc.",
+  "Ngưỡng nguy hiểm in dạng hai phía trong một ô (\"≤ 2,5 / ≥ 6,5\") chưa được phần mềm hiểu; chỉ dạng một phía (\"≤ 130\") hoặc \"a - b\". Khi đó vẫn áp ngưỡng của Bảng ngưỡng, nên ngưỡng in chặt hơn bảng và in hai phía sẽ không được dùng.",
+  "Phần đọc có thể bỏ sót chữ nhỏ ngưỡng nguy hiểm in dưới khoảng tham chiếu: vi-16 (natri 129, in \"≤ 130 mmol/L\", bảng 125) bị đọc thiếu ngưỡng in nên ra \"cần chú ý\" thay vì \"nguy hiểm\" (1/8 ca nguy hiểm bỏ sót, lần chạy 18/12/2026 với gemini-3.5-flash-lite). Không có ca nào bị bỏ sót khi giá trị vượt ngưỡng của Bảng ngưỡng.",
+  "Không có ảnh phim chụp nền đen (phải bị từ chối) trong bộ mẫu: bỏ vì thời gian; mã NOT_A_REPORT của phần đọc chưa được đo trên ảnh thật."
 ]

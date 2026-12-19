@@ -111,8 +111,10 @@ describe("accuracy", () => {
     expect(html).toContain(ACCURACY_TEXT.vi.placeholder);
   });
 
-  it("loads the shipped placeholder report", () => {
-    expect(loadReport().placeholder).toBe(true);
+  it("loads the shipped report from the real run", () => {
+    const shipped = loadReport();
+    expect(shipped.placeholder).toBe(false);
+    expect(shipped.fixtureCount).toBe(27);
   });
 
   it("throws a clear error on a malformed report", () => {
