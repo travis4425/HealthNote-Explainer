@@ -1,0 +1,18 @@
+{
+  "model": "deepseek-chat",
+  "base": "origin/main",
+  "findings": [],
+  "checks": [
+    "CSS module có class `.btn`/`.block`/`.reason`/`.notice`/`.screen` không (ReviewScreen dùng chung className toàn cục với CSS module, cần xác nhận các class này vẫn tồn tại trong global CSS)",
+    "`Icon` component có hỗ trợ name=\"warn\" không",
+    "`LANGS` trong @/i18n có đúng 5 ngôn ngữ khớp Record<Lang, UiReview> không"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 7061,
+    "completion": 123,
+    "cacheHit": 640
+  },
+  "seconds": 1,
+  "failed": 0
+}
