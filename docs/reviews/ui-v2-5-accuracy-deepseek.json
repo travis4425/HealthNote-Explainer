@@ -1,0 +1,18 @@
+{
+  "model": "deepseek-chat",
+  "base": "origin/main",
+  "findings": [],
+  "checks": [
+    "loadReport() trong lib/accuracy/report.ts có trả về baseline undefined và các trường read/dangerMissed/falseCritical/nonDiagnosis/speed/cost đúng kiểu Report không (test dùng spread loadReport() làm base)?",
+    "Icon name=\"check\" có tồn tại trong app/_components/Icon.tsx không?",
+    "AppHeader có nhận prop lang và render được ở server component không?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 10484,
+    "completion": 104,
+    "cacheHit": 640
+  },
+  "seconds": 1,
+  "failed": 0
+}
