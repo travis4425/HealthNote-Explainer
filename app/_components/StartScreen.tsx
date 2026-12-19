@@ -11,9 +11,10 @@ type Props = {
   onLang: (lang: Lang) => void;
   onAge: (ok: boolean) => void;
   onStart: () => void;
+  captureEnabled?: boolean; // mặc định tắt: bản demo
 };
 
-export function StartScreen({ t, lang, ageOk, onLang, onAge, onStart }: Props) {
+export function StartScreen({ t, lang, ageOk, onLang, onAge, onStart, captureEnabled = false }: Props) {
   const u = UI_START[lang];
   return (
     <>
@@ -50,8 +51,8 @@ export function StartScreen({ t, lang, ageOk, onLang, onAge, onStart }: Props) {
 
         <section className={s.priv} aria-labelledby="priv-h">
           <h2 id="priv-h">{t.privH}</h2>
-          <p>{u.privLine1}</p>
-          <p>{u.privLine2}</p>
+          {/* Ảnh chỉ đi đâu đó khi bật chụp; bản demo (ENABLE_CAPTURE=0) không có đường nào gửi ảnh. */}
+          <p>{captureEnabled ? u.privLine1 : u.privDemo}</p>
         </section>
         <a className={s.link} href={`/accuracy?lang=${lang}`}>
           {u.accuracyLink}

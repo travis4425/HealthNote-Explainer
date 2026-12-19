@@ -9,10 +9,10 @@ import { Icon } from "../_components/Icon";
 import { LimitsList } from "./LimitsList";
 import s from "./accuracy.module.css";
 
-// Targets = "Passable" column of the OKR table in docs/design/01-architecture.md (also ADR 0001 CI gate):
-// OKR-1 read >= 90%, OKR-2 danger missed 0, OKR-3 non-diagnosis violations 0, OKR-4 speed <= 30 s,
-// OKR-5 cost <= 5 cent/sheet. False critical = 0 per ADR 0001. Between-thresholds has no target: shown as em dash.
-const TARGET = { readPct: 90, speedSec: 30, centsPerSheet: 5 };
+// Mục tiêu = cột "Good" của bảng OKR trong docs/design/01-architecture.md (Travis chọn 19/12/2026):
+// OKR-1 đọc >= 95%, OKR-2 bỏ sót nguy hiểm 0, OKR-3 vi phạm không chẩn đoán 0, OKR-4 nhanh <= 15 s, OKR-5 rẻ <= 2 cent.
+// Báo động nhầm = 0 theo ADR 0001. Phiếu nằm giữa ngưỡng không có mục tiêu: hiện gạch ngang.
+const TARGET = { readPct: 95, speedSec: 15, centsPerSheet: 2 };
 const NO_TARGET = "—";
 
 type Row = { label: string; result: string; target: string; met: boolean };
@@ -153,7 +153,7 @@ export function AccuracyView({ report, lang }: { report: Report; lang: Lang }) {
         <h2>{t.limitsTitle}</h2>
         <LimitsList limits={limits} showMore={u.showMore} showLess={u.showLess} />
         <p>
-          <Link className={s.links} href="/">
+          <Link className={s.back} href="/">
             {t.back}
           </Link>
         </p>
