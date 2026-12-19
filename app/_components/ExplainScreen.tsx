@@ -7,6 +7,11 @@ import type { Item, Lang } from "@/lib/types";
 import { filterOutput } from "@/lib/filter";
 import { cleanQuestions, QuestionsPrint } from "./QuestionsPrint";
 import { SpeakButton } from "./SpeakButton";
+import { UI_EXPLAIN } from "@/i18n/ui-explain";
+import { Icon } from "./Icon";
+import { LevelBadge, type Level } from "./LevelBadge";
+import { RangeBar } from "./RangeBar";
+import s from "./ExplainScreen.module.css";
 
 type Props = {
   lang: Lang;
@@ -18,11 +23,12 @@ type Props = {
   onRetry?: () => void;
 };
 
-const STAMP = { normal: "stampIn", abnormal: "stampAbn", unknown: "stampUnk" } as const;
-
 export function ExplainScreen({ lang, items, result, conclusions, error, busy, onRetry }: Props) {
   const x = EXPLAIN_MESSAGES[lang];
+  const u = UI_EXPLAIN[lang];
   const [printing, setPrinting] = useState(false);
+  const [ticked, setTicked] = useState<Record<string, boolean>>({});
+  const [open, setOpen] = useState<Record<string, boolean>>({});
 
   if (!result) {
     return (
@@ -72,69 +78,104 @@ export function ExplainScreen({ lang, items, result, conclusions, error, busy, o
     return text ? [text] : [];
   });
 
-  if (printing) return <QuestionsPrint lang={lang} groups={groups} onBack={() => setPrinting(false)} />;
+  // Lớp lọc thứ hai ở máy khách (INV-3): chữ do máy chủ gửi vẫn qua bộ lọc trước khi hiện hoặc đọc to.
+  const view = rows.map(({ it, l }) => {
+    const unsafe = l.explanation != null && !(filterOutput(l.explanation.whatIs, lang).ok && filterOutput(l.explanation.phonetic, lang).ok);
+    const e = unsafe ? null : l.explanation;
+    const reason = unsafe ? "filtered" : l.reason ?? "no_source";
+    const deviant = !!e && l.level === "abnormal";
+    const questions = e ? cleanQuestions(e.questions, lang) : [];
+    return { it, l, e, reason, deviant, questions, inRange: !!e && l.level === "normal" };
+  });
+  const cards = view.filter((v) => v.e);
+  const noSrc = view.filter((v) => !v.e);
+  const qKey = (id: string, q: string) => `${id}\n${q}`;
+  const isTicked = (id: string, q: string, deviant: boolean) => ticked[qKey(id, q)] ?? deviant;
+  const picked = view.flatMap((v) => (v.e && (!v.inRange || open[v.it.id]) ? [{ id: v.it.id, name: v.it.name, questions: v.questions.filter((q) => isTicked(v.it.id, q, v.deviant)) }] : []));
+  const count = picked.reduce((n, g) => n + g.questions.length, 0);
+  const pill = (t: string, n: number) => t.replace("{n}", String(n));
+  const listenAll = cards.map((v) => v.e!.whatIs).join(". ");
+
+  if (printing) return <QuestionsPrint lang={lang} groups={picked} onBack={() => setPrinting(false)} />;
 
   return (
     <main className="screen">
       <h1>{x.h}</h1>
-      {rows.map(({ it, l }) => {
-        // Lớp lọc thứ hai ở máy khách (INV-3): chữ do máy chủ gửi vẫn qua bộ lọc trước khi hiện hoặc đọc to.
-        const unsafe = l.explanation != null && !(filterOutput(l.explanation.whatIs, lang).ok && filterOutput(l.explanation.phonetic, lang).ok);
-        const e = unsafe ? null : l.explanation;
-        const stamp = e ? STAMP[l.level === "critical" ? "unknown" : l.level] : l.reason === "unknown_level" ? "stampUnk" : "stampNoSrc";
-        const reason = unsafe ? "filtered" : l.reason ?? "no_source";
-        const questions = e ? cleanQuestions(e.questions, lang) : [];
+      <div className={s.pills}>
+        <LevelBadge level="high">{pill(u.pillDev, view.filter((v) => v.deviant).length)}</LevelBadge>
+        <LevelBadge level="normal">{pill(u.pillIn, view.filter((v) => v.inRange).length)}</LevelBadge>
+        <LevelBadge level="unknown">{pill(u.pillNo, noSrc.length)}</LevelBadge>
+      </div>
+      {cards.map(({ it, l, e, deviant, inRange, questions }) => {
+        const level: Level = !e ? "unknown" : l.level === "abnormal" ? (e.direction === "low" ? "low" : "high") : l.level === "normal" ? "normal" : "unknown";
+        const stamp = l.level === "abnormal" ? x.stampAbn : l.level === "normal" ? x.stampIn : x.stampUnk;
+        const valueUnit = [it.value, it.unit].filter(Boolean).join(" ");
+        const expanded = !inRange || !!open[it.id];
         return (
-          <article className="item" key={it.id}>
-            <header>
-              <h2>{it.name}</h2>
-              <span className={e && l.level === "abnormal" ? "stamp warn" : "stamp unknown"}>{x[stamp]}</span>
-            </header>
-            <p className="value">{[it.value, it.unit].filter(Boolean).join(" ")}</p>
-            {e ? (
+          <article className={`card ${s.card}`} key={it.id}>
+            <div className={s.head}>
+              <div>
+                <h2 className={s.name}>{it.name}</h2>
+                {e!.phonetic && <p className={s.phon}>{e!.phonetic}</p>}
+              </div>
+              <span className={s.speak}>
+                <SpeakButton text={[e!.whatIs, e!.phonetic].filter(Boolean).join(". ")} lang={lang} />
+              </span>
+            </div>
+            <div className={s.valueRow}>
+              <p className={s.value}>{valueUnit}</p>
+              <LevelBadge level={level}>{stamp}</LevelBadge>
+            </div>
+            <RangeBar value={it.value} unit={it.unit ?? undefined} range={it.refRange} tone={deviant ? "warn" : level === "normal" ? "ok" : "unknown"} printedLabel={u.printed} yoursLabel={x.yours} />
+            {inRange && (
+              <button type="button" className="btn secondary" style={{ width: "100%" }} aria-expanded={expanded} onClick={() => setOpen((o) => ({ ...o, [it.id]: !o[it.id] }))}>
+                {expanded ? u.hideExplain : u.seeExplain}
+              </button>
+            )}
+            {expanded && (
               <>
-                {e.phonetic && <p className="phonetic">{e.phonetic}</p>}
-                <dl>
-                  <dt>{x.what}</dt>
-                  <dd>{e.whatIs}</dd>
-                  <dt>{x.yours}</dt>
-                  <dd>{x.compare(e.direction, [it.value, it.unit].filter(Boolean).join(" "), it.refRange ?? "")}</dd>
-                  {questions.length > 0 && (
-                    <>
-                      <dt>{x.ask}</dt>
-                      <dd>
-                        <ul>
-                          {questions.map((q) => (
-                            <li key={q}>{q}</li>
-                          ))}
-                        </ul>
-                      </dd>
-                    </>
-                  )}
-                </dl>
-                <footer>
-                  <span className="muted">
-                    {x.src}:{" "}
-                    <a href={e.source.url} target="_blank" rel="noopener noreferrer">
-                      {x.srcLink}
-                    </a>
-                    <br />
-                    {e.source.attribution}
-                  </span>
-                  <SpeakButton text={[e.whatIs, e.phonetic].filter(Boolean).join(". ")} lang={lang} />
-                </footer>
+                <div>
+                  <p className={s.lead}>{x.what}</p>
+                  <p className={s.text}>{e!.whatIs}</p>
+                  <p className={s.text}>{x.compare(e!.direction, valueUnit, it.refRange ?? "")}</p>
+                </div>
+                {questions.length > 0 && (
+                  <fieldset className={s.ask}>
+                    <legend>{x.ask}</legend>
+                    {questions.map((q) => (
+                      <label className={s.check} key={q}>
+                        <input type="checkbox" checked={isTicked(it.id, q, deviant)} onChange={(ev) => setTicked((t) => ({ ...t, [qKey(it.id, q)]: ev.target.checked }))} />
+                        <span>{q}</span>
+                      </label>
+                    ))}
+                  </fieldset>
+                )}
+                <div className={s.src}>
+                  <span>{x.src}:</span>
+                  <a href={e!.source.url} target="_blank" rel="noopener noreferrer">
+                    {x.srcLink}
+                    <Icon name="external" size={14} />
+                  </a>
+                  <span>{e!.source.attribution}</span>
+                </div>
               </>
-            ) : (
-              <p>{x[reason]}</p>
             )}
           </article>
         );
       })}
+      {noSrc.length > 0 && (
+        <ul className={s.nosrc}>
+          {noSrc.map(({ it, reason }) => (
+            <li key={it.id}>
+              <strong>{it.name}</strong> <span>{[it.value, it.unit].filter(Boolean).join(" ")}</span>
+              <p>{x[reason as "no_source"]}</p>
+            </li>
+          ))}
+        </ul>
+      )}
       {(quotes.length > 0 || (concl && concl.rest.kind !== "none")) && (
-        <article className="item">
-          <header>
-            <h2>{x.concl}</h2>
-          </header>
+        <article className={`card ${s.card}`}>
+          <h2 className={s.name}>{x.concl}</h2>
           {quotes.map((q) => (
             <div key={q}>
               <blockquote className="quote">{q}</blockquote>
@@ -146,12 +187,17 @@ export function ExplainScreen({ lang, items, result, conclusions, error, busy, o
         </article>
       )}
       <p className="disclaimer">{x.disc}</p>
-      {groups.some((g) => g.questions.length > 0) && (
-        <p>
-          <button type="button" className="btn block" onClick={() => setPrinting(true)}>
-            {x.save}
-          </button>
-        </p>
+      {cards.length > 0 && (
+        <div className={s.foot}>
+          {groups.some((g) => g.questions.length > 0) && (
+            <button type="button" className="btn block" disabled={count === 0} onClick={() => setPrinting(true)}>
+              {x.save} ({count})
+            </button>
+          )}
+          <span className={s.speak}>
+            <SpeakButton text={listenAll} lang={lang} />
+          </span>
+        </div>
       )}
     </main>
   );
