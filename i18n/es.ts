@@ -3,7 +3,8 @@ import type { Messages } from "./types";
 export const es: Messages = {
   appName: "HealthNote Explainer",
   tabStart: "Inicio",
-  tabShoot: "Foto",
+  tabShoot: "Elegir hoja",
+  stepOf: "Paso {n} de 4 · {label}",
   tabReview: "Revisar",
   langH: "Idioma",
   discTop: "Esta app te ayuda a entender un informe de laboratorio. No es un diagnóstico. Consulta a tu médico.",

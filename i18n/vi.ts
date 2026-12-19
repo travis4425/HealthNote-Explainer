@@ -3,7 +3,8 @@ import type { Messages } from "./types";
 export const vi: Messages = {
   appName: "HealthNote Explainer",
   tabStart: "Bắt đầu",
-  tabShoot: "Chụp",
+  tabShoot: "Chọn phiếu",
+  stepOf: "Bước {n} / 4 · {label}",
   tabReview: "Dò lại",
   langH: "Ngôn ngữ",
   discTop: "App này giúp bạn hiểu phiếu xét nghiệm, không phải chẩn đoán. Hãy hỏi bác sĩ.",

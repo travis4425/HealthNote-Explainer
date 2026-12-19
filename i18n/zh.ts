@@ -3,7 +3,8 @@ import type { Messages } from "./types";
 export const zh: Messages = {
   appName: "HealthNote Explainer",
   tabStart: "开始",
-  tabShoot: "拍照",
+  tabShoot: "选择",
+  stepOf: "第 {n} 步 / 共 4 步 · {label}",
   tabReview: "核对",
   langH: "语言",
   discTop: "本应用帮助你看懂化验单，不是诊断。请咨询医生。",

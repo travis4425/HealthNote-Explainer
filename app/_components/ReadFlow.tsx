@@ -10,7 +10,9 @@ import { clauseQuotes, dangerRows, submitExplain, unknownRows, type Conclusion }
 import type { ExplainResult } from "@/lib/client/explain";
 import type { Item, Lang } from "@/lib/types";
 import { SAMPLE_IMAGES } from "./samples";
+import { AppHeader } from "./AppHeader";
 import { DangerScreen } from "./DangerScreen";
+import { StepProgress } from "./StepProgress";
 import { ExplainScreen } from "./ExplainScreen";
 import { ReviewScreen } from "./ReviewScreen";
 import { ShootScreen } from "./ShootScreen";
@@ -156,13 +158,10 @@ export function ReadFlow() {
   return (
     <div className={step === "review" ? "app wide" : step === "danger" ? "app danger-screen" : "app"}>
       {step !== "danger" && (
-      <ol className="tabs">
-        {tabs.map(([s, label]) => (
-          <li key={s} aria-current={s === step ? "step" : undefined} className={order.indexOf(s) < order.indexOf(step) ? "done" : undefined}>
-            {label}
-          </li>
-        ))}
-      </ol>
+        <>
+          <AppHeader lang={lang} />
+          <StepProgress labels={tabs.map(([, label]) => label)} current={order.indexOf(step)} stepOf={t.stepOf} />
+        </>
       )}
       {step === "start" && (
         <StartScreen t={t} lang={lang} ageOk={ageOk} onLang={setChosen} onAge={setAgeOk} onStart={() => setStep("shoot")} />
