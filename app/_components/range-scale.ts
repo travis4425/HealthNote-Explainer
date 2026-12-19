@@ -17,7 +17,7 @@ export function rangeScale(low: number | undefined, high: number | undefined, va
     hi = Math.max(edge, val) * 1.25;
   }
   if (!(hi > lo)) hi = lo + 1;
-  const pos = (n: number) => ((n - lo) / (hi - lo)) * 100;
+  const pos = (n: number) => Math.min(100, Math.max(0, ((n - lo) / (hi - lo)) * 100)); // kẹp trong thanh (giá trị âm hiếm gặp)
   return {
     bandStart: low === undefined ? 0 : pos(low),
     bandEnd: high === undefined ? 100 : pos(high),

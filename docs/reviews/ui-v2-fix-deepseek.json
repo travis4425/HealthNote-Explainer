@@ -1,0 +1,39 @@
+{
+  "model": "deepseek-chat",
+  "base": "origin/main",
+  "findings": [
+    {
+      "severity": "TRUNG",
+      "confidence": 80,
+      "file": "app/_components/range-scale.ts",
+      "line": 17,
+      "title": "Thang một phía bỏ qua giá trị âm, dot âm ngoài 0..100",
+      "scenario": "Với khoảng \"< 5\" và giá trị âm (vd -1), lo=0, hi=6.25 nên dot = -16% — chấm vẽ ra ngoài thanh, lệch trái.",
+      "fix": "Khi một phía, đặt lo = Math.min(0, val) (hoặc Math.min(edge, val)) thay vì cố định 0.",
+      "luot": 1
+    },
+    {
+      "severity": "TRUNG",
+      "confidence": 75,
+      "file": "app/_components/ExplainScreen.tsx",
+      "line": 136,
+      "title": "Giá trị hiển thị không còn dùng valueUnit đã ghép",
+      "scenario": "Trước đây hiển thị valueUnit = [it.value, it.unit].join(' '); nay render {it.value}{it.unit && ...}. Nếu it.value rỗng hoặc it.unit có khoảng trắng đầu, hiển thị khác và x.compare vẫn dùng valueUnit cũ → không nhất quán.",
+      "fix": "Giữ một nguồn duy nhất: dùng valueUnit cho cả hiển thị và x.compare, hoặc bỏ valueUnit.",
+      "luot": 1
+    }
+  ],
+  "checks": [
+    "CAPTURE_ENABLED (NEXT_PUBLIC_ENABLE_CAPTURE) có thực sự chặn đường gửi ảnh ở ShootScreen/submitRead không, hay chỉ đổi chữ quyền riêng tư?",
+    "TARGET mới (95%/15s/2 cent) có khớp bảng OKR trong docs/design/01-architecture.md không?",
+    "parseRange có thể trả low/high âm cho khoảng một phía không (ảnh hưởng finding range-scale)?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 21840,
+    "completion": 445,
+    "cacheHit": 640
+  },
+  "seconds": 3,
+  "failed": 0
+}

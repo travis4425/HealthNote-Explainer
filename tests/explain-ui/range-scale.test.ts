@@ -31,4 +31,9 @@ describe("rangeScale", () => {
     const s = rangeScale(undefined, 0, 0);
     expect(Number.isFinite(s.dot)).toBe(true);
   });
+  it("giá trị âm không đẩy chấm ra ngoài thanh", () => {
+    const s = rangeScale(undefined, -2, -5);
+    expect(s.dot).toBeGreaterThanOrEqual(0);
+    expect(s.dot).toBeLessThanOrEqual(100);
+  });
 });
