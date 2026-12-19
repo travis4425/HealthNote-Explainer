@@ -1,0 +1,39 @@
+{
+  "model": "deepseek-chat",
+  "base": "origin/main",
+  "findings": [
+    {
+      "severity": "CAO",
+      "confidence": 85,
+      "file": "app/_components/ExplainScreen.tsx",
+      "line": 95,
+      "title": "Nút lưu/đếm câu hỏi bỏ sót thẻ trong khoảng chưa mở",
+      "scenario": "Chỉ số bình thường (inRange) có câu hỏi nhưng chưa bấm 'Xem giải thích' thì `picked` loại thẻ đó, nên nút 'Lưu (count)' không tính câu hỏi và bản in thiếu câu hỏi dù `groups.some(...)` vẫn hiện nút.",
+      "fix": "Tính `picked` từ tất cả thẻ có câu hỏi được tick (không phụ thuộc `open`), hoặc chỉ hiện nút khi `count > 0`.",
+      "luot": 1
+    },
+    {
+      "severity": "TRUNG",
+      "confidence": 75,
+      "file": "app/_components/ExplainScreen.tsx",
+      "line": 95,
+      "title": "Câu hỏi mặc định tick cho mọi thẻ lệch, kể cả khi chưa mở",
+      "scenario": "`isTicked` mặc định `deviant=true` nên câu hỏi của thẻ lệch được tính vào bản in ngay cả khi người dùng chưa xem/đồng ý; người dùng có thể in câu hỏi chưa từng thấy.",
+      "fix": "Mặc định không tick (false) hoặc chỉ tính câu hỏi sau khi thẻ được mở và người dùng xác nhận.",
+      "luot": 1
+    }
+  ],
+  "checks": [
+    "`parseRange`/`parseValue` trong `@/lib/safety/parse` có xử lý đúng dấu phẩy thập phân và khoảng một phía không?",
+    "`LevelBadge` có hỗ trợ level 'low'/'high'/'normal'/'unknown' như đang truyền không?",
+    "`QuestionsPrint` có chấp nhận `groups` rỗng hoặc nhóm có `questions` rỗng mà không lỗi không?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 13029,
+    "completion": 490,
+    "cacheHit": 640
+  },
+  "seconds": 3,
+  "failed": 0
+}
