@@ -1,0 +1,29 @@
+{
+  "model": "deepseek-chat",
+  "base": "origin/main",
+  "findings": [
+    {
+      "severity": "TRUNG",
+      "confidence": 75,
+      "file": "app/_components/ShootScreen.tsx",
+      "line": 95,
+      "title": "Nút chọn mẫu nhanh đổi ngôn ngữ app không mong muốn",
+      "scenario": "Người dùng đang ở tiếng Việt bấm thẻ nhanh vi-03 (to: \"ja\") để chọn mẫu; onClick gọi p.onLang(\"ja\") nên toàn bộ UI đổi sang tiếng Nhật, trong khi nhãn chip lại ghi \"Phiếu tiếng Việt → đọc bằng tiếng Nhật\" — người dùng không chủ động đổi ngôn ngữ và mất ngôn ngữ đã chọn.",
+      "fix": "Tách hành vi: chỉ đổi ngôn ngữ khi người dùng bấm nút riêng, hoặc đổi nhãn thành hành động rõ ràng (\"Chọn và đọc bằng tiếng Nhật\") và giữ lựa chọn ngôn ngữ của người dùng.",
+      "luot": 1
+    }
+  ],
+  "checks": [
+    "SAMPLE_IDS trong lib/types.ts có đúng 31 id (19 vi, 6 en, 6 ja) khớp với fixtures và SAMPLE_IMAGES không?",
+    "Các fixture vi-11..vi-19, en-06, ja-06 có trường expectedSafety hợp lệ (normal/abnormal/critical) và items không rỗng không?",
+    "LANG_NAMES trong i18n có đủ khoá cho vi/en/ja (và zh/es) để không trả undefined khi render chip không?"
+  ],
+  "dropped": 0,
+  "usage": {
+    "prompt": 19374,
+    "completion": 382,
+    "cacheHit": 640
+  },
+  "seconds": 2,
+  "failed": 0
+}
