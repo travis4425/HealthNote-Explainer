@@ -251,6 +251,7 @@ export function ReadFlow() {
           rows={dangerRows(checked ?? result.items, explained.causes)}
           unknown={unknownRows(checked ?? result.items, explained.items)}
           quotes={clauseQuotes(conclusionsOf(result), explained.causes)}
+          onBack={() => setStep("review")}
         />
       )}
     </div>
