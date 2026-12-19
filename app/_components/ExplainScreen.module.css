@@ -34,3 +34,4 @@
 .foot { position: sticky; bottom: 0; display: grid; gap: 8px; padding: 12px 0; background: var(--sheet); border-top: 1px solid var(--rule); }
 .foot > :global(.btn) { width: 100%; }
 @media (prefers-reduced-motion: reduce) { .dot, .band, .tick { transition: none; } }
+.unit { font-size: 1rem; font-weight: 500; color: var(--ink-soft); }

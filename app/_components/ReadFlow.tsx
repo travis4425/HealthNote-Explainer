@@ -164,7 +164,7 @@ export function ReadFlow() {
         </>
       )}
       {step === "start" && (
-        <StartScreen t={t} lang={lang} ageOk={ageOk} onLang={setChosen} onAge={setAgeOk} onStart={() => setStep("shoot")} />
+        <StartScreen t={t} lang={lang} captureEnabled={CAPTURE_ENABLED} ageOk={ageOk} onLang={setChosen} onAge={setAgeOk} onStart={() => setStep("shoot")} />
       )}
       {step === "shoot" && (
         <ShootScreen

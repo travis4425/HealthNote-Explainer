@@ -24,6 +24,22 @@ export type SpeakButtonProps = {
 
 const TOUCH_TARGET_STYLE = { minHeight: 44, minWidth: 44 } as const;
 
+// Một nơi xét "máy có giọng cho ngôn ngữ này không", để màn có nhiều nút nghe chỉ báo thiếu giọng một lần.
+export function useVoiceSupported(lang: Lang): boolean {
+  const synth = typeof window !== "undefined" ? ((window.speechSynthesis as SpeechSynthesisLike | undefined) ?? null) : null;
+  const subscribe = useCallback((onStoreChange: () => void) => onVoicesChanged(onStoreChange, synth), [synth]);
+  return useSyncExternalStore(subscribe, () => isSupported(lang, synth), () => false);
+}
+
+export function VoiceNotice({ lang }: { lang: Lang }) {
+  const supported = useVoiceSupported(lang);
+  return supported ? null : (
+    <p className="notice info" role="status">
+      {SPEECH_MESSAGES[lang].unsupported}
+    </p>
+  );
+}
+
 export function SpeakButton({ text, lang, labels, synth }: SpeakButtonProps) {
   const t = labels ?? SPEECH_MESSAGES[lang];
   const resolvedSynth =

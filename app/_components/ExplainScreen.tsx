@@ -6,7 +6,7 @@ import type { Conclusion, ExplainResult } from "@/lib/client/explain";
 import type { Item, Lang } from "@/lib/types";
 import { filterOutput } from "@/lib/filter";
 import { cleanQuestions, QuestionsPrint } from "./QuestionsPrint";
-import { SpeakButton } from "./SpeakButton";
+import { SpeakButton, VoiceNotice, useVoiceSupported } from "./SpeakButton";
 import { UI_EXPLAIN } from "@/i18n/ui-explain";
 import { Icon } from "./Icon";
 import { LevelBadge, type Level } from "./LevelBadge";
@@ -23,9 +23,21 @@ type Props = {
   onRetry?: () => void;
 };
 
+// Tên nguồn hiển thị: "Courtesy of X from …" → X; không khớp thì dùng tên miền của liên kết.
+export function sourceName(attribution: string, url: string): string {
+  const m = /^Courtesy of (.+?) from /i.exec(attribution);
+  if (m) return m[1];
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
 export function ExplainScreen({ lang, items, result, conclusions, error, busy, onRetry }: Props) {
   const x = EXPLAIN_MESSAGES[lang];
   const u = UI_EXPLAIN[lang];
+  const voice = useVoiceSupported(lang);
   const [printing, setPrinting] = useState(false);
   const [ticked, setTicked] = useState<Record<string, boolean>>({});
   const [open, setOpen] = useState<Record<string, boolean>>({});
@@ -101,6 +113,7 @@ export function ExplainScreen({ lang, items, result, conclusions, error, busy, o
   return (
     <main className="screen">
       <h1>{x.h}</h1>
+      {cards.length > 0 && <VoiceNotice lang={lang} />}
       <div className={s.pills}>
         <LevelBadge level="high">{pill(u.pillDev, view.filter((v) => v.deviant).length)}</LevelBadge>
         <LevelBadge level="normal">{pill(u.pillIn, view.filter((v) => v.inRange).length)}</LevelBadge>
@@ -118,12 +131,14 @@ export function ExplainScreen({ lang, items, result, conclusions, error, busy, o
                 <h2 className={s.name}>{it.name}</h2>
                 {e!.phonetic && <p className={s.phon}>{e!.phonetic}</p>}
               </div>
-              <span className={s.speak}>
-                <SpeakButton text={[e!.whatIs, e!.phonetic].filter(Boolean).join(". ")} lang={lang} />
-              </span>
+              {voice && (
+                <span className={s.speak}>
+                  <SpeakButton text={[e!.whatIs, e!.phonetic].filter(Boolean).join(". ")} lang={lang} />
+                </span>
+              )}
             </div>
             <div className={s.valueRow}>
-              <p className={s.value}>{valueUnit}</p>
+              <p className={s.value}>{it.value}{it.unit && <span className={s.unit}> {it.unit}</span>}</p>
               <LevelBadge level={level}>{stamp}</LevelBadge>
             </div>
             <RangeBar value={it.value} unit={it.unit ?? undefined} range={it.refRange} tone={deviant ? "warn" : level === "normal" ? "ok" : "unknown"} printedLabel={u.printed} yoursLabel={x.yours} />
@@ -153,7 +168,7 @@ export function ExplainScreen({ lang, items, result, conclusions, error, busy, o
                 <div className={s.src}>
                   <span>{x.src}:</span>
                   <a href={e!.source.url} target="_blank" rel="noopener noreferrer">
-                    {x.srcLink}
+                    {sourceName(e!.source.attribution, e!.source.url)}
                     <Icon name="external" size={14} />
                   </a>
                   <span>{e!.source.attribution}</span>
@@ -194,9 +209,11 @@ export function ExplainScreen({ lang, items, result, conclusions, error, busy, o
               {x.save} ({count})
             </button>
           )}
-          <span className={s.speak}>
-            <SpeakButton text={listenAll} lang={lang} />
-          </span>
+          {voice && (
+            <span className={s.speak}>
+              <SpeakButton text={listenAll} lang={lang} />
+            </span>
+          )}
         </div>
       )}
     </main>

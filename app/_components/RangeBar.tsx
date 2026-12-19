@@ -1,4 +1,5 @@
 import { parseRange, parseValue } from "@/lib/safety/parse";
+import { rangeScale } from "./range-scale";
 import s from "./ExplainScreen.module.css";
 
 export type RangeBarProps = {
@@ -16,17 +17,7 @@ export function RangeBar({ value, unit, range, tone, printedLabel, yoursLabel }:
   const v = parseValue(value);
   if (!range || !r || v.kind !== "numbers" || v.values.length !== 1) return null;
   const val = v.values[0];
-  const pts = [r.low, r.high, val].filter((n): n is number => n !== undefined);
-  let lo = Math.min(...pts);
-  let hi = Math.max(...pts);
-  if (lo === hi) { lo -= 1; hi += 1; }
-  const pad = (hi - lo) * 0.25;
-  lo -= pad;
-  hi += pad;
-  const pos = (n: number) => ((n - lo) / (hi - lo)) * 100;
-  const bandStart = r.low === undefined ? 0 : pos(r.low);
-  const bandEnd = r.high === undefined ? 100 : pos(r.high);
-  const dot = pos(val);
+  const { bandStart, bandEnd, dot } = rangeScale(r.low, r.high, val);
   const valueText = [value, unit].filter(Boolean).join(" ");
   const label = `${printedLabel}: ${range}. ${yoursLabel}: ${valueText}`;
   return (
