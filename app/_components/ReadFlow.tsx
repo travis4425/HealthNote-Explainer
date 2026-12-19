@@ -169,6 +169,8 @@ export function ReadFlow() {
       {step === "shoot" && (
         <ShootScreen
           t={t}
+          lang={lang}
+          onLang={setChosen}
           captureEnabled={CAPTURE_ENABLED}
           sampleId={sampleId}
           photoUrl={photo?.url ?? null}
